@@ -272,6 +272,7 @@ html{scroll-behavior:smooth}
 .pd-size-link{display:inline-block;margin-top:12px}
 .ap-quote p:first-of-type{font-style:italic}
 .ap-sign{margin-top:4px !important;font-family:Manrope,sans-serif;font-weight:600;font-size:14px !important;color:#FFFFFF !important}
+.lg-optout{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lg-btn{font:700 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#14212B;color:#fff;border:0;padding:11px 18px;cursor:pointer}#nostat-state{color:#5B6670;font-size:14px}
 </style>
 <style>
 /* ===== Page produit ===== */
@@ -822,8 +823,15 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <table class="lg-table"><thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th></tr></thead><tbody>
 <tr><td><strong>otreau_cart_id</strong> (stockage local)</td><td>Conserver votre panier pendant votre navigation et entre deux visites.</td><td>Jusqu’à la commande ou à la suppression des données de votre navigateur</td></tr>
 <tr><td><strong>otreau_consent</strong> (stockage local)</td><td>Mémoriser vos choix concernant les cookies, pour ne pas vous les redemander à chaque page.</td><td>6 mois</td></tr>
+<tr><td><strong>otreau_nostat</strong> (stockage local)</td><td>Mémoriser, si vous le demandez, que vos visites ne doivent plus être comptées.</td><td>Jusqu’à la suppression des données de votre navigateur</td></tr>
 </tbody></table>
 <p>Ces éléments étant indispensables au fonctionnement du site, ils ne nécessitent pas votre consentement.</p>
+<h3>Statistiques de visite internes (sans cookie)</h3>
+<p>Pour connaître la fréquentation du Site, nous comptons nous-mêmes les visites, <strong>sans déposer de cookie</strong> et sans conserver votre adresse IP : à chaque page vue, nous enregistrons la page, la provenance de la visite (moteur de recherche, réseau social, annonce…), le type d’appareil (mobile, tablette, ordinateur) et le pays. Pour compter un visiteur une seule fois par jour, une empreinte chiffrée et non réversible est calculée à partir de l’adresse IP et du navigateur ; elle change chaque jour, ne permet pas de vous reconnaître d’un jour à l’autre et n’est jamais rattachée à votre identité. Ces statistiques, uniquement agrégées et réservées à notre usage, sont conservées 13 mois. Conformément aux recommandations de la CNIL pour la mesure d’audience exemptée de consentement, vous pouvez vous y opposer à tout moment :</p>
+<p class="lg-optout"><button type="button" id="nostat-btn" class="lg-btn">Ne plus compter mes visites</button> <span id="nostat-state" role="status"></span></p>
+<script>(function(){var b=document.getElementById('nostat-btn'),s=document.getElementById('nostat-state');function off(){try{return !!localStorage.getItem('otreau_nostat')}catch(e){return false}}
+function show(){var o=off();b.textContent=o?'Compter à nouveau mes visites':'Ne plus compter mes visites';s.textContent=o?'Vos visites ne sont plus comptées sur ce navigateur.':'';}
+b.addEventListener('click',function(){try{if(off())localStorage.removeItem('otreau_nostat');else localStorage.setItem('otreau_nostat','1')}catch(e){}show();});show();})();</script>
 <h3>Mesure d’audience : Microsoft Clarity (avec votre accord)</h3>
 <p>Si vous acceptez la catégorie « Mesure d’audience », nous utilisons <strong>Microsoft Clarity</strong>, un service de Microsoft, pour comprendre comment le Site est utilisé : pages consultées, clics, défilement, cartes de chaleur et enregistrement anonymisé des parcours. Les champs de saisie (nom, e-mail, adresse…) sont masqués et ne sont pas enregistrés. Ces informations nous servent uniquement à améliorer le Site.</p>
 <table class="lg-table"><thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th></tr></thead><tbody>
@@ -866,7 +874,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <p><strong>Otreau – Massoali OÜ</strong>, Ahtri tn 12, 15551 Tallinn, Estonie<br>
 E-mail : <strong><a href="mailto:contact@otreau.com">contact@otreau.com</a></strong> · Téléphone : <strong>+33 7 53 86 26 68</strong><br>
 Service client en français du lundi au vendredi, de 10h00 à 18h00 (heure de Paris).</p>
-<p><strong>Dernière mise à jour de cette page</strong> : <strong>20 novembre 2026</strong></p>
+<p><strong>Dernière mise à jour de cette page</strong> : <strong>26 novembre 2026</strong></p>
 </div>
 </main>
 <footer class="site-footer">

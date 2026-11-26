@@ -378,6 +378,11 @@
       "source": "/retours",
       "destination": "/politique-de-retour.html",
       "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -388,6 +393,25 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
     }
   ]
 }

@@ -40,7 +40,7 @@
     var c = window.otreauConsent;
     box = document.createElement('div'); box.id = 'ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ck-t'); box.setAttribute('aria-live', 'polite');
     box.innerHTML = '<h2 id="ck-t">Vos choix concernant les cookies</h2>' +
-      '<p>Aujourd’hui, otreau.com utilise uniquement ce qui est nécessaire au fonctionnement de la boutique, comme votre panier.</p>' +
+      '<p>Sans votre accord, otreau.com utilise uniquement ce qui est nécessaire au fonctionnement de la boutique, comme votre panier, et compte ses visites sans cookie, de façon anonyme.</p>' +
       '<p>Avec votre accord, nous utilisons <strong>Microsoft Clarity</strong> et <strong>Google Analytics</strong> pour mesurer l’audience et comprendre comment le site est utilisé, afin de l’améliorer. Pour la <strong>publicité</strong>, nous utilisons <strong>Google Ads</strong> pour mesurer l’efficacité de nos annonces, et pourrons utiliser d’autres outils (comme Meta). Rien n’est activé sans votre accord, que vous pouvez modifier à tout moment via « Gérer les cookies » en bas de page. <a href="politique-de-cookies.html">En savoir plus</a></p>' +
       '<div class="ck-opts">' +
       '<label class="ck-opt"><input type="checkbox" checked disabled><span><strong>Nécessaires</strong><small>Panier et fonctionnement du site. Toujours actifs.</small></span></label>' +

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Back-office · Otreau</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14212B;--paper:#F8F6F1;--card:#FFFFFF;--muted:#5B6670;--line:#E4DED3;--amber:#F5A623;--ember:#9A4F07;--bar:#2F4A63;--bar-soft:#C9D3DC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.logo{font-family:Manrope,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em}
+.logo small{font-weight:400;font-size:14px;color:var(--muted);margin-left:10px;letter-spacing:.04em;text-transform:uppercase}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--ink)}
+.seg button{font:600 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--ink);border:0;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{font:700 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);color:var(--ink);padding:8px 14px;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.kpi .l{font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font:300 40px/1.1 Manrope,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:2px}
+.card h2{font:600 13px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+.card h2 span{font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:240px;overflow:visible}
+.chart .grid line{stroke:#ECE7DE;stroke-width:1}
+.chart .ax text{fill:var(--muted);font:12px "DM Mono",monospace}
+.chart rect.b{fill:var(--bar)}
+.chart rect.b.on{fill:var(--ink)}
+.chart rect.hit{fill:transparent;cursor:default}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;display:none;z-index:2}
+.tip b{font-family:Manrope,sans-serif}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-top:1px solid #F0EBE2;vertical-align:middle}
+tr:first-child td{border-top:0}
+td.n{text-align:right;font:500 14px "DM Mono",monospace;width:64px;font-variant-numeric:tabular-nums}
+td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52px}
+.nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.nm small{color:var(--muted);margin-left:6px;font-size:12px}
+.track{height:6px;background:#F0EBE2;margin-top:5px}
+.track i{display:block;height:6px;background:var(--bar);border-radius:0 3px 3px 0}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.note{color:var(--muted);font-size:13px;margin-top:22px;max-width:760px}
+.err{background:#FFF4E5;border:1px solid #E7B66C;color:var(--ember);padding:12px 14px;margin-bottom:16px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);padding:32px}
+.login h1{font:800 26px Manrope,sans-serif;margin:0 0 4px}
+.login p{color:var(--muted);margin:0 0 20px}
+.login label{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.login input{width:100%;font:16px "DM Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--ink);background:#fff;margin-bottom:14px}
+.login .btn{width:100%;padding:12px}
+.login .msg{color:var(--ember);font-size:14px;min-height:20px;margin:10px 0 0}
+.upd{font-size:13px;color:var(--muted)}
+[hidden]{display:none !important}
+@media (max-width:820px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kpi .v{font-size:32px}}
+@media (max-width:420px){.wrap{padding:20px 16px 48px}.seg button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <h1>Otreau</h1>
+  <p>Back-office · fréquentation du site</p>
+  <label for="pw">Mot de passe</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn primary" type="submit">Entrer</button>
+  <p class="msg" id="msg" role="alert"></p>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="logo">Otreau<small>Back-office · visites</small></div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Période" id="period">
+        <button type="button" data-d="1">Aujourd’hui</button>
+        <button type="button" data-d="7">7 j</button>
+        <button type="button" data-d="30" aria-pressed="true">30 j</button>
+        <button type="button" data-d="90">90 j</button>
+        <button type="button" data-d="365">1 an</button>
+      </div>
+      <button class="btn" type="button" id="refresh">Actualiser</button>
+      <button class="btn" type="button" id="logout">Quitter</button>
+    </div>
+  </header>
+  <div class="err" id="err" hidden></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Visiteurs</div><div class="v" id="k-vis">–</div><div class="s" id="k-vis-s">&nbsp;</div></div>
+    <div class="kpi"><div class="l">Pages vues</div><div class="v" id="k-pv">–</div><div class="s">&nbsp;</div></div>
+    <div class="kpi"><div class="l">Pages par visiteur</div><div class="v" id="k-ppv">–</div><div class="s">&nbsp;</div></div>
+    <div class="kpi"><div class="l">Aujourd’hui</div><div class="v" id="k-today">–</div><div class="s" id="k-today-s">&nbsp;</div></div>
+  </div>
+  <div class="card">
+    <h2>Visiteurs par jour <span id="chart-sub"></span></h2>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Pages les plus vues <span>pages vues</span></h2><div id="t-pages"></div></div>
+    <div class="card"><h2>Provenance <span>visiteurs</span></h2><div id="t-src"></div></div>
+    <div class="card"><h2>Appareil <span>visiteurs</span></h2><div id="t-dev"></div></div>
+    <div class="card"><h2>Pays <span>visiteurs</span></h2><div id="t-ct"></div></div>
+  </div>
+  <p class="note">Mesure interne sans cookie : un visiteur est compté une fois par jour (il n’est pas reconnu d’un jour à l’autre, donc sur plusieurs jours ce sont des visites quotidiennes cumulées). Les robots et vos propres visites depuis ce navigateur ne sont pas comptés. Les chiffres diffèrent de Google Analytics, qui ne compte que les visiteurs ayant accepté les cookies. Données conservées 13 mois. <span class="upd" id="upd"></span></p>
+</div>
+
+<script>
+(function () {
+  // Vos propres visites depuis ce navigateur ne sont plus comptées
+  try { localStorage.setItem('otreau_nostat', '1'); } catch (e) {}
+  var KEY = 'otreau_admin', days = 30, pass = '', last = null;
+  try { pass = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('fr-FR'), nf1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+  var region = null; try { region = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch (e) {}
+  var NAMES = { '/': 'Accueil', '/collection.html': 'Collection', '/panier.html': 'Panier', '/blog.html': 'Blog', '/contact.html': 'Contact',
+    '/a-propos.html': 'À propos', '/livraison.html': 'Livraison', '/suivi-commande.html': 'Suivi de commande' };
+  function pageName(p) {
+    if (NAMES[p]) return NAMES[p];
+    var m = p.match(/^\/article\.html\?a=(.+)$/);
+    if (m) return 'Article : ' + decodeURIComponent(m[1]).replace(/-/g, ' ');
+    var s = p.replace(/^\//, '').replace(/\.html$/, '').replace(/-otreau$/, '').replace(/-/g, ' ');
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : p;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmtDay(d, long) { var x = new Date(d + 'T12:00:00'); return x.toLocaleDateString('fr-FR', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' }); }
+
+  function showLogin(msg) { $('app').hidden = true; $('login').hidden = false; $('msg').textContent = msg || ''; $('pw').focus(); }
+  $('login').addEventListener('submit', function (e) { e.preventDefault(); pass = $('pw').value; load(true); });
+  $('logout').addEventListener('click', function () { try { sessionStorage.removeItem(KEY); } catch (e) {} pass = ''; $('pw').value = ''; showLogin(); });
+  $('refresh').addEventListener('click', function () { load(); });
+  [].forEach.call($('period').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call($('period').querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      days = +b.dataset.d; load();
+    });
+  });
+
+  function load(fromLogin) {
+    if (!pass) return showLogin();
+    $('refresh').disabled = true;
+    fetch('/api/stats?days=' + days, { headers: { Authorization: 'Bearer ' + pass }, cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        $('refresh').disabled = false;
+        if (x.s === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} pass = ''; return showLogin(fromLogin ? 'Mot de passe incorrect.' : ''); }
+        if (x.s !== 200) { $('login').hidden = true; $('app').hidden = false; $('err').hidden = false; $('err').textContent = x.j.error || 'Erreur ' + x.s; return; }
+        try { sessionStorage.setItem(KEY, pass); } catch (e) {}
+        $('login').hidden = true; $('app').hidden = false; $('err').hidden = true;
+        render(x.j);
+      })
+      .catch(function () { $('refresh').disabled = false; $('login').hidden = true; $('app').hidden = false; $('err').hidden = false; $('err').textContent = 'Connexion impossible. Réessayez.'; });
+  }
+
+  function render(d) {
+    var vis = 0, pv = 0; d.series.forEach(function (s) { vis += s.visitors; pv += s.views; });
+    var t = d.series.filter(function (s) { return s.day === d.today; })[0] || { visitors: 0, views: 0 };
+    $('k-vis').textContent = nf.format(vis);
+    $('k-vis-s').textContent = days > 1 ? 'moyenne ' + nf1.format(vis / d.series.length) + ' / jour' : ' ';
+    $('k-pv').textContent = nf.format(pv);
+    $('k-ppv').textContent = vis ? nf1.format(pv / vis) : '–';
+    $('k-today').textContent = nf.format(t.visitors);
+    $('k-today-s').textContent = nf.format(t.views) + ' page' + (t.views > 1 ? 's' : '') + ' vue' + (t.views > 1 ? 's' : '');
+    $('chart-sub').textContent = days === 1 ? '' : 'du ' + fmtDay(d.series[0].day) + ' au ' + fmtDay(d.series[d.series.length - 1].day);
+    last = d; chart(d.series);
+    table('t-pages', d.pages, pageName, function (k) { return k; });
+    table('t-src', d.sources, function (k) { return k; });
+    table('t-dev', d.devices, function (k) { return k; });
+    table('t-ct', d.countries, function (k) { return k === '??' ? 'Inconnu' : (region ? region.of(k) : k); });
+    $('upd').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + ' (heure de Paris).';
+  }
+
+  function table(id, obj, name, sub) {
+    var rows = Object.keys(obj || {}).map(function (k) { return [k, obj[k]]; }).filter(function (r) { return r[1] > 0; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+    var el = $(id);
+    if (!rows.length) { el.innerHTML = '<p class="empty">Pas encore de données sur cette période.</p>'; return; }
+    var tot = rows.reduce(function (s, r) { return s + r[1]; }, 0), max = rows[0][1], more = 0;
+    if (rows.length > 12) { more = rows.slice(11).reduce(function (s, r) { return s + r[1]; }, 0); rows = rows.slice(0, 11).concat([['…', more, true]]); }
+    el.innerHTML = '<table>' + rows.map(function (r) {
+      var label = r[2] ? 'Autres (' + (Object.keys(obj).length - 11) + ')' : name(r[0]);
+      var s = sub && !r[2] && label !== r[0] ? '<small>' + esc(r[0]) + '</small>' : '';
+      return '<tr><td><span class="nm" title="' + esc(r[0]) + '">' + esc(label) + s + '</span><div class="track"><i style="width:' + Math.max(1, r[1] / max * 100).toFixed(1) + '%"></i></div></td>' +
+        '<td class="n">' + nf.format(r[1]) + '</td><td class="p">' + Math.round(r[1] / tot * 100) + ' %</td></tr>';
+    }).join('') + '</table>';
+  }
+
+  function chart(series) {
+    var box = $('chart'), W = box.clientWidth || 800, H = 240, L = 40, R = 8, T = 10, B = 26;
+    var max = Math.max(1, Math.max.apply(null, series.map(function (s) { return s.visitors; })));
+    var step = Math.pow(10, Math.floor(Math.log10(max))), nice = Math.ceil(max / step) * step;
+    if (nice / step < 3) { step = step / 2; nice = Math.ceil(max / step) * step; }
+    var n = series.length, bw = (W - L - R) / n, gap = Math.min(2, bw * .2), y = function (v) { return T + (H - T - B) * (1 - v / nice); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visiteurs par jour"><g class="grid">';
+    for (var v = 0; v <= nice + 1e-9; v += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>';
+    s += '</g><g class="ax">';
+    for (v = 0; v <= nice + 1e-9; v += step) s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + nf.format(v) + '</text>';
+    var every = Math.max(1, Math.ceil(n / Math.floor((W - L) / 70)));
+    series.forEach(function (d, i) { if (i % every === 0 || n === 1) s += '<text x="' + (L + bw * i + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + fmtDay(d.day) + '</text>'; });
+    s += '</g><g>';
+    series.forEach(function (d, i) {
+      var x = L + bw * i + gap / 2, w = Math.max(1, bw - gap), h = Math.max(d.visitors ? 2 : 0, y(0) - y(d.visitors)), r = Math.min(4, w / 2, h);
+      if (h > 0) s += '<path class="bp" data-i="' + i + '" fill="#2F4A63" d="M' + x + ',' + y(0) + 'V' + (y(0) - h + r) + 'q0,-' + r + ' ' + r + ',-' + r + 'H' + (x + w - r) + 'q' + r + ',0 ' + r + ',' + r + 'V' + y(0) + 'Z"/>';
+      s += '<rect class="hit" data-i="' + i + '" x="' + (L + bw * i) + '" y="' + T + '" width="' + bw + '" height="' + (H - T - B) + '"/>';
+    });
+    s += '</g></svg>';
+    var tip = $('tip'); box.innerHTML = s; box.appendChild(tip);
+    [].forEach.call(box.querySelectorAll('rect.hit'), function (h) {
+      h.addEventListener('mouseenter', function () {
+        var i = +h.dataset.i, d = series[i];
+        [].forEach.call(box.querySelectorAll('path.bp'), function (p) { p.setAttribute('fill', +p.dataset.i === i ? '#14212B' : '#2F4A63'); });
+        tip.innerHTML = '<b>' + esc(fmtDay(d.day, true)) + '</b><br>' + nf.format(d.visitors) + ' visiteur' + (d.visitors > 1 ? 's' : '') + ' · ' + nf.format(d.views) + ' page' + (d.views > 1 ? 's' : '') + ' vue' + (d.views > 1 ? 's' : '');
+        var sx = box.clientWidth / W; tip.style.left = Math.min(box.clientWidth - 90, Math.max(90, (L + bw * i + bw / 2) * sx)) + 'px'; tip.style.top = (y(d.visitors) * (box.querySelector('svg').clientHeight / H)) + 'px'; tip.style.display = 'block';
+      });
+      h.addEventListener('mouseleave', function () { tip.style.display = 'none'; [].forEach.call(box.querySelectorAll('path.bp'), function (p) { p.setAttribute('fill', '#2F4A63'); }); });
+    });
+  }
+  var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last && !$('app').hidden) chart(last.series); }, 200); });
+  load();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,22 @@
    1. Renseigner les identifiants ci-dessous (vides = rien n'est chargé).
    2. Le paiement et l'achat sont suivis par le pixel personnalisé Shopify (Paramètres › Événements client),
       qui reçoit d'ici, par les attributs du panier, l'identifiant Google Analytics, le gclid et le choix cookies. */
+/* Mesure d'audience interne (back-office /admin.html) : sans cookie, sans identifiant conservé,
+   donc active sans accord (exemption CNIL). Envoie seulement la page, la provenance et, si présents,
+   la source de campagne (utm_source) et le fait d'arriver d'une annonce Google (sans l'identifiant du clic).
+   Désactivable par le visiteur sur la page Politique de cookies (otreau_nostat). */
+(function () {
+  try { if (localStorage.getItem('otreau_nostat')) return; } catch (e) {}
+  if (navigator.webdriver) return;
+  var q = new URLSearchParams(location.search), p = location.pathname;
+  if (/\/article\.html$/.test(p) && q.get('a')) p += '?a=' + encodeURIComponent(q.get('a'));
+  var body = JSON.stringify({ p: p, r: document.referrer || '', u: q.get('utm_source') || '', g: q.has('gclid') ? 1 : 0 });
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([body], { type: 'text/plain' }))) return;
+    fetch('/api/hit', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } });
+  } catch (e) {}
+})();
+
 (function () {
   var GA4_ID = 'G-BR4ENVJXN8'; // Google Analytics 4 (propriété otreau.com)
   var ADS_ID = 'AW-18586045570'; // Google Ads (conversion « Achat Otreau » : libellé dans le pixel Shopify)
