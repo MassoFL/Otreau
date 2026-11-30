@@ -397,10 +397,10 @@
       'main.pd .pd-gallery.has-story .pd-story-h,main.pd h1.pd-title{color:#123F72 !important}' +
       /* mobile : prix bien plus grand (« TTC » suit, à la même proportion) */
       'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important}' +
-      /* mobile : photo de la batterie centrée au-dessus des deux options, options rapprochées et centrées */
+      /* mobile : photo de la batterie, puis la question « Avec ou sans batterie ? », puis les deux options rapprochées et centrées */
       'main.pd .pd-batt-field{grid-template-columns:1fr auto 12px auto 1fr !important;column-gap:0 !important;row-gap:0 !important}' +
-      'main.pd .pd-batt-field > .pd-batt-q{grid-column:1/-1 !important;grid-row:1 !important}' +
-      'main.pd .pd-batt-field > .pd-batt-side{grid-column:1/-1 !important;grid-row:2 !important;height:100px !important;width:auto !important;margin:8px 0 12px !important;justify-self:center !important;align-self:center !important}' +
+      'main.pd .pd-batt-field > .pd-batt-q{grid-column:1/-1 !important;grid-row:2 !important;margin:0 0 10px !important}' +
+      'main.pd .pd-batt-field > .pd-batt-side{grid-column:1/-1 !important;grid-row:1 !important;height:100px !important;width:auto !important;margin:0 0 8px !important;justify-self:center !important;align-self:center !important}' +
       'main.pd .pd-batt-field > .pd-opts{grid-column:2/5 !important;grid-row:3 !important;display:grid !important;grid-template-columns:subgrid !important;gap:0 !important;width:auto !important}' +
       'main.pd .pd-batt-field > .pd-opts > .pd-opt:nth-child(1){grid-column:1}main.pd .pd-batt-field > .pd-opts > .pd-opt:nth-child(2){grid-column:3}' +
       '.pd-gallery.has-story .pd-story-p,.pd-gallery.has-story > .pd-story > .pd-story-l,.pd-gallery.has-story .pd-story-enter > .pd-story-l,.pd-gallery.has-story .pd-story-leave > .pd-story-l{display:none !important}' +
