@@ -1871,3 +1871,27 @@
   window.addEventListener('load', place); setTimeout(place, 300);
   if (mq) { if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place); }
 })();
+
+/* Footer mobile : la photo de fond se bloque sous la barre de navigation */
+(function () {
+  var mq = window.matchMedia ? matchMedia('(max-width:900px)') : null, f, h, on = false, tick = false;
+  function upd() {
+    tick = false;
+    if (!f) return;
+    if (!mq || !mq.matches) { if (on) { f.style.removeProperty('background-position'); on = false; } return; }
+    var nav = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    var y = Math.max(0, nav - f.getBoundingClientRect().top);
+    f.style.setProperty('background-position', '0 0, 50% ' + Math.round(y) + 'px', 'important');
+    on = true;
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+  function init() {
+    f = document.querySelector('footer.site-footer'); h = document.querySelector('header.site-header');
+    if (!f) return;
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', req); else if (mq.addListener) mq.addListener(req); }
+    upd();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
