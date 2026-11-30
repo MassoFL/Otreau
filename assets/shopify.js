@@ -395,8 +395,10 @@
       '.pd-gallery.has-story .pd-story-h{min-height:0 !important;font-size:20px !important;line-height:1.15 !important;font-weight:600 !important}' +
       /* mobile : le nom du produit et le sous-titre de la photo en bleu, comme le bandeau du haut */
       'main.pd .pd-gallery.has-story .pd-story-h,main.pd h1.pd-title{color:#123F72 !important}' +
-      /* mobile : prix bien plus grand (« TTC » suit, à la même proportion) */
-      'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important}' +
+      /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
+      'main.pd .pd-gallery .pd-cap{display:none !important}' +
+      /* mobile : prix bien plus grand, en bleu comme le bandeau ; « TTC » petit à côté */
+      'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important;color:#123F72 !important}main.pd .pd-price .ttc{font-size:16px !important;color:#123F72 !important;opacity:.75}' +
       /* mobile : photo de la batterie, puis la question « Avec ou sans batterie ? », puis les deux options rapprochées et centrées */
       'main.pd .pd-batt-field{grid-template-columns:1fr auto 12px auto 1fr !important;column-gap:0 !important;row-gap:0 !important}' +
       'main.pd .pd-batt-field > .pd-batt-q{grid-column:1/-1 !important;grid-row:2 !important;margin:0 0 10px !important}' +
