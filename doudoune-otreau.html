@@ -1374,7 +1374,7 @@ btn.addEventListener('click',function(){open(false)});lbtn.addEventListener('cli
 /* un lien vers un passage de l'article (ex. « réglable d'un simple bouton ») l'ouvre d'abord */
 function inside(h){try{var t=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));return t&&wrap.contains(t)}catch(e){return false}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&inside(a.getAttribute('href')))open(true)},true);
-/* l'article est ouvert par défaut */open(true);addEventListener('hashchange',function(){if(inside(location.hash)){open(true);var t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}});
+/* l'article est ouvert par défaut sur ordinateur ; sur mobile il reste replié (sauf lien direct vers une partie du texte) */if(!matchMedia('(max-width:900px)').matches||inside(location.hash))open(true);addEventListener('hashchange',function(){if(inside(location.hash)){open(true);var t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()}});
 })();</script>
 
 <section class="pd-size" id="guide-tailles" aria-labelledby="pd-size-title">
