@@ -394,8 +394,6 @@
       '.pd-gallery.has-story{grid-template-areas:"story" "main" "cap" "thumbs" !important}' +
       '.pd-gallery.has-story > .pd-story{margin:0 0 8px !important;align-self:start}' +
       '.pd-gallery.has-story .pd-story-h{min-height:0 !important;font-size:20px !important;line-height:1.15 !important;font-weight:600 !important}' +
-      /* mobile : le nom du produit et le sous-titre de la photo en bleu, comme le bandeau du haut */
-      'main.pd .pd-gallery.has-story .pd-story-h,main.pd h1.pd-title{color:#123F72 !important}' +
       /* mobile : traits de séparation sous le choix de batterie, la couleur et la taille */
       'main.pd .pd-info > .pd-batt-field,main.pd .pd-info > .pd-color-field,main.pd .pd-info > .pd-size-field{border-bottom:1px solid rgba(20,33,43,.14) !important;padding-bottom:12px !important;margin-bottom:14px !important}' +
       /* mobile : couleur, tailles et « En stock » plus serrés verticalement */
@@ -406,8 +404,8 @@
       'main.pd .pd-top > .pd-info > .pd-faq-row.pd-faq-row{margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-buy.pd-buy{margin-top:18px !important;margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-top:18px !important;padding-top:0 !important}main.pd .pd-trust-panel{margin-top:6px !important}' +
       /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
       'main.pd .pd-gallery .pd-cap{display:none !important}' +
-      /* mobile : prix bien plus grand, en bleu comme le bandeau ; « TTC » petit à côté */
-      'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important;color:#123F72 !important}main.pd .pd-price .ttc{font-size:16px !important;color:#123F72 !important;opacity:.75}' +
+      /* mobile : prix bien plus grand ; « TTC » petit à côté */
+      'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important}main.pd .pd-price .ttc{font-size:16px !important}' +
       /* mobile : photo du produit sur un présentoir tournant, très léger (comme les cartes de l'accueil), avec une ombre au sol */
       'main.pd .pd-gallery .pd-main{perspective:900px;overflow:visible !important}main.pd .pd-gallery .pd-main > img{position:relative;z-index:1;transform-origin:50% 60%;animation:pdTurn 9s ease-in-out infinite}' +
       'main.pd .pd-gallery .pd-main::after{content:"";position:absolute;left:22%;right:22%;bottom:2%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,33,43,.28),rgba(20,33,43,0));filter:blur(2px);z-index:0;pointer-events:none}' +
