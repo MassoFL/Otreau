@@ -404,8 +404,10 @@
       'main.pd .pd-top > .pd-info > .pd-faq-row.pd-faq-row{margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-buy.pd-buy{margin-top:18px !important;margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-top:18px !important;padding-top:0 !important}main.pd .pd-trust-panel{margin-top:6px !important}' +
       /* mobile : trait court et centré entre « Quelle taille choisir ? » et « La batterie est-elle incluse ? » */
       'main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field{border-top:0 !important;position:relative}main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field::before{content:"";position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:1px;background:#D9D3C7}' +
-      /* mobile : dans la description, le cadre des caractéristiques (batterie, niveaux de chaleur, fiche) d'abord, puis le texte */
-      'main.pd .pd-rv .pd-mag{display:flex !important;flex-direction:column}main.pd .pd-rv .pd-mag > .pd-heat{order:-1;margin-bottom:36px !important}' +
+      /* mobile : dans la description, le cadre des caractéristiques (batterie, niveaux de chaleur, fiche) d'abord, toujours affiché ; « Afficher la suite / moins » ne replie que le texte (déplacement fait en JS, en bas du fichier) */
+      'main.pd .pd-details > .pd-rv-pre{width:auto !important;margin-left:0 !important}main.pd .pd-details > .pd-mag-heat{display:block !important;width:auto !important;margin:0 0 36px !important}main.pd .pd-details > .pd-mag-heat > .pd-heat{margin-left:0 !important;margin-right:0 !important;width:auto !important;opacity:1 !important;translate:none !important;scale:none !important}' +
+      /* mobile : moins d'espace entre les onglets Service client / Livraison / Retour et la description, cadre des caractéristiques aussi large que celui du prix */
+      'main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-bottom:0 !important}main.pd .pd-top + .pd-details.pd-details{margin-top:28px !important}main.pd .pd-details .pd-rv .pd-mag{width:auto !important;margin-left:0 !important;margin-right:0 !important}main.pd .pd-details .pd-rv .pd-mag > .pd-heat{margin-left:0 !important;margin-right:0 !important;width:auto !important}' +
       /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
       'main.pd .pd-gallery .pd-cap{display:none !important}' +
       /* mobile : prix bien plus grand ; « TTC » petit à côté */
@@ -1840,4 +1842,30 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
   document.addEventListener('otreau:product', soon);
   if (window.ResizeObserver) { var ro = new ResizeObserver(soon); var mm = document.querySelector('.pd-main'); if (mm) ro.observe(mm); var ff = document.querySelector('.pd-batt-field'); if (ff) ro.observe(ff); }
+})();
+
+/* Fiche produit, mobile : le cadre des caractéristiques sort du bloc repliable de la description
+   et s'affiche toujours au-dessus ; « Afficher la suite / moins » ne concerne plus que le texte.
+   Sur ordinateur, il retrouve sa place d'origine. */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(max-width:900px)') : null;
+  function place() {
+    var det = document.querySelector('main.pd .pd-details'); if (!det || !mq) return;
+    var heat = det.querySelector('.pd-heat'); if (!heat) return;
+    var box = det.querySelector(':scope > .pd-mag-heat');
+    if (mq.matches) {
+      if (!heat._home) heat._home = { parent: heat.parentNode, next: heat.nextSibling };
+      if (!box) { box = document.createElement('div'); box.className = 'pd-mag pd-mag-heat'; }
+      if (heat.parentNode !== box) box.appendChild(heat);
+      var first = [].filter.call(det.children, function (c) { return c !== box && !c.classList.contains('sr-only'); })[0];
+      if (first && box.nextElementSibling !== first) det.insertBefore(box, first);
+      else if (!box.parentNode) det.appendChild(box);
+    } else if (box && heat.parentNode === box && heat._home) {
+      heat._home.parent.insertBefore(heat, heat._home.next && heat._home.next.parentNode === heat._home.parent ? heat._home.next : null);
+      box.remove();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  window.addEventListener('load', place); setTimeout(place, 300);
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place); }
 })();
