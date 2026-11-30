@@ -387,21 +387,23 @@
     '.pd-trust-tabs .pd-trust-tab{color:#8A949B !important;opacity:.85;transition:color .2s,opacity .2s,box-shadow .25s !important}.pd-trust-tabs .pd-trust-tab:hover{color:#14212B !important;opacity:1}' +
     '.pd-trust-tabs .pd-trust-tab{transition:transform .2s ease,color .2s ease}' +
     'main.pd .pd-info .pd-trust{margin-top:40px !important}main.pd .pd-top > .pd-info.is-fit > .pd-trust{padding-top:22px !important}' +
-    '.pd-trust-tabs .pd-trust-tab[aria-selected="true"]{transform:scale(1.22) !important;color:#123F72 !important;opacity:1;box-shadow:none !important;font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] span{font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] svg{stroke:#123F72 !important;stroke-width:2.4 !important}' +
+    '.pd-trust-tabs .pd-trust-tab[aria-selected="true"]{transform:scale(1.22) !important;color:#17703A !important;opacity:1;box-shadow:none !important;font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] span{font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] svg{stroke:#17703A !important;stroke-width:2.4 !important}' +
     '.pd-crumb{display:none !important}' +
     '@keyframes pdTurn{0%,100%{transform:rotateY(-5deg)}50%{transform:rotateY(5deg)}}@media (prefers-reduced-motion:reduce){main.pd .pd-gallery .pd-main > img{animation:none !important}}' +
     '@media (max-width:900px){' +
       '.pd-gallery.has-story{grid-template-areas:"story" "main" "cap" "thumbs" !important}' +
       '.pd-gallery.has-story > .pd-story{margin:0 0 8px !important;align-self:start}' +
       '.pd-gallery.has-story .pd-story-h{min-height:0 !important;font-size:20px !important;line-height:1.15 !important;font-weight:600 !important}' +
-      /* mobile : traits de séparation sous le choix de batterie, la couleur et la taille */
-      'main.pd .pd-info > .pd-batt-field,main.pd .pd-info > .pd-color-field,main.pd .pd-info > .pd-size-field{border-bottom:1px solid rgba(20,33,43,.14) !important;padding-bottom:12px !important;margin-bottom:14px !important}' +
+      /* mobile : prix, batterie, couleur et taille dans un même cadre fin, découpé en cases par les traits */
+      'main.pd .pd-info > .pd-batt-field,main.pd .pd-info > .pd-color-field,main.pd .pd-info > .pd-size-field{border:1px solid rgba(20,33,43,.14) !important;border-top:0 !important;padding:14px 10px 12px !important;margin:0 !important}main.pd .pd-info > .pd-size-field{margin-bottom:14px !important}' +
       /* mobile : couleur, tailles et « En stock » plus serrés verticalement */
       'main.pd .pd-info > .pd-color-field > .pd-opts{padding-top:4px !important;padding-bottom:4px !important}main.pd .pd-info > .pd-size-field > .pd-size-row{padding-top:6px !important;padding-bottom:6px !important}main.pd .pd-info > .pd-size-field > .pd-stock{margin-top:2px !important}' +
-      /* mobile : traits au-dessus et au-dessous du prix, bloc un peu descendu (« TTC » recalé sur la ligne du prix) */
-      'main.pd .pd-info > .pd-price{border-top:1px solid rgba(20,33,43,.14) !important;border-bottom:1px solid rgba(20,33,43,.14) !important;padding:14px 0 !important}main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-info > .pd-price.pd-price{margin-top:28px !important}main.pd .pd-info > .pd-price .ttc{bottom:18px !important}' +
+      /* mobile : le prix, première case du cadre, un peu descendu (« TTC » sur la ligne de base du prix) */
+      'main.pd .pd-info > .pd-price{border:1px solid rgba(20,33,43,.14) !important;padding:14px 0 !important;margin-bottom:0 !important}main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-info > .pd-price.pd-price{margin-top:28px !important;margin-bottom:0 !important}main.pd .pd-info > .pd-price .ttc{bottom:18px !important}' +
       /* mobile : « La batterie est-elle incluse ? », le bouton d'achat et les onglets Service client / Livraison / Retour plus rapprochés */
       'main.pd .pd-top > .pd-info > .pd-faq-row.pd-faq-row{margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-buy.pd-buy{margin-top:18px !important;margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-top:18px !important;padding-top:0 !important}main.pd .pd-trust-panel{margin-top:6px !important}' +
+      /* mobile : trait court et centré entre « Quelle taille choisir ? » et « La batterie est-elle incluse ? » */
+      'main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field{border-top:0 !important;position:relative}main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field::before{content:"";position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:1px;background:#D9D3C7}' +
       /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
       'main.pd .pd-gallery .pd-cap{display:none !important}' +
       /* mobile : prix bien plus grand ; « TTC » petit à côté */
