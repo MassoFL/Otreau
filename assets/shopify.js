@@ -389,6 +389,7 @@
     'main.pd .pd-info .pd-trust{margin-top:40px !important}main.pd .pd-top > .pd-info.is-fit > .pd-trust{padding-top:22px !important}' +
     '.pd-trust-tabs .pd-trust-tab[aria-selected="true"]{transform:scale(1.22) !important;color:#1F9D4E !important;opacity:1;box-shadow:none !important;font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] span{font-weight:800 !important}.pd-trust-tabs .pd-trust-tab[aria-selected="true"] svg{stroke:#1F9D4E !important;stroke-width:2.4 !important}' +
     '.pd-crumb{display:none !important}' +
+    '@keyframes pdTurn{0%,100%{transform:rotateY(-5deg)}50%{transform:rotateY(5deg)}}@media (prefers-reduced-motion:reduce){main.pd .pd-gallery .pd-main > img{animation:none !important}}' +
     '@media (max-width:900px){' +
       '.pd-gallery.has-story{grid-template-areas:"story" "main" "cap" "thumbs" !important}' +
       '.pd-gallery.has-story > .pd-story{margin:0 0 8px !important;align-self:start}' +
@@ -403,6 +404,9 @@
       'main.pd .pd-gallery .pd-cap{display:none !important}' +
       /* mobile : prix bien plus grand, en bleu comme le bandeau ; « TTC » petit à côté */
       'main.pd .pd-price{font-size:40px !important;line-height:1.1 !important;color:#123F72 !important}main.pd .pd-price .ttc{font-size:16px !important;color:#123F72 !important;opacity:.75}' +
+      /* mobile : photo du produit sur un présentoir tournant, très léger (comme les cartes de l'accueil), avec une ombre au sol */
+      'main.pd .pd-gallery .pd-main{perspective:900px;overflow:visible !important}main.pd .pd-gallery .pd-main > img{position:relative;z-index:1;transform-origin:50% 60%;animation:pdTurn 9s ease-in-out infinite}' +
+      'main.pd .pd-gallery .pd-main::after{content:"";position:absolute;left:22%;right:22%;bottom:2%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,33,43,.28),rgba(20,33,43,0));filter:blur(2px);z-index:0;pointer-events:none}' +
       /* mobile : photo de la batterie, puis la question « Avec ou sans batterie ? », puis les deux options rapprochées et centrées */
       'main.pd .pd-batt-field{grid-template-columns:1fr auto 12px auto 1fr !important;column-gap:0 !important;row-gap:0 !important}' +
       'main.pd .pd-batt-field > .pd-batt-q{grid-column:1/-1 !important;grid-row:2 !important;margin:0 0 10px !important}' +
