@@ -396,6 +396,7 @@
       '.pd-gallery.has-story .pd-story-h{min-height:0 !important;font-size:20px !important;line-height:1.15 !important;font-weight:600 !important}' +
       /* mobile : prix, batterie, couleur et taille dans un même cadre fin blanc, découpé en cases par les traits */
       'main.pd .pd-info > .pd-batt-field,main.pd .pd-info > .pd-color-field,main.pd .pd-info > .pd-size-field{border:1px solid #FFFFFF !important;border-top:0 !important;padding:14px 10px 12px !important;margin:0 !important}main.pd .pd-info > .pd-size-field{margin-bottom:14px !important}' +
+      'main.pd .pd-info > .pd-size-field:has(+ .pd-faq-row){border-bottom:0 !important;margin-bottom:0 !important;padding-bottom:4px !important}main.pd .pd-info > .pd-size-field + .pd-faq-row{border:1px solid #FFFFFF !important;border-top:0 !important;margin-top:0 !important;padding:6px 10px 14px !important}' +
       /* mobile : couleur, tailles et « En stock » plus serrés verticalement */
       'main.pd .pd-info > .pd-color-field > .pd-opts{padding-top:4px !important;padding-bottom:4px !important}main.pd .pd-info > .pd-size-field > .pd-size-row{padding-top:6px !important;padding-bottom:6px !important}main.pd .pd-info > .pd-size-field > .pd-stock{margin-top:2px !important}' +
       /* mobile : le prix, première case du cadre, un peu descendu (« TTC » sur la ligne de base du prix) */
