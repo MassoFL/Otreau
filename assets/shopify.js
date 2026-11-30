@@ -402,6 +402,8 @@
       'main.pd .pd-info > .pd-price{border:1px solid #FFFFFF !important;padding:14px 0 !important;margin-bottom:0 !important}main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-info > .pd-price.pd-price{margin-top:28px !important;margin-bottom:0 !important}main.pd .pd-info > .pd-price .ttc{bottom:18px !important}' +
       /* mobile : « La batterie est-elle incluse ? », le bouton d'achat et les onglets Service client / Livraison / Retour plus rapprochés */
       'main.pd .pd-top > .pd-info > .pd-faq-row.pd-faq-row{margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-buy.pd-buy{margin-top:18px !important;margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-top:18px !important;padding-top:0 !important}main.pd .pd-trust-panel{margin-top:6px !important}' +
+      /* mobile : pas de question « La batterie est-elle incluse ? » (le choix est déjà juste au-dessus) */
+      'main.pd .pd-faq-row > .pd-faq-field:not(.pd-wash){display:none !important}' +
       /* mobile : trait court et centré entre « Quelle taille choisir ? » et « La batterie est-elle incluse ? » */
       'main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field{border-top:0 !important;position:relative}main.pd .pd-faq-row > .pd-faq-field + .pd-faq-field::before{content:"";position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:1px;background:#D9D3C7}' +
       /* mobile : dans la description, le cadre des caractéristiques (batterie, niveaux de chaleur, fiche) d'abord, toujours affiché ; « Afficher la suite / moins » ne replie que le texte (déplacement fait en JS, en bas du fichier) */
