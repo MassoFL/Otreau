@@ -395,6 +395,10 @@
       '.pd-gallery.has-story .pd-story-h{min-height:0 !important;font-size:20px !important;line-height:1.15 !important;font-weight:600 !important}' +
       /* mobile : le nom du produit et le sous-titre de la photo en bleu, comme le bandeau du haut */
       'main.pd .pd-gallery.has-story .pd-story-h,main.pd h1.pd-title{color:#123F72 !important}' +
+      /* mobile : traits de séparation sous le choix de batterie, la couleur et la taille */
+      'main.pd .pd-info > .pd-batt-field,main.pd .pd-info > .pd-color-field,main.pd .pd-info > .pd-size-field{border-bottom:1px solid rgba(20,33,43,.14) !important;padding-bottom:16px !important}' +
+      /* mobile : traits au-dessus et au-dessous du prix (« TTC » recalé sur la ligne du prix) */
+      'main.pd .pd-info > .pd-price{border-top:1px solid rgba(20,33,43,.14) !important;border-bottom:1px solid rgba(20,33,43,.14) !important;padding:14px 0 !important}main.pd .pd-info > .pd-price .ttc{bottom:23px !important}' +
       /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
       'main.pd .pd-gallery .pd-cap{display:none !important}' +
       /* mobile : prix bien plus grand, en bleu comme le bandeau ; « TTC » petit à côté */
