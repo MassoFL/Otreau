@@ -399,7 +399,7 @@
       /* mobile : couleur, tailles et « En stock » plus serrés verticalement */
       'main.pd .pd-info > .pd-color-field > .pd-opts{padding-top:4px !important;padding-bottom:4px !important}main.pd .pd-info > .pd-size-field > .pd-size-row{padding-top:6px !important;padding-bottom:6px !important}main.pd .pd-info > .pd-size-field > .pd-stock{margin-top:2px !important}' +
       /* mobile : traits au-dessus et au-dessous du prix, bloc un peu descendu (« TTC » recalé sur la ligne du prix) */
-      'main.pd .pd-info > .pd-price{border-top:1px solid rgba(20,33,43,.14) !important;border-bottom:1px solid rgba(20,33,43,.14) !important;padding:14px 0 !important}main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-info > .pd-price.pd-price{margin-top:28px !important}main.pd .pd-info > .pd-price .ttc{bottom:23px !important}' +
+      'main.pd .pd-info > .pd-price{border-top:1px solid rgba(20,33,43,.14) !important;border-bottom:1px solid rgba(20,33,43,.14) !important;padding:14px 0 !important}main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-info > .pd-price.pd-price{margin-top:28px !important}main.pd .pd-info > .pd-price .ttc{bottom:18px !important}' +
       /* mobile : « La batterie est-elle incluse ? », le bouton d'achat et les onglets Service client / Livraison / Retour plus rapprochés */
       'main.pd .pd-top > .pd-info > .pd-faq-row.pd-faq-row{margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-buy.pd-buy{margin-top:18px !important;margin-bottom:12px !important}main.pd .pd-top > .pd-info > .pd-trust.pd-trust{margin-top:18px !important;padding-top:0 !important}main.pd .pd-trust-panel{margin-top:6px !important}' +
       /* mobile : pas de compteur de photos (« 01 — 07 ») sous la photo */
