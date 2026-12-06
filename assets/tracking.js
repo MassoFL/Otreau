@@ -20,8 +20,7 @@
 
 (function () {
   var GA4_ID = 'G-BR4ENVJXN8'; // Google Analytics 4 (propriété otreau.com)
-  var ADS_ID = 'AW-18586045570'; // Google Ads (conversion « Achat Otreau » : libellé dans le pixel Shopify)
-  var ADS_ID2 = 'AW-18602410390'; // sous-compte Google Ads (conversion « Purchase » : libellé dans le pixel Shopify)
+  var ADS_ID = 'AW-18602410390'; // Google Ads, compte Otreau 306-849-7776 (conversion « Purchase » : libellé dans le pixel Shopify)
   var ADS_ADD_TO_CART = ''; // facultatif : libellé de conversion « Ajout au panier », ex. 'AbCdEfGhIj'
 
   var CUR = 'EUR', QKEY = 'otreau_track_q', loaded = false;
@@ -63,13 +62,13 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     if (GA4_ID && consent().analytics) { gaOn = true; gtag('config', GA4_ID, { cookie_domain: 'otreau.com' }); }
-    if (ADS_ID && consent().ads) { adsOn = true; gtag('config', ADS_ID, { cookie_domain: 'otreau.com' }); if (ADS_ID2) gtag('config', ADS_ID2, { cookie_domain: 'otreau.com' }); }
+    if (ADS_ID && consent().ads) { adsOn = true; gtag('config', ADS_ID, { cookie_domain: 'otreau.com' }); }
     flush();
   }
   var adsOn = false, gaOn = false;
   document.addEventListener('otreau:consent', function () {
     keepGclid();
-    if (loaded) { setConsent('update'); if (GA4_ID && consent().analytics && !gaOn) { gaOn = true; gtag('config', GA4_ID, { cookie_domain: 'otreau.com' }); } if (ADS_ID && consent().ads && !adsOn) { adsOn = true; gtag('config', ADS_ID, { cookie_domain: 'otreau.com' }); if (ADS_ID2) gtag('config', ADS_ID2, { cookie_domain: 'otreau.com' }); } }
+    if (loaded) { setConsent('update'); if (GA4_ID && consent().analytics && !gaOn) { gaOn = true; gtag('config', GA4_ID, { cookie_domain: 'otreau.com' }); } if (ADS_ID && consent().ads && !adsOn) { adsOn = true; gtag('config', ADS_ID, { cookie_domain: 'otreau.com' }); } }
     load();
     var p = pending; pending = []; if (wanted()) p.forEach(function (e) { send(e[0], e[1]); });
   });
