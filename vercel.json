@@ -1,0 +1,417 @@
+{
+  "redirects": [
+    {
+      "source": "/article.html",
+      "missing": [
+        {
+          "type": "query",
+          "key": "a"
+        }
+      ],
+      "destination": "/blog.html",
+      "permanent": false
+    },
+    {
+      "source": "/index-diaporama.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/retractation.html",
+      "destination": "/politique-de-retour.html#retractation-en-ligne",
+      "permanent": false
+    },
+    {
+      "source": "/retractation",
+      "destination": "/politique-de-retour.html#retractation-en-ligne",
+      "permanent": false
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "veste"
+        }
+      ],
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "veste-otreau"
+        }
+      ],
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "doudoune"
+        }
+      ],
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "doudoune-otreau"
+        }
+      ],
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gilet"
+        }
+      ],
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gilet-otreau"
+        }
+      ],
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gilet-ultra-fin"
+        }
+      ],
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gilet-avec-capuche"
+        }
+      ],
+      "destination": "/gilet-avec-capuche-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gilet-camouflage"
+        }
+      ],
+      "destination": "/gilet-camouflage-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "softshell"
+        }
+      ],
+      "destination": "/softshell-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "sweet"
+        }
+      ],
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "sweat"
+        }
+      ],
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "sweat-fin"
+        }
+      ],
+      "destination": "/sweat-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "parka"
+        }
+      ],
+      "destination": "/parka-homme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "parka-femme"
+        }
+      ],
+      "destination": "/parka-femme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "veste-polaire"
+        }
+      ],
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "gants-chauffants"
+        }
+      ],
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "chaussettes-chauffantes"
+        }
+      ],
+      "destination": "/chaussettes-chauffantes-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "chauffe-mains"
+        }
+      ],
+      "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit.html",
+      "destination": "/collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/produit",
+      "destination": "/collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/veste-otreau",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/doudoune",
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet",
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-ultra-fin",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-avec-capuche",
+      "destination": "/gilet-avec-capuche-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-camouflage",
+      "destination": "/gilet-camouflage-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/softshell",
+      "destination": "/softshell-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweet",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat-fin",
+      "destination": "/sweat-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka",
+      "destination": "/parka-homme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-femme",
+      "destination": "/parka-femme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/veste-polaire",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gants-chauffants",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chaussettes-chauffantes",
+      "destination": "/chaussettes-chauffantes-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chauffe-mains",
+      "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/collections/:path*",
+      "destination": "/collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/collections",
+      "destination": "/collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/cgv.html",
+      "destination": "/conditions-generales.html",
+      "permanent": true
+    },
+    {
+      "source": "/cgv",
+      "destination": "/conditions-generales.html",
+      "permanent": true
+    },
+    {
+      "source": "/confidentialite.html",
+      "destination": "/politique-de-confidentialite.html",
+      "permanent": true
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/politique-de-confidentialite.html",
+      "permanent": true
+    },
+    {
+      "source": "/retours.html",
+      "destination": "/politique-de-retour.html",
+      "permanent": true
+    },
+    {
+      "source": "/retours",
+      "destination": "/politique-de-retour.html",
+      "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/merchant-feed.tsv",
+      "destination": "/api/feed"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}
