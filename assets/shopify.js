@@ -513,6 +513,8 @@
     '.pd-pack-items div.is-off .pd-pack-add{display:inline-flex;align-items:center}' +
     '.pd-arrow{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}' +
     '.pd-arrow:hover{opacity:1;background:#fff}' +
+    // Guide des tailles des pages produits : photo sans flèches, donc plus de lettres A, B, C, D dans le tableau
+    'main.pd #guide-tailles .size-table .key{display:none !important}' +
     '.pd-arrow svg{width:18px;height:18px;fill:none;stroke:#14212B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '.pd-arrow-prev{left:12px}.pd-arrow-next{right:12px}' +
     '.pd-main .pd-arrow,.pd-main .pd-count{opacity:0;pointer-events:none;transition:opacity .25s}' +
