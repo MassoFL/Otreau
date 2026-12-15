@@ -28,6 +28,14 @@ const TITLES = {
   'veste-polaire': 'Parka polaire chauffante Otreau', 'gants-chauffants': 'Gants chauffants Otreau',
   'chaussettes-chauffantes': 'Chaussettes chauffantes Otreau', 'chauffe-mains': 'Chauffe-mains Otreau'
 };
+// Caractéristiques ajoutées au titre (vérifiées sur les fiches produits / confirmées par M. Assimi)
+const FEATS = {
+  'veste-otreau': '4 zones, 3 niveaux de chaleur', 'doudoune': '19 zones, 3 niveaux de chaleur', 'gilet': '21 zones, 3 niveaux de chaleur',
+  'gilet-ultra-fin': '5 zones, 3 niveaux de chaleur', 'gilet-avec-capuche': '9 zones, 3 niveaux de chaleur', 'gilet-camouflage': '9 zones, 3 niveaux de chaleur',
+  'softshell': '9 zones, 3 niveaux de chaleur', 'sweet': '9 zones, 3 niveaux de chaleur', 'sweat-fin': '5 zones, 3 niveaux de chaleur',
+  'parka': '3 zones, 3 niveaux de chaleur', 'parka-femme': '3 zones, 3 niveaux de chaleur', 'veste-polaire': '4 zones, 3 niveaux de chaleur',
+  'gants-chauffants': '3 niveaux de chaleur', 'chaussettes-chauffantes': '3 niveaux de chaleur', 'chauffe-mains': '3 niveaux de chaleur'
+};
 const GENDER = { 'parka': 'male', 'parka-femme': 'female' }; // les autres : unisex
 const ONE_SIZE = ['gants-chauffants', 'chaussettes-chauffantes', 'chauffe-mains'];
 
@@ -60,7 +68,7 @@ module.exports = async function handler(req, res) {
         const extra = [batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
         const img = (v.image && v.image.url) || imgs[0] || '';
         rows.push([
-          vid, p.handle, (TITLES[p.handle] || p.title) + (extra ? ' – ' + extra : ''), (p.description || TITLES[p.handle] || p.title).slice(0, 4900),
+          vid, p.handle, (TITLES[p.handle] || p.title) + (FEATS[p.handle] ? ' ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), (p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
           v.availableForSale ? 'in_stock' : 'out_of_stock', Number(v.price.amount).toFixed(2) + ' ' + v.price.currencyCode,
           'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::3.20 EUR', '', '1', '2'
