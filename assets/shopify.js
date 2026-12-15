@@ -1042,7 +1042,7 @@
     fitInfo(); window.addEventListener('resize', fitInfo); window.addEventListener('load', fitInfo);
     if (window.ResizeObserver) { var ro = new ResizeObserver(function () { requestAnimationFrame(fitInfo); }); ro.observe(thumbs); var tp = info && info.querySelector('.pd-trust-panel'); if (tp) ro.observe(tp); }
   }
-  /* ---------- Page produit, mobile : date de livraison estimée et barre d'achat fixe ---------- */
+  /* ---------- Page produit (mobile et ordinateur) : date de livraison estimée et barre d'achat fixe ---------- */
   // Tout est lu dans la page (options choisies, prix, bouton) : rien d'autre à brancher.
   function pdExtras() {
     var info = document.querySelector('main.pd .pd-info'), priceEl = document.getElementById('pd-price'), addBtn = document.querySelector('.pd-add');
@@ -1051,21 +1051,20 @@
     if (!document.getElementById('pd-extras-css')) {
       var st = document.createElement('style'); st.id = 'pd-extras-css';
       st.textContent = '' +
-        '.pd-eta,.pd-sticky{display:none}' +
-        '@media (max-width:900px){' +
-          'main.pd .pd-info > .pd-eta{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;padding:12px 14px;border:1px solid #FFFFFF;background:rgba(255,255,255,.55);text-align:left;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45;color:#14212B}' +
-          'main.pd .pd-info > .pd-eta[hidden]{display:none}' +
-          '.pd-eta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.15)}' +
-          '.pd-eta p{margin:0}.pd-eta small{display:block;margin-top:2px;font-size:12px;color:#55616B}' +
-          '.pd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
-          '.pd-sticky.is-on{transform:none}' +
-          '.pd-sticky-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-family:Manrope,sans-serif;color:#14212B}' +
-          '.pd-sticky-n{font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-          '.pd-sticky-o{font-size:12px;color:#55616B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-          '.pd-sticky-b{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#14212B;color:#FFFFFF;font-family:Manrope,sans-serif;font-weight:700;font-size:14px;cursor:pointer}' +
-          '.pd-sticky-b:disabled{opacity:.5;cursor:default}' +
-          '@media (prefers-reduced-motion:reduce){.pd-sticky{transition:none}}' +
-        '}';
+        'main.pd .pd-eta{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;padding:12px 14px;border:1px solid #FFFFFF;background:rgba(255,255,255,.55);text-align:left;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45;color:#14212B}' +
+        'main.pd .pd-eta[hidden]{display:none}' +
+        '.pd-eta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.15)}' +
+        '.pd-eta p{margin:0}.pd-eta small{display:block;margin-top:2px;font-size:12px;color:#55616B}' +
+        '.pd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
+        '.pd-sticky.is-on{transform:none}' +
+        '.pd-sticky-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-family:Manrope,sans-serif;color:#14212B}' +
+        '.pd-sticky-n{font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '.pd-sticky-o{font-size:12px;color:#55616B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '.pd-sticky-b{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#14212B;color:#FFFFFF;font-family:Manrope,sans-serif;font-weight:700;font-size:14px;cursor:pointer}' +
+        '.pd-sticky-b:disabled{opacity:.5;cursor:default}' +
+        // ordinateur : même barre, contenu centré sur la largeur du site
+        '@media (min-width:901px){main.pd .pd-eta{margin:14px 0}.pd-sticky{gap:16px;padding:12px max(24px,calc(50% - 560px))}.pd-sticky-t{flex-direction:row;align-items:baseline;gap:14px}.pd-sticky-n{font-size:15px}.pd-sticky-o{font-size:14px}.pd-sticky-b{min-height:48px;padding:0 32px;font-size:15px}}' +
+        '@media (prefers-reduced-motion:reduce){.pd-sticky{transition:none}}';
       document.head.appendChild(st);
     }
 
@@ -1141,7 +1140,7 @@
       addBtn.addEventListener('click', function () { say('La boutique ouvre très bientôt : ce produit n’est pas encore disponible à la commande.'); });
       return;
     }
-    pdExtras(); // mobile : date de livraison estimée, barre d'achat fixe
+    pdExtras(); // date de livraison estimée, barre d'achat fixe
 
     // Titre, description et galerie depuis Shopify
     var h1 = document.querySelector('.pd-title');
