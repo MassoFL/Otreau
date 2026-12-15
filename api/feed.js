@@ -56,7 +56,8 @@ module.exports = async function handler(req, res) {
         const opt = (n) => (v.selectedOptions.find((o) => norm(o.name) === n) || {}).value || '';
         const size = ONE_SIZE.includes(p.handle) ? 'Taille unique' : opt('taille');
         const batt = opt('batterie'), color = opt('couleur') || COLORS[p.handle] || '';
-        const extra = [size && size !== 'Taille unique' ? 'Taille ' + size : '', batt].filter(Boolean).join(' – ');
+        // Ordre : batterie (info qui compte) puis couleur, taille en dernier (souvent tronquée par Google)
+        const extra = [batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
         const img = (v.image && v.image.url) || imgs[0] || '';
         rows.push([
           vid, p.handle, (TITLES[p.handle] || p.title) + (extra ? ' – ' + extra : ''), (p.description || TITLES[p.handle] || p.title).slice(0, 4900),
