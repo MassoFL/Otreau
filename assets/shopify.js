@@ -1529,6 +1529,24 @@
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     var cap = document.querySelector('.pd-cap');
     if (!cap) { cap = document.createElement('div'); cap.className = 'pd-cap'; cap.innerHTML = '<span class="pd-cap-n"></span>'; main.insertAdjacentElement('afterend', cap); }
+    // Préchargement : les photos voisines sont téléchargées et décodées à l'avance, pour que la flèche réagisse tout de suite
+    var PRE = {};
+    function bigSrc(it) { return it.type === 'video' ? (it.poster ? sized(it.poster, 1200) : '') : sized(it.src, 1400); }
+    function preload(k) {
+      k = (k + items.length) % items.length; var it = items[k], src = bigSrc(it);
+      if (!src || PRE[src]) return PRE[src];
+      var im = new Image(); im.decoding = 'async'; im.src = src;
+      im._ready = (im.decode ? im.decode() : new Promise(function (ok) { im.onload = ok; })).catch(function () {});
+      return (PRE[src] = im);
+    }
+    function preloadAround(i) { [1, -1, 2, 3].forEach(function (d) { preload(i + d); }); }
+    var want = -1;
+    function goTo(i, d) {
+      var im = preload(i); want = i;
+      if (!im || (im.complete && im.naturalWidth)) { render(i, d); return; }
+      var done = false, fire = function () { if (done || want !== i) return; done = true; render(i, d); };
+      im._ready.then(fire); setTimeout(fire, 700); // au pire on n'attend pas plus de 0,7 s
+    }
     function render(i, dir) {
       var it = items[i];
       var prevNode = dir ? main.querySelector(':scope > img, :scope > video') : null;
@@ -1576,6 +1594,7 @@
       cur = i; if (i < start || i >= start + PER) { start = Math.floor(i / PER) * PER; drawThumbs(); }
       storyDir = dir || 0; updateStory(it);
       if (api.onChange) api.onChange(i);
+      preloadAround(i);
       [].slice.call(thumbsBox.querySelectorAll('[data-i]')).forEach(function (b) { b.classList.toggle('is-active', +b.dataset.i === i); });
     }
     // une seule ligne de miniatures ; s'il y en a trop, une case « … » affiche les suivantes
@@ -1592,7 +1611,7 @@
         b.innerHTML = (src ? '<img src="' + esc(sized(src, 200)) + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block">' : '<span>Vidéo</span>') +
           (it.type === 'video' ? '<span class="pd-thumb-play" aria-hidden="true"></span>' : '');
         b.classList.toggle('is-active', i === cur);
-        b.addEventListener('click', function () { if (i !== cur) render(i, i > cur ? 1 : -1); });
+        b.addEventListener('click', function () { if (i !== cur) goTo(i, i > cur ? 1 : -1); });
         thumbsBox.appendChild(b);
       });
       if (items.length > MAX) {
@@ -1609,13 +1628,13 @@
         var a = document.createElement('button'); a.type = 'button'; a.className = 'pd-arrow pd-arrow-' + dir;
         a.setAttribute('aria-label', dir === 'prev' ? 'Visuel précédent' : 'Visuel suivant');
         a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
-        a.addEventListener('click', function () { var d = dir === 'prev' ? -1 : 1; render((cur + d + items.length) % items.length, d); });
+        a.addEventListener('click', function () { var d = dir === 'prev' ? -1 : 1; goTo((cur + d + items.length) % items.length, d); });
         main.appendChild(a);
       });
       // Balayage au doigt : la photo suit le doigt, la suivante (ou la précédente) arrive à côté
       var x0 = null, y0 = 0, dx = 0, axis = null, peek = null, peekDir = 0, t0 = 0, busy = false;
       function curNode() { return main.querySelector(':scope > img, :scope > video'); }
-      function srcOf(k) { var it = items[k]; return it.type === 'video' ? (it.poster ? sized(it.poster, 1200) : '') : sized(it.src, 1400); }
+      function srcOf(k) { return bigSrc(items[k]); }
       function setPeek(dir) {
         if (peekDir === dir && peek) return;
         if (peek) { peek.remove(); peek = null; }
