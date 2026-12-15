@@ -1042,6 +1042,94 @@
     fitInfo(); window.addEventListener('resize', fitInfo); window.addEventListener('load', fitInfo);
     if (window.ResizeObserver) { var ro = new ResizeObserver(function () { requestAnimationFrame(fitInfo); }); ro.observe(thumbs); var tp = info && info.querySelector('.pd-trust-panel'); if (tp) ro.observe(tp); }
   }
+  /* ---------- Page produit, mobile : date de livraison estimée et barre d'achat fixe ---------- */
+  // Tout est lu dans la page (options choisies, prix, bouton) : rien d'autre à brancher.
+  function pdExtras() {
+    var info = document.querySelector('main.pd .pd-info'), priceEl = document.getElementById('pd-price'), addBtn = document.querySelector('.pd-add');
+    var buy = addBtn && addBtn.closest('.pd-buy');
+    if (!info || !priceEl || !buy || document.querySelector('.pd-eta')) return;
+    if (!document.getElementById('pd-extras-css')) {
+      var st = document.createElement('style'); st.id = 'pd-extras-css';
+      st.textContent = '' +
+        '.pd-eta,.pd-sticky{display:none}' +
+        '@media (max-width:900px){' +
+          'main.pd .pd-info > .pd-eta{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;padding:12px 14px;border:1px solid #FFFFFF;background:rgba(255,255,255,.55);text-align:left;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45;color:#14212B}' +
+          'main.pd .pd-info > .pd-eta[hidden]{display:none}' +
+          '.pd-eta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.15)}' +
+          '.pd-eta p{margin:0}.pd-eta small{display:block;margin-top:2px;font-size:12px;color:#55616B}' +
+          '.pd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
+          '.pd-sticky.is-on{transform:none}' +
+          '.pd-sticky-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-family:Manrope,sans-serif;color:#14212B}' +
+          '.pd-sticky-n{font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+          '.pd-sticky-o{font-size:12px;color:#55616B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+          '.pd-sticky-b{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#14212B;color:#FFFFFF;font-family:Manrope,sans-serif;font-weight:700;font-size:14px;cursor:pointer}' +
+          '.pd-sticky-b:disabled{opacity:.5;cursor:default}' +
+          '@media (prefers-reduced-motion:reduce){.pd-sticky{transition:none}}' +
+        '}';
+      document.head.appendChild(st);
+    }
+
+    // 1. Date de livraison estimée : commande avant 14 h (heure de Paris), puis 7 à 10 jours ouvrés (réglages du Merchant Center)
+    var eta = document.createElement('div'); eta.className = 'pd-eta'; eta.setAttribute('aria-live', 'polite');
+    buy.insertAdjacentElement('afterend', eta);
+    var D = 864e5;
+    function easter(y) {
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      return Date.UTC(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1, 12);
+    }
+    function closed(t) { // week-end ou jour férié en France
+      var x = new Date(t), wd = x.getUTCDay(), md = (x.getUTCMonth() + 1) + '-' + x.getUTCDate(), e = easter(x.getUTCFullYear());
+      return wd === 0 || wd === 6 || ['1-1', '5-1', '5-8', '7-14', '8-15', '11-1', '11-11', '12-25'].indexOf(md) > -1 || [e + D, e + 39 * D, e + 50 * D].indexOf(t) > -1;
+    }
+    function addDays(t, n) { while (n > 0) { t += D; if (!closed(t)) n--; } return t; }
+    function fmt(t) { return new Date(t).toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }); }
+    function etaHtml() {
+      var p = {};
+      try { new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); }
+      catch (e) { return ''; }
+      var t = Date.UTC(+p.year, +p.month - 1, +p.day, 12);
+      if (closed(t) || (+p.hour % 24) >= 14) t = addDays(t, 1); // jour de prise en charge
+      return '<span class="pd-eta-dot" aria-hidden="true"></span><p><strong>Livraison estimée</strong> entre le ' + fmt(addDays(t, 7)) + ' et le ' + fmt(addDays(t, 10)) +
+        '<small>Commande avant 14 h (heure de Paris), expédiée sous 1 à 2 jours ouvrés, suivi par e-mail.</small></p>';
+    }
+
+    // 2. Barre d'achat fixe en bas de l'écran, une fois le bouton d'achat dépassé
+    var bar = document.createElement('div'); bar.className = 'pd-sticky'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<div class="pd-sticky-t"><span class="pd-sticky-n"></span><span class="pd-sticky-o"></span></div><button type="button" class="pd-sticky-b" tabindex="-1">Ajouter au panier</button>';
+    document.body.appendChild(bar);
+    var barBtn = bar.querySelector('.pd-sticky-b');
+    barBtn.addEventListener('click', function () { addBtn.click(); });
+    var pastBuy = false, footVisible = false;
+    function showBar() {
+      var on = pastBuy && !footVisible;
+      bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barBtn.tabIndex = on ? 0 : -1;
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { pastBuy = !e.isIntersecting && e.boundingClientRect.bottom < 0; }); showBar(); }).observe(buy);
+      var foot = document.querySelector('footer');
+      if (foot) new IntersectionObserver(function (es) { es.forEach(function (e) { footVisible = e.isIntersecting; }); showBar(); }).observe(foot);
+    }
+
+    // Mise à jour quand le client change d'option
+    var last = '';
+    function sync() {
+      var title = (document.querySelector('.pd-title') || {}).textContent || '';
+      var opts = [].slice.call(info.querySelectorAll('.pd-field:not([hidden]) [aria-pressed="true"]')).map(function (b) { return b.textContent.trim() || b.dataset.value; }).filter(Boolean);
+      var price = priceEl.textContent.replace(/\s+/g, ' ').trim();
+      var key = title + '|' + opts.join() + '|' + price + '|' + addBtn.disabled;
+      if (key === last) return; last = key;
+      eta.hidden = addBtn.disabled; if (!eta.hidden) eta.innerHTML = etaHtml();
+      bar.querySelector('.pd-sticky-n').textContent = title.trim();
+      bar.querySelector('.pd-sticky-o').textContent = [price].concat(opts).join(' · ');
+      barBtn.disabled = addBtn.disabled; barBtn.textContent = addBtn.disabled ? 'Épuisé' : 'Ajouter au panier';
+    }
+    var q = 0;
+    new MutationObserver(function () { if (!q) q = requestAnimationFrame(function () { q = 0; sync(); }); })
+      .observe(info, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'disabled', 'hidden'] });
+    sync();
+  }
+
   function initProductPage(p) {
     if (pdInfo) buildStory(pdInfo.dataset.shopifyHandle);
     var addBtn = document.querySelector('.pd-add'), priceEl = document.getElementById('pd-price'), qtyEl = document.getElementById('pd-qty');
@@ -1053,6 +1141,7 @@
       addBtn.addEventListener('click', function () { say('La boutique ouvre très bientôt : ce produit n’est pas encore disponible à la commande.'); });
       return;
     }
+    pdExtras(); // mobile : date de livraison estimée, barre d'achat fixe
 
     // Titre, description et galerie depuis Shopify
     var h1 = document.querySelector('.pd-title');
