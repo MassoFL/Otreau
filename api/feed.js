@@ -76,7 +76,7 @@ module.exports = async function handler(req, res) {
       }
     }
     res.setHeader('Content-Type', 'text/tab-separated-values; charset=utf-8');
-    res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=300');
     return res.status(200).send(rows.join('\n') + '\n');
   } catch (e) {
     console.error(e);
