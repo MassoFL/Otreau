@@ -1222,18 +1222,16 @@
       if (!vals.length || vals.some(function (v) { return norm(v).indexOf('sans') === 0; })) return;
       g.field.classList.add('is-included');
       var q = g.field.querySelector('.pd-batt-q'); if (q) q.textContent = 'Batterie incluse';
-      var cap = /(\d{1,3}(?:[\s  ]\d{3})+|\d{4,6})\s*mAh/.exec(document.querySelector('main') ? document.querySelector('main').textContent : '');
-      var what = p.title ? 'votre ' + baseTitle(p.title).toLocaleLowerCase('fr-FR') : 'votre vêtement';
-      var note = document.createElement('p'); note.className = 'pd-batt-note';
-      note.textContent = (cap ? 'Batterie ' + cap[1].replace(/\s/g, ' ') + ' mAh' : 'Batterie rechargeable') + ' fournie avec ' + what + ', prête à chauffer.';
-      g.box.insertAdjacentElement('afterend', note);
+      // nom du produit sans article (« La veste » → « veste ») pour écrire « votre veste »
+      var what = p.title ? 'votre ' + baseTitle(p.title).toLocaleLowerCase('fr-FR').replace(/^(la|le|les)\s+|^l['’]\s*/, '') : 'votre vêtement';
       var fa = document.querySelector('.pd-faq-row .pd-faq-field:not(.pd-wash) .pd-a');
       if (fa) fa.textContent = 'Oui, elle est fournie avec ' + what;
       if (!document.getElementById('pd-batt-inc-css')) {
         var bs = document.createElement('style'); bs.id = 'pd-batt-inc-css';
         bs.textContent = 'main.pd .pd-batt-field.is-included > .pd-opts{display:none !important}' +
-          'main.pd .pd-batt-field.is-included > .pd-batt-q{color:#14212B !important}' +
-          'main.pd .pd-batt-field.is-included > .pd-batt-note{grid-column:1 / -1 !important;grid-row:3 !important;margin:0 !important;text-align:center;font:500 14px/1.45 Manrope,sans-serif;color:#14212B}';
+          'main.pd .pd-batt-field.is-included > .pd-batt-q{color:#14212B !important;grid-column:1 / -1 !important;grid-row:2 !important}' +
+          'main.pd .pd-batt-field.is-included > .pd-batt-side{grid-column:1 / -1 !important;grid-row:1 !important;justify-self:center !important;align-self:center !important;margin:0 0 8px !important;height:96px !important;transform:none !important}' +
+          'main.pd .pd-batt-field.is-included > .pd-batt-q{margin-bottom:0 !important}';
         document.head.appendChild(bs);
       }
     });
@@ -1966,6 +1964,8 @@
     if (!img || !main) return;
     var opts = img.parentNode.querySelector('.pd-opts'); if (!opts) return;
     img.style.transform = '';
+    // batterie incluse : les boutons sont masqués, la photo reste dans son encadré
+    if (img.parentNode.classList.contains('is-included') || !opts.offsetWidth) return;
     var m = main.getBoundingClientRect(), o = opts.getBoundingClientRect(), i = img.getBoundingClientRect();
     var side = m.right <= i.left && m.bottom > i.top && m.top < i.bottom;
     if (!side) return;
