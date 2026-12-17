@@ -1250,17 +1250,20 @@
       g.field.classList.add('is-excluded');
       var q = g.field.querySelector('.pd-batt-q'); if (q) q.textContent = 'Batterie non incluse';
       var note = document.createElement('p'); note.className = 'pd-batt-note';
-      note.innerHTML = 'Compatible avec toute batterie externe USB 5&nbsp;V&nbsp;/&nbsp;2&nbsp;A.<br>10&nbsp;000&nbsp;mAh conseillés pour une journée.';
+      note.innerHTML = 'Compatible avec <b>toute batterie USB 5&nbsp;V&nbsp;/&nbsp;2&nbsp;A</b>,<br>comme celle de votre téléphone. 10&nbsp;000&nbsp;mAh pour une journée.';
       g.box.insertAdjacentElement('afterend', note);
       var fa = document.querySelector('.pd-faq-row .pd-faq-field:not(.pd-wash) .pd-a');
       if (fa) fa.textContent = 'Non, toute batterie USB 5\u00a0V / 2\u00a0A convient';
       if (!document.getElementById('pd-batt-exc-css')) {
         var es = document.createElement('style'); es.id = 'pd-batt-exc-css';
         es.textContent = 'main.pd .pd-batt-field.is-excluded > .pd-opts,main.pd .pd-batt-field.is-excluded > .pd-batt-side{display:none !important}' +
-          'main.pd .pd-batt-field.is-excluded{display:block !important}' +
+          'main.pd .pd-batt-field.is-excluded{display:flex !important;flex-direction:column;align-items:center;gap:12px}' +
           'main.pd .pd-info > .pd-batt-field.is-excluded{padding:20px 10px !important}' +
-          'main.pd .pd-batt-field.is-excluded > .pd-batt-q{display:block !important;margin:0 0 8px !important;text-align:center;color:#14212B !important}' +
-          'main.pd .pd-batt-field.is-excluded > .pd-batt-note{margin:0 !important;text-align:center;font:500 14px/1.5 Manrope,sans-serif;color:#55616B}';
+          // pastille sombre avec une prise USB, pendant de la pastille orange « Batterie incluse »
+          'main.pd .pd-batt-field.is-excluded > .pd-batt-q{display:inline-flex !important;align-items:center;gap:8px;margin:0 !important;padding:9px 18px 9px 14px !important;border-radius:999px;background:#14212B;color:#FFFFFF !important;font:800 13px/1 Manrope,sans-serif !important;letter-spacing:.08em !important;text-transform:uppercase;box-shadow:0 8px 22px -12px rgba(20,33,43,.6)}' +
+          'main.pd .pd-batt-field.is-excluded > .pd-batt-q::before{content:"";width:16px;height:16px;flex:none;background:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 2v6M15 2v6%27/%3E%3Cpath d=%27M6 8h12v4a6 6 0 0 1-12 0z%27/%3E%3Cpath d=%27M12 18v4%27/%3E%3C/svg%3E\") center/contain no-repeat}' +
+          'main.pd .pd-batt-field.is-excluded > .pd-batt-note{margin:0 !important;text-align:center;font:500 14px/1.5 Manrope,sans-serif;color:#55616B}' +
+          'main.pd .pd-batt-field.is-excluded > .pd-batt-note b{color:#14212B;font-weight:700}';
         document.head.appendChild(es);
       }
     });
