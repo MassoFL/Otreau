@@ -197,6 +197,28 @@
       });
     });
   }
+  // Batterie d'un produit : 'included' (option Batterie sans valeur « Sans »), 'option' (les deux), 'none' (pas d'option Batterie)
+  function battMode(p) {
+    var o = optionOf(p, 'Batterie'); if (!o) return 'none';
+    return o.optionValues.some(function (v) { return norm(v.name).indexOf('sans') === 0; }) ? 'option' : 'included';
+  }
+  // écart de prix entre les versions avec et sans batterie (le plus petit prix de chaque côté), en euros entiers
+  function battExtra(p) {
+    var isSans = function (v) { return v.selectedOptions.some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') === 0; }); };
+    var low = function (l) { return l.length ? Math.min.apply(null, l.map(function (v) { return parseFloat(v.price.amount); })) : NaN; };
+    var d = Math.round(low(p.variants.nodes.filter(function (v) { return !isSans(v); })) - low(p.variants.nodes.filter(isSans)));
+    return d > 0 ? d : 0;
+  }
+  // ligne « batterie » des caractéristiques d'une carte produit, alignée sur Shopify
+  function battFeat(el, p, mode) {
+    var li = [].slice.call(el.querySelectorAll('.pc-feats li')).filter(function (x) { return /batterie/i.test(x.textContent); })[0];
+    if (!li) return;
+    if (mode === 'none') { li.remove(); return; }
+    var sp = li.querySelector('span') || li;
+    if (mode === 'included') sp.textContent = 'Batterie incluse';
+    else { var d = battExtra(p); sp.textContent = 'Batterie en option' + (d ? ' (+' + d + '\u00a0€)' : ''); }
+    var ul = li.closest('.pc-feats'); if (ul && mode === 'option') ul.setAttribute('aria-label', 'Caractéristiques de l’article');
+  }
   // variantes « avec batterie » (toutes si le produit n'a pas d'option Batterie)
   function withBattery(p) {
     var opt = optionOf(p, 'Batterie'); if (!opt) return p.variants.nodes;
@@ -765,12 +787,16 @@
       else if (vid) { var ph2 = document.createElement('div'); ph2.className = 'pc-ph'; ph2.setAttribute('style', 'width:100%;aspect-ratio:1/1;background:#EFEFEF'); vid.replaceWith(ph2); }
       var price = el.querySelector('.pc-price');
       if (!price && h3) { price = document.createElement('p'); price.className = 'pc-price'; h3.insertAdjacentElement('afterend', price); }
+      // Batterie, d'après Shopify : « incluse » (plus de version Sans batterie), « en option » (les deux versions existent)
+      // ou sans objet (pas d'option Batterie : gants, chaussettes, chauffe-mains)
+      var bMode = battMode(p);
       if (price) {
-        // prix affiché = version AVEC batterie
-        var pv = withBattery(p), lo = pv.reduce(function (a, b) { return parseFloat(b.price.amount) < parseFloat(a.price.amount) ? b : a; });
+        // prix affiché : batterie incluse → version avec batterie ; batterie en option → prix le plus bas (sans batterie)
+        var pv = bMode === 'option' ? p.variants.nodes : withBattery(p), lo = pv.reduce(function (a, b) { return parseFloat(b.price.amount) < parseFloat(a.price.amount) ? b : a; });
         var multi = pv.some(function (v) { return v.price.amount !== lo.price.amount; });
         price.innerHTML = (multi ? 'Dès ' : '') + ttc(lo.price);
       }
+      battFeat(el, p, bMode);
       cardColors(el, p);
       var sizes = el.querySelector('.pc-sizes'), opt = optionOf(p, 'Taille');
       if (sizes && !opt) sizes.hidden = true;   // produit sans option Taille dans Shopify

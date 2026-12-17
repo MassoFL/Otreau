@@ -270,7 +270,57 @@
       "permanent": true
     },
     {
+      "source": "/products/veste-otreau.html",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/veste",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/veste.html",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/la-veste-otreau",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/la-veste-otreau.html",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/la-veste",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/la-veste.html",
+      "destination": "/veste-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/doudoune",
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/doudoune.html",
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/doudoune-otreau",
+      "destination": "/doudoune-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/doudoune-otreau.html",
       "destination": "/doudoune-otreau.html",
       "permanent": true
     },
@@ -280,7 +330,47 @@
       "permanent": true
     },
     {
+      "source": "/products/gilet.html",
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-otreau",
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-otreau.html",
+      "destination": "/gilet-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/gilet-ultra-fin",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-ultra-fin.html",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-ultra-fin-otreau",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-ultra-fin-otreau.html",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-fin-otreau",
+      "destination": "/gilet-ultra-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-fin-otreau.html",
       "destination": "/gilet-ultra-fin-otreau.html",
       "permanent": true
     },
@@ -290,7 +380,37 @@
       "permanent": true
     },
     {
+      "source": "/products/gilet-avec-capuche.html",
+      "destination": "/gilet-avec-capuche-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-avec-capuche-otreau",
+      "destination": "/gilet-avec-capuche-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-avec-capuche-otreau.html",
+      "destination": "/gilet-avec-capuche-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/gilet-camouflage",
+      "destination": "/gilet-camouflage-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-camouflage.html",
+      "destination": "/gilet-camouflage-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-camouflage-otreau",
+      "destination": "/gilet-camouflage-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-camouflage-otreau.html",
       "destination": "/gilet-camouflage-otreau.html",
       "permanent": true
     },
@@ -300,7 +420,47 @@
       "permanent": true
     },
     {
+      "source": "/products/softshell.html",
+      "destination": "/softshell-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/softshell-otreau",
+      "destination": "/softshell-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/softshell-otreau.html",
+      "destination": "/softshell-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/sweet",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweet.html",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat.html",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat-otreau",
+      "destination": "/sweat-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat-otreau.html",
       "destination": "/sweat-otreau.html",
       "permanent": true
     },
@@ -310,7 +470,37 @@
       "permanent": true
     },
     {
+      "source": "/products/sweat-fin.html",
+      "destination": "/sweat-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat-fin-otreau",
+      "destination": "/sweat-fin-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/sweat-fin-otreau.html",
+      "destination": "/sweat-fin-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/parka",
+      "destination": "/parka-homme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka.html",
+      "destination": "/parka-homme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-homme-otreau",
+      "destination": "/parka-homme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-homme-otreau.html",
       "destination": "/parka-homme-otreau.html",
       "permanent": true
     },
@@ -320,7 +510,47 @@
       "permanent": true
     },
     {
+      "source": "/products/parka-femme.html",
+      "destination": "/parka-femme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-femme-otreau",
+      "destination": "/parka-femme-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-femme-otreau.html",
+      "destination": "/parka-femme-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/veste-polaire",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/veste-polaire.html",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-polaire-otreau",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/parka-polaire-otreau.html",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-polaire-otreau",
+      "destination": "/parka-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gilet-polaire-otreau.html",
       "destination": "/parka-polaire-otreau.html",
       "permanent": true
     },
@@ -330,13 +560,78 @@
       "permanent": true
     },
     {
+      "source": "/products/gants-chauffants.html",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gants-chauffants-otreau",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gants-chauffants-otreau.html",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gants-otreau",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/gants-otreau.html",
+      "destination": "/gants-chauffants-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/chaussettes-chauffantes",
+      "destination": "/chaussettes-chauffantes-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chaussettes-chauffantes.html",
+      "destination": "/chaussettes-chauffantes-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chaussettes-chauffantes-otreau",
+      "destination": "/chaussettes-chauffantes-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chaussettes-chauffantes-otreau.html",
       "destination": "/chaussettes-chauffantes-otreau.html",
       "permanent": true
     },
     {
       "source": "/products/chauffe-mains",
       "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chauffe-mains.html",
+      "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chauffe-mains-otreau",
+      "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/chauffe-mains-otreau.html",
+      "destination": "/chauffe-mains-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/collection.html",
       "permanent": true
     },
     {
