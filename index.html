@@ -1849,31 +1849,70 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <script>document.addEventListener("DOMContentLoaded",function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".wave-sep svg").forEach(function(w){w.pauseAnimations&&w.pauseAnimations()});}}catch(e){}});</script>
 <!-- Batterie & autonomie -->
 <section id="batterie" style="background: #000000; color: #FFFFFF; padding: 64px 24px 120px; margin-bottom: 0">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+<style>
+/* Section « Batterie & autonomie » : vêtements vendus sans batterie, guide de compatibilité */
+#batterie .bx-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+#batterie .bx-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+#batterie .bx-lead{margin:0;max-width:560px;font-size:18px;line-height:1.5;color:#A9B4BB}
+#batterie .bx-lead strong{color:#FFFFFF;font-weight:600;text-decoration:underline;text-decoration-color:#F5A623;text-decoration-thickness:2px;text-underline-offset:5px}
+#batterie .bx-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:800 12px/1 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#FFFFFF}
+#batterie .bx-pill svg{width:15px;height:15px;fill:none;stroke:#F5A623;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 3 étapes */
+#batterie .bx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:bx}
+#batterie .bx-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 22px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+#batterie .bx-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-15px;width:10px;height:10px;border-top:2px solid #F5A623;border-right:2px solid #F5A623;transform:translateY(-50%) rotate(45deg)}
+#batterie .bx-ico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,166,35,.12)}
+#batterie .bx-ico svg{width:28px;height:28px;fill:none;stroke:#F5A623;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#batterie .bx-step b{font:700 16px/1.3 Manrope,sans-serif;color:#FFFFFF}
+#batterie .bx-step > div{display:flex;flex-direction:column;gap:6px}
+#batterie .bx-step span{font-size:14px;line-height:1.5;color:#A9B4BB}
+/* Ce qu'il faut à la batterie */
+#batterie .bx-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+#batterie .bx-spec > div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px;text-align:center}
+#batterie .bx-spec > div + div{border-left:1px solid rgba(255,255,255,.14)}
+#batterie .bx-spec b{font:300 clamp(34px,4.4vw,52px)/1 Manrope,sans-serif;color:#FFFFFF;letter-spacing:-.01em}
+#batterie .bx-spec b small{margin-left:4px;font-size:.38em;font-weight:700;color:#F5A623}
+#batterie .bx-spec span{font:700 11px/1.3 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#A9B4BB}
+/* Conseils */
+#batterie .bx-tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#batterie .bx-tips li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#A9B4BB}
+#batterie .bx-tips li strong{display:block;margin-bottom:2px;font:700 15px/1.3 Manrope,sans-serif;color:#FFFFFF}
+#batterie .bx-tips svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:#F5A623;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){
+#batterie .bx-wrap{gap:40px}
+#batterie .bx-steps{grid-template-columns:minmax(0,1fr);gap:22px}
+#batterie .bx-step{flex-direction:row;text-align:left;align-items:center;padding:18px 18px;gap:16px}
+#batterie .bx-step:not(:last-child)::after{top:auto;bottom:-17px;right:auto;left:46px;transform:rotate(135deg)}
+#batterie .bx-ico{flex:none;width:48px;height:48px}
+#batterie .bx-spec b{font-size:27px}
+#batterie .bx-spec > div{padding:20px 4px}
+#batterie .bx-tips{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+</style>
+<div class="bx-wrap">
+<div class="bx-head">
 <h2 class="sec-title" style="margin: 0; font-family: Manrope, sans-serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase">Batterie &amp; autonomie</h2>
-<p class="bv-sub" style="margin: 0; font-size: 18px; color: #A9B4BB; max-width: 520px">Batterie non incluse : branchez <span style="color: #FFFFFF; text-decoration: underline; text-decoration-color: #F5A623; text-decoration-thickness: 2px; text-underline-offset: 5px">votre propre batterie USB.</span></p>
+<span class="bx-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>Batterie non incluse</span>
+<p class="bx-lead">Votre vêtement se branche sur <strong>une simple batterie externe USB</strong>, souvent celle que vous avez déjà pour votre téléphone.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 5vw, 72px); align-items: center">
-<div class="spec-card batt-v2">
-<div class="bv-stats">
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="5" data-dec="0">5</span><small>V</small></span><span class="bv-lab">Sortie USB</span></div>
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="2" data-dec="0">2</span><small>A</small></span><span class="bv-lab">Minimum</span></div>
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="10000" data-dec="0">10 000</span><small>mAh</small></span><span class="bv-lab">Pour une journée</span></div>
+
+<ol class="bx-steps">
+<li class="bx-step"><span class="bx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 7h4M9.5 12h5M9.5 15.5h5"/></svg></span><div><b>Prenez une batterie USB</b><span>5&nbsp;V, 2&nbsp;A minimum, avec un port USB-A.</span></div></li>
+<li class="bx-step"><span class="bx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span><div><b>Branchez le câble du vêtement</b><span>Il sort dans la poche intérieure, où la batterie se range.</span></div></li>
+<li class="bx-step"><span class="bx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20c-2-2.5-2-4.5 0-7s2-4.5 0-7"/><path d="M12.5 20c-2-2.5-2-4.5 0-7s2-4.5 0-7"/><path d="M17 20c-2-2.5-2-4.5 0-7s2-4.5 0-7"/></svg></span><div><b>Appuyez, c’est chaud</b><span>Un appui long pour allumer, un appui court pour choisir l’un des 3 niveaux.</span></div></li>
+</ol>
+
+<div class="bx-spec" role="list" aria-label="Ce qu’il faut à votre batterie">
+<div role="listitem"><b>5<small>V</small></b><span>Sortie USB</span></div>
+<div role="listitem"><b>2<small>A</small></b><span>Minimum</span></div>
+<div role="listitem"><b>10&nbsp;000<small>mAh</small></b><span>Pour une journée</span></div>
 </div>
-</div>
-</div>
-<!-- Batterie : ce qu'elle sait faire (même style que les principes de la marque) -->
-<div class="bt-more">
-<h3 class="bt-t">Bien choisir <span>sa batterie</span></h3>
-<ul class="bt-crit">
-<li><span>#01</span>Une batterie externe USB suffit<small><span class="bt-first">Celle de votre téléphone fait l’affaire si elle délivre 5&nbsp;V et au moins 2&nbsp;A sur un port USB-A.</span></small></li>
-<li><span>#02</span>10&nbsp;000&nbsp;mAh pour une journée<small><span class="bt-first">C’est la capacité conseillée pour une journée dehors. L’autonomie dépend du niveau de chaleur&nbsp;: plus il est élevé, plus elle baisse.</span></small></li>
-<li><span>#03</span>Elle se range dans la poche intérieure<small><span class="bt-first">Le câble USB du vêtement se branche à la batterie, glissée dans la poche prévue à cet effet.</span></small></li>
-<li><span>#04</span>Retirez-la avant le lavage<small><span class="bt-first">Débranchez toujours la batterie et sortez-la du vêtement avant de le laver.</span></small></li>
-<li><span>#05</span>En avion, gardez-la en cabine<small><span class="bt-first">Les batteries externes voyagent en cabine, jamais en soute. Sous 100&nbsp;Wh (environ 26&nbsp;800&nbsp;mAh), aucune autorisation n’est en général demandée&nbsp;: vérifiez le règlement de votre compagnie.</span></small></li>
+
+<ul class="bx-tips">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><strong>Faites durer la chaleur</strong>Plus le niveau est élevé, plus la batterie se vide vite&nbsp;: montez pour vous réchauffer, puis redescendez.</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 13h14l2-13"/><path d="M3.8 10c1.4-1.2 2.8-1.2 4.2 0s2.8 1.2 4.2 0 2.8-1.2 4.2 0 2.8 1.2 3.8.2"/></svg><div><strong>Avant le lavage</strong>Débranchez la batterie et sortez-la du vêtement. Le vêtement passe en machine, pas la batterie.</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-3-2-7 2-6-6-2 1 4 6-4 1-2-2-1 1 2 3z"/></svg><div><strong>En avion</strong>La batterie voyage en cabine, jamais en soute. Au-delà de 100&nbsp;Wh, l’accord de la compagnie est nécessaire.</div></li>
 </ul>
-</div>
 </div>
 </section>
 
