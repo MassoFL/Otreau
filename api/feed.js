@@ -45,6 +45,16 @@ const Q = `query F @inContext(country: FR, language: FR) { products(first: 100) 
   variants(first: 100) { nodes { id title availableForSale price { amount currencyCode } selectedOptions { name value } image { url } } }
 } } }`;
 
+// Ancienne offre « avec ou sans batterie » : les phrases qui la mentionnent sont remplacées (à corriger aussi dans Shopify)
+const OLD_BATT_RE = /avec ou sans batterie|seule? ou avec (?:notre |la )?batterie|commander seul ou avec|sans batterie ou accompagn|deux (?:versions|formules)|batterie Otreau|notre (?:batterie|mod[eè]le)|20[\s\u00a0\u202f]?000[\s\u00a0\u202f]?mAh|jusqu[’']à 10[\s\u00a0\u202f]?(?:h\b|heures)/i;
+function cleanDesc(txt, handle) {
+  const parts = String(txt || '').split(/(?<=[.!?])\s+/);
+  const kept = parts.filter((x) => !OLD_BATT_RE.test(x));
+  if (kept.length === parts.length) return txt;
+  const add = /chauffe[\s-]*mains/.test(handle) ? 'Batterie non incluse : il s’alimente en USB sur une batterie externe ou une prise USB.'
+    : 'Batterie non incluse : le vêtement se branche sur votre batterie externe USB (5 V / 2 A minimum, port USB-A) ; 10 000 mAh conseillés pour une journée, autonomie selon la capacité et le niveau de chaleur.';
+  return kept.join(' ') + ' ' + add;
+}
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 const cell = (v) => String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
 
@@ -68,7 +78,7 @@ module.exports = async function handler(req, res) {
         const extra = [batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
         const img = (v.image && v.image.url) || imgs[0] || '';
         rows.push([
-          vid, p.handle, (TITLES[p.handle] || p.title) + (FEATS[p.handle] ? ' ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), (p.description || TITLES[p.handle] || p.title).slice(0, 4900),
+          vid, p.handle, (TITLES[p.handle] || p.title) + (FEATS[p.handle] ? ' ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), cleanDesc(p.description || TITLES[p.handle] || p.title, p.handle).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
           v.availableForSale ? 'in_stock' : 'out_of_stock', Number(v.price.amount).toFixed(2) + ' ' + v.price.currencyCode,
           'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::3.20 EUR', '', '1', '2'

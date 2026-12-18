@@ -197,6 +197,35 @@
       });
     });
   }
+  // Données structurées (JSON-LD) de la fiche : une seule offre, au prix Shopify (prix le plus bas et le plus haut s'ils diffèrent)
+  function syncLdOffers(p) {
+    try {
+      [].slice.call(document.querySelectorAll('script[type="application/ld+json"]')).forEach(function (sc) {
+        var d = JSON.parse(sc.textContent); if (!d || d['@type'] !== 'Product' || !d.offers) return;
+        var tpl = [].concat(d.offers)[0], vs = p.variants.nodes;
+        var prices = vs.map(function (v) { return parseFloat(v.price.amount); }), lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+        var o = JSON.parse(JSON.stringify(tpl)); delete o.name;
+        o.price = lo.toFixed(2); o.availability = vs.some(function (v) { return v.availableForSale; }) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+        if (hi > lo) { o['@type'] = 'AggregateOffer'; o.lowPrice = lo.toFixed(2); o.highPrice = hi.toFixed(2); o.offerCount = vs.length; delete o.price; }
+        d.offers = o; sc.textContent = JSON.stringify(d);
+      });
+    } catch (e) {}
+  }
+  // Ancienne offre « avec ou sans batterie » : un paragraphe de description Shopify qui la mentionne encore
+  // est remplacé à l'affichage par le texte de l'offre actuelle (batterie non incluse). À corriger aussi dans Shopify.
+  var OLD_BATT_RE = /avec ou sans batterie|seule? ou avec (?:notre |la )?batterie|commander seul ou avec|sans batterie ou accompagn|deux (?:versions|formules)|batterie Otreau|notre (?:<a[^>]*>)?(?:batterie|mod[eè]le)|20[\s\u00a0\u202f]?000[\s\u00a0\u202f]?mAh|jusqu[’']à 10[\s\u00a0\u202f]?(?:h\b|heures)/i;
+  var BATT_TXT = 'Le vêtement se branche sur votre propre batterie externe USB (5\u00a0V / 2\u00a0A minimum, port USB-A), à garder connectée pendant l’utilisation. Une batterie de 10\u00a0000\u00a0mAh est conseillée pour une journée\u00a0; l’autonomie dépend de sa capacité et du niveau de chaleur choisi. Batterie non incluse.';
+  var BATT_TXT_HAND = 'Le chauffe-mains n’a pas de batterie intégrée\u00a0: il s’alimente en USB (10\u00a0W) sur une batterie externe ou une prise USB. Un câble d’extension USB de 1,5\u00a0m est fourni. Batterie non incluse.';
+  function cleanBattHtml(html, handle) {
+    if (!html || !OLD_BATT_RE.test(html)) return html;
+    var box = document.createElement('div'); box.innerHTML = html;
+    [].slice.call(box.querySelectorAll('p, li')).forEach(function (el) {
+      if (OLD_BATT_RE.test(el.innerHTML)) el.textContent = /chauffe[\s-]*mains/.test(handle || '') ? BATT_TXT_HAND : BATT_TXT;
+    });
+    return box.innerHTML;
+  }
+  // Accessoires : alimentation indiquée sur les cartes produits (d'après leurs fiches)
+  var ACC_POWER = { 'gants-chauffants': 'Piles AAA non fournies', 'chaussettes-chauffantes': 'Piles AA non fournies', 'chauffe-mains': 'Alimentation USB, batterie non incluse' };
   // Batterie d'un produit : 'included' (option Batterie sans valeur « Sans »), 'option' (les deux), 'none' (pas d'option Batterie)
   function battMode(p) {
     var o = optionOf(p, 'Batterie'); if (!o) return 'none';
@@ -212,9 +241,15 @@
   }
   // ligne « batterie » des caractéristiques d'une carte produit, alignée sur Shopify
   function battFeat(el, p, mode) {
-    var li = [].slice.call(el.querySelectorAll('.pc-feats li')).filter(function (x) { return /batterie/i.test(x.textContent); })[0];
+    var li = [].slice.call(el.querySelectorAll('.pc-feats li')).filter(function (x) { return /batterie|piles|alimentation/i.test(x.textContent); })[0];
+    if (mode === 'none') {
+      var acc = ACC_POWER[p.handle], ul0 = el.querySelector('.pc-feats');
+      if (!acc || !ul0) { if (li) li.remove(); return; }
+      if (!li) { li = document.createElement('li'); li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3"/></svg><span></span>'; ul0.insertBefore(li, ul0.firstChild); }
+      (li.querySelector('span') || li).textContent = acc; ul0.setAttribute('aria-label', 'Caractéristiques de l’article');
+      return;
+    }
     if (!li) return;
-    if (mode === 'none') { li.remove(); return; }
     var sp = li.querySelector('span') || li;
     if (mode === 'included') sp.textContent = 'Batterie incluse';
     else if (mode === 'sans') sp.textContent = 'Batterie non incluse';
@@ -942,11 +977,11 @@
       { ico: 'drop', t: 'Tissu déperlant', d: 'La pluie fine et les éclaboussures glissent' } ] };
     // Photo « finitions » (4 zooms sur les détails) : contenu propre à chaque produit
     if (/finition|d[eé]tails? (raffin|ingenieu|premium)/i.test(f)) { var fz = FINITIONS[h] || FINITIONS[base]; if (fz) return fz; }
-    if (/batterie|powerbank/i.test(f)) return { h: 'Batterie 20 000 mAh', p: 'Une seule charge pour toute votre journée dehors.', items: [
-      { ico: 'batt', t: 'Batterie USB non incluse', d: '5 V / 2 A, 10 000 mAh pour une journée' },
-      { ico: 'bolt', t: 'Charge rapide 22,5 W', d: 'Compatible PD et QC' },
-      { ico: 'phone', t: 'Recharge aussi votre téléphone', d: 'Charge bidirectionnelle' },
-      { ico: 'batt', t: 'Écran numérique', d: 'La charge restante, en un coup d’œil' } ] };
+    if (/batterie|powerbank/i.test(f)) return { h: 'Batterie non incluse', p: 'Branchez votre propre batterie externe USB, comme celle de votre téléphone.', items: [
+      { ico: 'batt', t: 'Batterie USB 5 V / 2 A', d: 'Port USB-A, 2 A minimum' },
+      { ico: 'clock', t: '10 000 mAh pour une journée', d: 'Autonomie selon la capacité et le niveau de chaleur' },
+      { ico: 'phone', t: 'Celle de votre téléphone suffit', d: 'Si elle délivre 5 V et 2 A' },
+      { ico: 'wash', t: 'Retirée avant le lavage', d: 'Débranchez-la et sortez-la du vêtement' } ] };
     var t = LEVEL_TEMPS[h] || LEVEL_TEMPS[base] || null;
     return { h: '3 niveaux de chaleur', p: 'Un appui sur le bouton suffit pour passer d’un niveau à l’autre.', items: [
       { ico: 'lvl1', t: 'Doux', d: t ? t[0] : 'Pour les journées fraîches' },
@@ -1181,6 +1216,8 @@
       p.descriptionHtml = dx.textContent.trim();
     }
     /* une description Shopify trop courte (ex. juste le nom du produit) ne remplace pas le texte de la page */
+    p.descriptionHtml = cleanBattHtml(p.descriptionHtml, p.handle);
+    syncLdOffers(p);
     var descTxt = String(p.descriptionHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     if (p.descriptionHtml && descTxt.length >= 150) {
       [].slice.call(document.querySelectorAll('.pd-acc')).forEach(function (d) {
@@ -1249,7 +1286,7 @@
       if (!vals.length || !vals.every(function (v) { return norm(v).indexOf('sans') === 0; })) return;
       g.field.classList.add('is-excluded');
       var q = g.field.querySelector('.pd-batt-q'); if (q) q.textContent = 'Batterie non incluse';
-      var note = document.createElement('p'); note.className = 'pd-batt-note';
+      var note = g.field.querySelector('.pd-batt-note') || document.createElement('p'); note.className = 'pd-batt-note';
       note.innerHTML = 'Compatible avec <b>toute batterie USB 5&nbsp;V&nbsp;/&nbsp;2&nbsp;A</b>,<br>comme celle de votre téléphone. 10&nbsp;000&nbsp;mAh pour une journée.';
       g.box.insertAdjacentElement('afterend', note);
       var fa = document.querySelector('.pd-faq-row .pd-faq-field:not(.pd-wash) .pd-a');
@@ -1356,6 +1393,7 @@
         var same = pool.every(function (x) { return x.price.amount === min.price.amount; });
         priceEl.innerHTML = (same ? '' : 'Dès ') + ttc(min.price);
       }
+      priceEl.classList.add('is-ready');
       addBtn.querySelector('span').textContent = v && !v.availableForSale ? 'Épuisé' : 'Ajouter au panier';
       // mention de stock sous la taille (d'après la disponibilité Shopify de la variante choisie)
       var sizeG = groups.filter(function (g) { return norm(g.name) === 'taille'; })[0];
