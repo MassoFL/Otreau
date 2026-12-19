@@ -197,6 +197,19 @@
       });
     });
   }
+  // Variante affichée par défaut sur la fiche produit (même règle que la présélection de la fiche) :
+  // taille du milieu disponible, noir en premier, « avec batterie » en premier, sinon la première valeur disponible
+  function defaultVariant(p) {
+    var sel = {};
+    (p.options || []).forEach(function (o) {
+      var n = norm(o.name), c = o.optionValues.map(function (v) { return v.name; });
+      if (n === 'taille' && c.length > 1) { var mid = Math.floor(c.length / 2), pos = c.slice(); c.sort(function (a, b) { return Math.abs(pos.indexOf(a) - mid) - Math.abs(pos.indexOf(b) - mid); }); }
+      if (n === 'couleur') c.sort(function (a, b) { return isBlack(b) - isBlack(a); });
+      if (n === 'batterie') c.sort(function (a, b) { return (norm(a).indexOf('sans') === 0) - (norm(b).indexOf('sans') === 0); });
+      sel[o.name] = c.filter(function (v) { return valueAvailable(p, o.name, v); })[0] || c[0];
+    });
+    return p.variants.nodes.filter(function (v) { return v.selectedOptions.every(function (o) { return sel[o.name] === undefined || sel[o.name] === o.value; }); })[0] || null;
+  }
   // Données structurées (JSON-LD) de la fiche : une seule offre, au prix Shopify (prix le plus bas et le plus haut s'ils diffèrent)
   function syncLdOffers(p) {
     try {
@@ -829,9 +842,10 @@
       var bMode = battMode(p);
       if (price) {
         // prix affiché : batterie incluse → version avec batterie ; batterie en option → prix le plus bas (sans batterie)
-        var pv = bMode === 'option' ? p.variants.nodes : withBattery(p), lo = pv.reduce(function (a, b) { return parseFloat(b.price.amount) < parseFloat(a.price.amount) ? b : a; });
-        var multi = pv.some(function (v) { return v.price.amount !== lo.price.amount; });
-        price.innerHTML = (multi ? 'Dès ' : '') + ttc(lo.price);
+        // un seul prix : celui de la variante que la fiche présélectionne (même taille, même couleur), pour que carte et fiche concordent
+        var dv = defaultVariant(p);
+        if (dv) price.innerHTML = ttc(dv.price);
+        else { var pv = bMode === 'option' ? p.variants.nodes : withBattery(p), lo = pv.reduce(function (a, b) { return parseFloat(b.price.amount) < parseFloat(a.price.amount) ? b : a; }); price.innerHTML = ttc(lo.price); }
       }
       battFeat(el, p, bMode);
       cardColors(el, p);
