@@ -1268,6 +1268,8 @@
       if (!vals.length || vals.some(function (v) { return norm(v).indexOf('sans') === 0; })) return;
       g.field.classList.add('is-included');
       var q = g.field.querySelector('.pd-batt-q'); if (q) q.textContent = 'Batterie incluse';
+      // argument de vente sous la pastille
+      if (!g.field.querySelector('.pd-batt-inc-note')) { var bn = document.createElement('p'); bn.className = 'pd-batt-inc-note'; bn.innerHTML = '<b>60\u00a0000\u00a0mAh</b>, 6\u00a0fois une batterie standard&nbsp;:<br>plusieurs jours de chaleur avec une seule charge.'; g.field.appendChild(bn); }
       // nom du produit sans article (« La veste » → « veste ») pour écrire « votre veste »
       var what = p.title ? 'votre ' + baseTitle(p.title).toLocaleLowerCase('fr-FR').replace(/^(la|le|les)\s+|^l['’]\s*/, '') : 'votre vêtement';
       var fa = document.querySelector('.pd-faq-row .pd-faq-field:not(.pd-wash) .pd-a');
@@ -1279,6 +1281,7 @@
           'main.pd .pd-batt-field.is-included > .pd-batt-q::before{content:"\\2713";font-size:14px}' +
           'main.pd .pd-batt-field.is-included > .pd-batt-side{grid-column:1 / -1 !important;grid-row:1 !important;justify-self:center !important;align-self:center !important;margin:0 0 20px !important;height:136px !important;transform:none !important}' +
           'main.pd .pd-info > .pd-batt-field.is-included{padding:20px 10px !important}' +
+          'main.pd .pd-batt-field.is-included > .pd-batt-inc-note{grid-column:1 / -1 !important;grid-row:3 !important;justify-self:center;margin:12px 0 0 !important;text-align:center;font:500 14px/1.45 Manrope,sans-serif;color:#14212B}main.pd .pd-batt-field.is-included > .pd-batt-inc-note b{font-weight:800;color:#2E7D32}' +
           '';
         document.head.appendChild(bs);
       }
