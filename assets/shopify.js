@@ -253,7 +253,7 @@
   /* ---------- panier (Cart API) ---------- */
   var CART_FIELDS = 'id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } } ' +
     'lines(first: 50) { nodes { id quantity cost { totalAmount { amount currencyCode } } ' +
-    'merchandise { ... on ProductVariant { id title image { url altText } price { amount currencyCode } product { title handle featuredImage { url altText } } } } } }';
+    'merchandise { ... on ProductVariant { id title selectedOptions { name value } image { url altText } price { amount currencyCode } product { title handle featuredImage { url altText } } } } } }';
   var cart = null;
 
   function getCart() {
@@ -319,6 +319,9 @@
     '.oc-foot{padding:20px 24px 24px;border-top:1px solid #E4DFD5;display:flex;flex-direction:column;gap:12px;background:#F8F6F1}' +
     '.oc-sub{display:flex;justify-content:space-between;font:700 17px Manrope,sans-serif}' +
     '.oc-ship{display:flex;justify-content:space-between;font-size:14px;color:#55616B;margin-top:-4px}' +
+    '.oc-batt{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid #E4DFD5;border-left:3px solid #E8641F;border-radius:8px;background:#FFFFFF;font-size:13px;line-height:1.45;color:#14212B}' +
+    '.oc-batt p{margin:0}.oc-batt b{font-weight:700}' +
+    '.oc-batt-ic{flex:none;width:18px;height:18px;margin-top:1px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23E8641F%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%271%27 y=%273%27 width=%2715%27 height=%2713%27/%3E%3Cpath d=%27M16 8h4l3 3v5h-7z%27/%3E%3Ccircle cx=%275.5%27 cy=%2718.5%27 r=%272.5%27/%3E%3Ccircle cx=%2718.5%27 cy=%2718.5%27 r=%272.5%27/%3E%3C/svg%3E") center/contain no-repeat}' +
     '.oc-note{margin:0;font-size:12.5px;color:#8A949B}' +
     '.oc-btn{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:999px;background:#14212B;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;padding:0 28px}' +
     '.oc-btn[disabled]{opacity:.5;cursor:default}' +
@@ -652,9 +655,13 @@
         '<div class="oc-qty"><button type="button" data-d="-1" aria-label="Retirer un">−</button><span>' + l.quantity + '</span><button type="button" data-d="1" aria-label="Ajouter un">+</button></div></div>' +
         '<div><div class="oc-price">' + money(l.cost.totalAmount) + '</div><button type="button" class="oc-rm">Retirer</button></div></div>';
     }).join('') + (err ? '<p class="oc-msg">' + esc(err) + '</p>' : '');
+    // Batterie expédiée séparément : prévenir dès le panier si une ligne contient une batterie
+    var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
+    var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>La batterie arrive dans un colis séparé</b>, sous 4 à 7 jours.</p></div>' : '';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
       '<div class="oc-ship"><span>Livraison</span><span>3,20 € ' + TTC + '</span></div>' +
       '<p class="oc-note">Prix TTC. Les frais de livraison sont ajoutés à l’étape du paiement.</p>' +
+      battNote +
       '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Passer la commande</span></a>' +
       (cartPage ? '<a class="cp-continue" href="index.html#collection">Continuer mes achats</a>' : '');
     if (cartPage) foot.insertAdjacentHTML('afterbegin', '<h2 class="cp-sum-t">Récapitulatif</h2>');
