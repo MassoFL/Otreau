@@ -657,7 +657,7 @@
     }).join('') + (err ? '<p class="oc-msg">' + esc(err) + '</p>' : '');
     // Batterie expédiée séparément : prévenir dès le panier si une ligne contient une batterie
     var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
-    var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>La batterie arrive dans un colis séparé</b>, sous 4 à 7 jours.</p></div>' : '';
+    var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Bonne nouvelle : votre batterie est incluse !</b> Elle vous arrive dans un colis séparé, sous 4 à 7 jours.</p></div>' : '';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
       '<div class="oc-ship"><span>Livraison</span><span>3,20 € ' + TTC + '</span></div>' +
       '<p class="oc-note">Prix TTC. Les frais de livraison sont ajoutés à l’étape du paiement.</p>' +
