@@ -657,7 +657,7 @@
     }).join('') + (err ? '<p class="oc-msg">' + esc(err) + '</p>' : '');
     // Batterie expédiée séparément : prévenir dès le panier si une ligne contient une batterie
     var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
-    var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Bonne nouvelle : votre batterie est incluse !</b> Elle vous arrive dans un colis séparé, sous 4 à 7 jours.</p></div>' : '';
+    var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Préparez-vous : votre batterie peut arriver en premier !</b> Elle voyage dans un colis séparé et peut vous parvenir avant votre vêtement (sous 7 à 10 jours).</p></div>' : '';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
       '<div class="oc-ship"><span>Livraison</span><span>3,20 € ' + TTC + '</span></div>' +
       '<p class="oc-note">Prix TTC. Les frais de livraison sont ajoutés à l’étape du paiement.</p>' +
@@ -949,7 +949,7 @@
       var gen = [
         { ico: 'heat', t: n + ' zone' + (n > 1 ? 's' : '') + ' chauffante' + (n > 1 ? 's' : ''), d: 'Intégrées dans le vêtement' },
         { ico: 'thermo', t: '3 niveaux de chaleur', d: 'Un appui sur le bouton pour changer' },
-        { ico: 'clock', t: 'Jusqu’à 10 h d’autonomie', d: 'Avec la batterie 20 000 mAh' }
+        { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: 'Avec la batterie 60 000 mAh' }
       ];
       return { h: n + ' zone' + (n > 1 ? 's' : '') + ' chauffante' + (n > 1 ? 's' : ''), p: cfg.text || STORY_TEXT, items: cfg.items || gen };
     }
@@ -960,9 +960,9 @@
       { ico: 'drop', t: 'Tissu déperlant', d: 'La pluie fine et les éclaboussures glissent' } ] };
     // Photo « finitions » (4 zooms sur les détails) : contenu propre à chaque produit
     if (/finition|d[eé]tails? (raffin|ingenieu|premium)/i.test(f)) { var fz = FINITIONS[h] || FINITIONS[base]; if (fz) return fz; }
-    if (/batterie|powerbank/i.test(f)) return { h: 'Batterie 20 000 mAh', p: 'Une seule charge pour toute votre journée dehors.', items: [
-      { ico: 'clock', t: 'Jusqu’à 10 h d’autonomie', d: 'Selon le niveau de chaleur choisi' },
-      { ico: 'bolt', t: 'Charge rapide 22,5 W', d: 'Compatible PD et QC' },
+    if (/batterie|powerbank/i.test(f)) return { h: 'Batterie 60 000 mAh', p: 'Une seule charge pour plusieurs jours dehors.', items: [
+      { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: '6 fois une batterie standard' },
+      { ico: 'bolt', t: '4 sorties USB', d: 'Jusqu’à 20 W en charge rapide' },
       { ico: 'phone', t: 'Recharge aussi votre téléphone', d: 'Charge bidirectionnelle' },
       { ico: 'batt', t: 'Écran numérique', d: 'La charge restante, en un coup d’œil' } ] };
     var t = LEVEL_TEMPS[h] || LEVEL_TEMPS[base] || null;
@@ -970,7 +970,7 @@
       { ico: 'lvl1', t: 'Doux', d: t ? t[0] : 'Pour les journées fraîches' },
       { ico: 'lvl2', t: 'Moyen', d: t ? t[1] : 'Pour le froid de tous les jours' },
       { ico: 'lvl3', t: 'Élevé', d: t ? t[2] : 'Pour les grands froids' },
-      { ico: 'clock', t: 'Jusqu’à 10 h d’autonomie', d: 'Avec la batterie 20 000 mAh' } ] };
+      { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: 'Avec la batterie 60 000 mAh' } ] };
   }
   // Version mobile : les points clés réunis en une phrase (« A, B, C et D. »)
   function storySentence(items) {

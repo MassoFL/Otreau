@@ -59,6 +59,8 @@ module.exports = async function handler(req, res) {
     for (const p of j.data.products.nodes) {
       const page = PAGES[p.handle]; if (!page) continue;
       const imgs = p.images.nodes.map((i) => i.url);
+      // plusieurs couleurs ? (dans ce cas, chaque déclinaison garde sa propre photo, pour que la couleur montrée corresponde)
+      const nColors = new Set(p.variants.nodes.map((x) => (x.selectedOptions.find((o) => norm(o.name) === 'couleur') || {}).value).filter(Boolean)).size;
       for (const v of p.variants.nodes) {
         const vid = v.id.split('/').pop();
         const opt = (n) => (v.selectedOptions.find((o) => norm(o.name) === n) || {}).value || '';
@@ -66,7 +68,8 @@ module.exports = async function handler(req, res) {
         const batt = opt('batterie'), color = opt('couleur') || COLORS[p.handle] || '';
         // Ordre : batterie (info qui compte) puis couleur, taille en dernier (souvent tronquée par Google)
         const extra = [batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
-        const img = (v.image && v.image.url) || imgs[0] || '';
+        // Photo principale envoyée à Google : la 2e photo du produit ; si le produit existe en plusieurs couleurs, la photo de la déclinaison
+        const img = (nColors > 1 && v.image && v.image.url) || imgs[1] || (v.image && v.image.url) || imgs[0] || '';
         rows.push([
           vid, p.handle, (TITLES[p.handle] || p.title) + (FEATS[p.handle] ? ' ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), (p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
