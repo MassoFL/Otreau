@@ -1267,7 +1267,7 @@
       var vals = [].slice.call(g.box.querySelectorAll('[data-value]')).map(function (b) { return b.dataset.value; });
       if (!vals.length || vals.some(function (v) { return norm(v).indexOf('sans') === 0; })) return;
       g.field.classList.add('is-included');
-      var q = g.field.querySelector('.pd-batt-q'); if (q) q.textContent = 'Batterie 60\u00a0000\u00a0mAh incluse';
+      var q = g.field.querySelector('.pd-batt-q'); if (q) q.innerHTML = 'Batterie 60\u00a0000\u00a0<span style="text-transform:none">mAh</span> incluse';
       // argument de vente sous la pastille
       if (!g.field.querySelector('.pd-batt-inc-note')) { var bn = document.createElement('p'); bn.className = 'pd-batt-inc-note'; bn.innerHTML = '<span class="pd-batt-inc-pill">6\u00a0fois une batterie standard</span><span class="pd-batt-inc-txt">Plusieurs jours de chaleur avec une seule charge</span>'; g.field.appendChild(bn); }
       // nom du produit sans article (« La veste » → « veste ») pour écrire « votre veste »
