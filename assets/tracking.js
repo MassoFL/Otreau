@@ -12,10 +12,17 @@
   var q = new URLSearchParams(location.search), p = location.pathname;
   if (/\/article\.html$/.test(p) && q.get('a')) p += '?a=' + encodeURIComponent(q.get('a'));
   var body = JSON.stringify({ p: p, r: document.referrer || '', u: q.get('utm_source') || '', g: q.has('gclid') ? 1 : 0 });
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([body], { type: 'text/plain' }))) return;
-    fetch('/api/hit', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } });
-  } catch (e) {}
+  function post(b) {
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([b], { type: 'text/plain' }))) return;
+      fetch('/api/hit', { method: 'POST', body: b, keepalive: true, headers: { 'Content-Type': 'text/plain' } });
+    } catch (e) {}
+  }
+  post(body);
+  // visiteurs en direct (back-office) : « toujours là » toutes les 30 s tant que la page est affichée, 30 minutes au plus
+  var beat = JSON.stringify({ p: p, h: 1 }), t0 = Date.now();
+  var iv = setInterval(function () { if (Date.now() - t0 > 30 * 60e3) return clearInterval(iv); if (document.visibilityState === 'visible') post(beat); }, 30e3);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - t0 < 30 * 60e3) post(beat); });
 })();
 
 (function () {

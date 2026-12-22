@@ -19,6 +19,17 @@ module.exports = async function handler(req, res) {
   if (!ok(auth)) { await new Promise((r) => setTimeout(r, 800)); return res.status(401).json({ error: 'Mot de passe incorrect.' }); }
   if (!configured()) return res.status(503).json({ error: 'La base de données n’est pas encore reliée au site dans Vercel.' });
 
+  if (req.query.live) {
+    try {
+      const now = Date.now();
+      const [ids] = await pipeline([['ZRANGEBYSCORE', 'live', now - 75000, '+inf']]);
+      if (!ids || !ids.length) return res.status(200).json({ live: 0, visitors: [] });
+      const [a, b] = await pipeline([['MGET', ...ids.map((i) => 'lv:' + i)], ['MGET', ...ids.map((i) => 'lvs:' + i)]]);
+      const visitors = ids.map((id, k) => { let v = {}; try { v = JSON.parse(a[k]) || {}; } catch (e) {} return { p: v.p || '', d: v.d || '', c: v.c || '', s: b[k] || 'Accès direct' }; }).filter((v) => v.p);
+      return res.status(200).json({ live: visitors.length, visitors });
+    } catch (e) { console.error(e); return res.status(502).json({ error: 'La base de données ne répond pas.' }); }
+  }
+
   const n = Math.max(1, Math.min(400, parseInt(req.query.days, 10) || 30));
   const days = [];
   for (let i = n - 1; i >= 0; i--) days.push(day(new Date(Date.now() - i * 864e5)));

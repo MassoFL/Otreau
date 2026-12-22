@@ -24,6 +24,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .btn{font:700 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:transparent;border:1.5px solid var(--ink);color:var(--ink);padding:8px 14px;cursor:pointer}
 .btn.primary{background:var(--ink);color:#fff}
+.live{display:flex;gap:22px;align-items:flex-start;margin-bottom:12px}.live .lv-n{display:flex;align-items:center;gap:12px;min-width:150px}.live .lv-n b{font:300 44px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums}.live .lv-n small{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.lv-dot{width:12px;height:12px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 0 rgba(46,125,50,.5);animation:lvp 1.8s infinite;flex:none}.lv-dot.off{background:#B8BFC5;animation:none}@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(46,125,50,.5)}70%{box-shadow:0 0 0 12px rgba(46,125,50,0)}100%{box-shadow:0 0 0 0 rgba(46,125,50,0)}}.lv-list{flex:1;min-width:0}.lv-list table{width:100%;border-collapse:collapse;font-size:14px}.lv-list td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}.lv-list td.m{color:var(--muted);white-space:nowrap}@media (max-width:820px){.live{flex-direction:column}}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .kpi,.card{min-width:0;background:var(--card);border:1px solid var(--line);padding:18px 20px}
 .kpi .l{font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -111,6 +112,10 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
     </div>
   </header>
   <div class="err" id="err" hidden></div>
+  <div class="card live" id="live">
+    <div class="lv-n"><span class="lv-dot off" id="lv-dot"></span><div><b id="lv-n">–</b><small>En ce moment sur le site</small></div></div>
+    <div class="lv-list" id="lv-list"><p class="empty">Chargement…</p></div>
+  </div>
   <div class="kpis">
     <div class="kpi"><div class="l">Visiteurs</div><div class="v" id="k-vis">–</div><div class="s" id="k-vis-s">&nbsp;</div></div>
     <div class="kpi"><div class="l">Pages vues</div><div class="v" id="k-pv">–</div><div class="s">&nbsp;</div></div>
@@ -186,6 +191,7 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
         $('login').hidden = true; $('app').hidden = false; $('err').hidden = true;
         render(x.j);
         loadVeille();
+        loadLive();
       })
       .catch(function () { $('refresh').disabled = false; $('login').hidden = true; $('app').hidden = false; $('err').hidden = false; $('err').textContent = 'Connexion impossible. Réessayez.'; });
   }
@@ -252,6 +258,26 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
       });
       h.addEventListener('mouseleave', function () { tip.style.display = 'none'; [].forEach.call(box.querySelectorAll('path.bp'), function (p) { p.setAttribute('fill', '#2F4A63'); }); });
     });
+  }
+  // Visiteurs en direct : actualisés toutes les 15 secondes tant que le back-office est ouvert
+  var liveT = 0;
+  function loadLive() {
+    clearTimeout(liveT);
+    if (!pass) return;
+    fetch('/api/stats?live=1', { headers: { Authorization: 'Bearer ' + pass }, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var n = d.live || 0;
+        $('lv-n').textContent = nf.format(n);
+        $('lv-dot').className = 'lv-dot' + (n ? '' : ' off');
+        if (!n) { $('lv-list').innerHTML = '<p class="empty">Personne sur le site en ce moment.</p>'; return; }
+        $('lv-list').innerHTML = '<table>' + d.visitors.map(function (v) {
+          var c = v.c && v.c !== '??' ? (region ? region.of(v.c) : v.c) : 'Pays inconnu';
+          return '<tr><td>' + esc(pageName(v.p)) + '</td><td class="m">' + esc(v.s) + '</td><td class="m">' + esc(v.d) + '</td><td class="m">' + esc(c) + '</td></tr>';
+        }).join('') + '</table>';
+      })
+      .catch(function () {})
+      .then(function () { liveT = setTimeout(function () { if (document.visibilityState === 'visible') loadLive(); else liveT = setTimeout(loadLive, 15000); }, 15000); });
   }
   // Veille Google : relevés de la première page Google et dernier rapport (écrits par les agents de veille)
   function vmsg(t) { $('v-msg').hidden = false; $('v-msg').textContent = t; $('v-body').hidden = true; }

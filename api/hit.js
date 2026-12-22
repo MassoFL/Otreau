@@ -64,6 +64,15 @@ module.exports = async function handler(req, res) {
   const vid = crypto.createHash('sha256').update(secret() + '|' + d + '|' + ip + '|' + ua).digest('hex').slice(0, 24);
   const country = clean(req.headers['x-vercel-ip-country'], 2).toUpperCase() || '??';
 
+  // Visiteurs en direct : présence gardée 90 secondes, rafraîchie à chaque page et toutes les 30 s par la page ouverte
+  const now = Date.now(), live = [
+    ['SET', 'lv:' + vid, JSON.stringify({ p: p, d: device(ua), c: country }), 'EX', 90],
+    ['ZADD', 'live', now, vid], ['ZREMRANGEBYSCORE', 'live', 0, now - 90000], ['EXPIRE', 'live', 3600]
+  ];
+  if (b.h) { try { await pipeline(live); } catch (e) { console.error(e); } return res.status(204).end(); }
+  const s0 = source(b); if (s0) live.push(['SET', 'lvs:' + vid, s0, 'EX', 1800]);
+  try { await pipeline(live); } catch (e) { console.error(e); }
+
   try {
     const [isNew] = await pipeline([['PFADD', 'v:' + d, vid]]);
     const cmds = [
