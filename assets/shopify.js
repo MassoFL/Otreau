@@ -1134,15 +1134,13 @@
     // Code de bienvenue sous le prix : caché jusqu'au clic sur « Afficher le code »
     if (!document.querySelector('.pd-coupon')) {
       var cp = document.createElement('p'); cp.className = 'pd-coupon';
-      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span><span class="pd-coupon-txt">Offre de bienvenue sur la première commande</span><button type="button" class="pd-coupon-btn">Afficher le code</button>';
-      priceEl.insertAdjacentElement('afterend', cp);
-      // toujours juste sous le prix, même quand la mise en page déplace le prix (ordre d'affichage, colonne de gauche)
+      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span><span class="pd-coupon-txt">sur votre 1<sup>re</sup> commande</span><button type="button" class="pd-coupon-btn">Afficher le code</button>';
+      buy.insertAdjacentElement('beforebegin', cp);
+      // toujours juste au-dessus du bouton « Ajouter au panier », même quand la mise en page déplace ce bloc
       var cpSync = function () {
-        var pe = document.getElementById('pd-price'); if (!pe) return;
-        if (pe.nextElementSibling !== cp) pe.insertAdjacentElement('afterend', cp);
-        var cs = getComputedStyle(pe), mb = parseFloat(cs.marginBottom) || 0;
-        cp.style.order = cs.order;
-        cp.style.marginTop = (10 - mb) + 'px'; cp.style.marginBottom = Math.max(mb, 18) + 'px';
+        var bb = document.querySelector('.pd-add'); bb = bb && bb.closest('.pd-buy'); if (!bb) return;
+        if (bb.previousElementSibling !== cp) bb.insertAdjacentElement('beforebegin', cp);
+        cp.style.order = getComputedStyle(bb).order;
       };
       cpSync(); [100, 400, 1200, 3000].forEach(function (t) { setTimeout(cpSync, t); });
       window.addEventListener('resize', cpSync); document.addEventListener('otreau:product', cpSync);
@@ -1155,16 +1153,15 @@
         try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
-      cs.textContent = 'main.pd .pd-coupon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
-        'main.pd .pd-coupon-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:20px;line-height:1.2}' +
+      cs.textContent = 'main.pd .pd-coupon{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 9px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
+        'main.pd .pd-coupon-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}' +
         'main.pd .pd-coupon-btn{appearance:none;cursor:pointer;padding:4px 10px;border:1.5px dashed #E8641F;border-radius:6px;background:#FFF6EE;color:#C9480F;font:700 13px/1.3 Manrope,sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}' +
         'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
         'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
         'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}' +
-        'main.pd .pd-coupon-txt{font-size:14px;color:#14212B}main.pd .pd-coupon-help{text-align:center}' +
+        'main.pd .pd-coupon-txt{font-size:13.5px;color:#14212B}main.pd .pd-coupon-btn,main.pd .pd-coupon-code{white-space:nowrap}main.pd .pd-coupon-help{text-align:center}' +
         'main.pd .pd-coupon-help{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#55616B}' +
-        /* mobile : la phrase de réduction dans la case du prix, sous le prix */
-        '@media (max-width:900px){main.pd .pd-info > .pd-price.pd-price{border-bottom:0 !important}main.pd .pd-info > .pd-coupon{border:1px solid #FFFFFF;border-top:0;padding:0 12px 14px;margin:0 !important}}';
+        'main.pd .pd-coupon{margin:14px 0 12px !important}';
       document.head.appendChild(cs);
     }
     if (!document.getElementById('pd-extras-css')) {
@@ -1291,6 +1288,15 @@
     }
     // Règle : pas de vidéo sur la page produit (la vidéo est réservée à la page d'accueil)
     var gallery = buildGallery(mediaList(p).filter(function (x) { return x.type !== 'video'; }));
+    // « L'histoire du produit » : en haut du cadre du milieu, la 2e photo du carrousel (zones chauffantes et batterie)
+    (function () {
+      var th = document.querySelectorAll('.pd-thumbs img'), fig = document.querySelector('.pd-details .pd-heat .pd-batt img');
+      if (!fig || !th[1]) return;
+      var u = th[1].getAttribute('src') || ''; if (!u) return;
+      fig.src = /width=\d+/.test(u) ? u.replace(/width=\d+/, 'width=900') : u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=900';
+      fig.alt = (p.title ? baseTitle(p.title).toLocaleLowerCase('fr-FR') + ' : ' : '') + 'zones chauffantes et batterie';
+      fig.removeAttribute('width'); fig.removeAttribute('height'); fig.style.height = 'auto';
+    })();
     placeStoryArrows();
     // « Puis-je laver la veste / le gilet ? » selon le produit
     var packItem = document.getElementById('pd-pack-item');
@@ -1360,7 +1366,7 @@
           'main.pd .pd-batt-field.is-included > .pd-batt-q::before{content:"\\2713";font-size:14px}' +
           'main.pd .pd-batt-field.is-included > .pd-batt-side{grid-column:1 / -1 !important;grid-row:1 !important;justify-self:center !important;align-self:center !important;margin:0 0 20px !important;height:176px !important;transform:none !important}' +
           'main.pd .pd-info > .pd-batt-field.is-included{padding:20px 10px 2px !important;margin-bottom:6px !important}' +
-          'main.pd .pd-batt-field.is-included > .pd-batt-inc-note{grid-column:1 / -1 !important;grid-row:3 !important;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0 0 !important;text-align:center}main.pd .pd-batt-inc-pill{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;border:1.5px solid #2E7D32;background:#E8F5E9;color:#1B5E20;font:800 13px/1 Manrope,sans-serif;letter-spacing:.06em}main.pd .pd-batt-inc-txt{font:500 14px/1.45 Manrope,sans-serif;color:#14212B}' +
+          'main.pd .pd-batt-field.is-included > .pd-batt-inc-note{grid-column:1 / -1 !important;grid-row:3 !important;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;margin:10px 0 0 !important;text-align:center}main.pd .pd-batt-inc-pill{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;border:1.5px solid #2E7D32;background:#E8F5E9;color:#1B5E20;font:800 13px/1 Manrope,sans-serif;letter-spacing:.06em}main.pd .pd-batt-inc-txt{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;border:1.5px solid #2E7D32;background:#E8F5E9;color:#1B5E20;font:800 13px/1.2 Manrope,sans-serif;letter-spacing:.06em;text-align:center}' +
           '';
         document.head.appendChild(bs);
       }

@@ -132,6 +132,10 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
     <div class="card"><h2>Appareil <span>visiteurs</span></h2><div id="t-dev"></div></div>
     <div class="card"><h2>Pays <span>visiteurs</span></h2><div id="t-ct"></div></div>
   </div>
+  <div class="card" id="nl" style="margin-top:12px">
+    <h2>Newsletter <span id="nl-sub"></span></h2>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="nl-csv">Exporter la liste (CSV)</button><span id="nl-last" style="color:var(--muted);font-size:14px"></span></div>
+  </div>
   <div class="card veille" id="veille">
     <h2>Veille Google <span id="v-sub"></span></h2>
     <p class="empty" id="v-msg" hidden></p>
@@ -192,6 +196,7 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
         render(x.j);
         loadVeille();
         loadLive();
+        loadNl();
       })
       .catch(function () { $('refresh').disabled = false; $('login').hidden = true; $('app').hidden = false; $('err').hidden = false; $('err').textContent = 'Connexion impossible. Réessayez.'; });
   }
@@ -259,6 +264,23 @@ td.p{text-align:right;color:var(--muted);font:13px "DM Mono",monospace;width:52p
       h.addEventListener('mouseleave', function () { tip.style.display = 'none'; [].forEach.call(box.querySelectorAll('path.bp'), function (p) { p.setAttribute('fill', '#2F4A63'); }); });
     });
   }
+  // Newsletter : nombre d'inscrits et export CSV (e-mail ; date d'inscription ; page)
+  var nlList = [];
+  function loadNl() {
+    fetch('/api/stats?newsletter=1', { headers: { Authorization: 'Bearer ' + pass }, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        nlList = d.list || [];
+        $('nl-sub').textContent = nf.format(d.count || 0) + ' inscrit' + ((d.count || 0) > 1 ? 's' : '');
+        $('nl-last').textContent = nlList.length ? 'Dernière inscription : ' + new Date(nlList[0].date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + ' (heure de Paris)' : 'Pas encore d’inscrit.';
+      }).catch(function () {});
+  }
+  $('nl-csv').addEventListener('click', function () {
+    var rows = [['email', 'date_inscription', 'page']].concat(nlList.map(function (x) { return [x.email, x.date, x.page]; }));
+    var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'newsletter-otreau-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
   // Visiteurs en direct : actualisés toutes les 15 secondes tant que le back-office est ouvert
   var liveT = 0;
   function loadLive() {

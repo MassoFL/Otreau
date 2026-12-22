@@ -19,6 +19,15 @@ module.exports = async function handler(req, res) {
   if (!ok(auth)) { await new Promise((r) => setTimeout(r, 800)); return res.status(401).json({ error: 'Mot de passe incorrect.' }); }
   if (!configured()) return res.status(503).json({ error: 'La base de données n’est pas encore reliée au site dans Vercel.' });
 
+  if (req.query.newsletter) {
+    try {
+      const [emails] = await pipeline([['ZRANGE', 'nl:t', 0, -1]]);
+      if (!emails || !emails.length) return res.status(200).json({ count: 0, list: [] });
+      const [recs] = await pipeline([['HMGET', 'nl', ...emails]]);
+      const list = emails.map((e, k) => { let r = {}; try { r = JSON.parse(recs[k]) || {}; } catch (x) {} return { email: e, date: r.t || '', page: r.p || '' }; }).reverse();
+      return res.status(200).json({ count: list.length, list });
+    } catch (e) { console.error(e); return res.status(502).json({ error: 'La base de données ne répond pas.' }); }
+  }
   if (req.query.live) {
     try {
       const now = Date.now();
