@@ -1324,6 +1324,11 @@
         box.appendChild(b);
       });
       groups.push({ name: opt.name, box: box, field: field, selected: null, count: opt.optionValues.length });
+      // une seule couleur proposée (ou une seule encore disponible) : rien à choisir, on masque le choix
+      if (norm(opt.name) === 'couleur') {
+        var nAvail = opt.optionValues.filter(function (v) { return valueAvailable(p, opt.name, v.name); }).length;
+        if (opt.optionValues.length <= 1 || nAvail === 1) { field.hidden = true; field.style.setProperty('display', 'none', 'important'); }
+      }
     });
 
     // Batterie incluse : un produit sans variante « Sans batterie » dans Shopify n'a plus de choix à faire,
