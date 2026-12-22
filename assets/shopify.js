@@ -1290,7 +1290,7 @@
     var washQ = document.getElementById('pd-wash-q');
     if (washQ && p.title) {
       var base = baseTitle(p.title), first = base.split(' ')[0];
-      var art = { VESTE: 'la ', DOUDOUNE: 'la ', PARKA: 'la ', GILET: 'le ', GANTS: 'les ', CHAUSSETTES: 'les ' }[first];
+      var art = { VESTE: 'la ', DOUDOUNE: 'la ', PARKA: 'la ', SOFTSHELL: 'la ', GILET: 'le ', SWEAT: 'le ', GANTS: 'les ', CHAUSSETTES: 'les ' }[first];
       washQ.textContent = 'Puis-je laver ' + (art ? art + base.toLocaleLowerCase('fr-FR') : 'ce vêtement') + '\u00a0?';
     }
 
