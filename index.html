@@ -1941,7 +1941,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <button type="button" class="wheel-arrow" data-dir="-1" aria-label="Article précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="wheel-box">
 <div class="wheel-band" aria-hidden="true"></div>
-<ul class="wheel-list" role="listbox" tabindex="0" aria-label="Choisir un article"><li role="option" data-product="gilet" aria-selected="true">GILET DOUDOUNE</li><li role="option" data-product="gilet-fin" aria-selected="false">GILET ULTRA FIN</li><li role="option" data-product="doudoune" aria-selected="false">DOUDOUNE</li><li role="option" data-product="veste" aria-selected="false">LA VESTE</li><li role="option" data-product="parka" aria-selected="false">PARKA HOMME</li><li role="option" data-product="parka-femme" aria-selected="false">PARKA FEMME</li><li role="option" data-product="softshell" aria-selected="false">SOFTSHELL</li><li role="option" data-product="veste-polaire" aria-selected="false">PARKA POLAIRE</li><li role="option" data-product="sweat" aria-selected="false">SWEAT</li><li role="option" data-product="gilet-capuche" aria-selected="false">GILET AVEC CAPUCHE</li><li role="option" data-product="gilet-camouflage" aria-selected="false">GILET CAMOUFLAGE</li></ul>
+<ul class="wheel-list" role="listbox" tabindex="0" aria-label="Choisir un article"><li role="option" data-product="gilet" aria-selected="true">GILET DOUDOUNE</li><li role="option" data-product="gilet-fin" aria-selected="false">GILET ULTRA FIN</li><li role="option" data-product="doudoune" aria-selected="false">DOUDOUNE</li><li role="option" data-product="veste" aria-selected="false">LA VESTE</li><li role="option" data-product="parka" aria-selected="false">PARKA HOMME</li><li role="option" data-product="parka-femme" aria-selected="false">PARKA FEMME</li><li role="option" data-product="softshell" aria-selected="false">SOFTSHELL</li><li role="option" data-product="softshell-polaire" aria-selected="false">SOFTSHELL POLAIRE</li><li role="option" data-product="veste-polaire" aria-selected="false">PARKA POLAIRE</li><li role="option" data-product="sweat" aria-selected="false">SWEAT</li><li role="option" data-product="gilet-capuche" aria-selected="false">GILET AVEC CAPUCHE</li><li role="option" data-product="gilet-camouflage" aria-selected="false">GILET CAMOUFLAGE</li></ul>
 </div>
 <button type="button" class="wheel-arrow" data-dir="1" aria-label="Article suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
@@ -2000,6 +2000,9 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <g class="dim" data-k="B"><line class="ext" x1="199" y1="241" x2="22" y2="241"/><line class="ext" x1="244" y1="1026" x2="22" y2="1026"/><line x1="32" y1="241" x2="32" y2="1026"/><path d="M23 255 L32 241 L41 255 M23 1012 L32 1026 L41 1012"/><circle cx="32" cy="634" r="20"/><text x="32" y="634">B</text></g>
 <g class="dim" data-k="A"><line class="ext" x1="244" y1="1029" x2="244" y2="1081"/><line class="ext" x1="715" y1="1029" x2="715" y2="1081"/><line x1="244" y1="1071" x2="715" y2="1071"/><path d="M258 1080 L244 1071 L258 1062 M701 1080 L715 1071 L701 1062"/><circle cx="480" cy="1071" r="20"/><text x="480" y="1071">A</text></g>
 <g class="dim" data-k="D"><line class="ext" x1="756" y1="241" x2="800" y2="234"/><line class="ext" x1="876" y1="1005" x2="920" y2="998"/><line x1="792" y1="235" x2="912" y2="999"/><path d="M785 251 L792 235 L803 248 M901 987 L912 999 L918 984"/><circle cx="852" cy="617" r="20"/><text x="852" y="617">D</text></g>
+</svg>
+<svg class="flat flat-real" data-product="real-softshell-polaire" viewBox="0 0 951 1105" role="img" aria-label="Softshell polaire" hidden>
+<image href="assets/softshell-polaire.webp" x="40" y="40" width="871" height="871"/>
 </svg>
 <svg class="flat flat-real" data-product="real-veste-polaire" viewBox="0 0 910 934" role="img" aria-label="Parka polaire avec les mesures A (largeur poitrine), B (longueur du corps), C (largeur épaules), D (longueur manche)" hidden>
 <image href="https://cdn.shopify.com/s/files/1/1089/3200/6229/files/Veste_d_hiver_technique_kaki_et_noire_1.png?v=1792744459&amp;width=900" x="45" y="60" width="820" height="820"/>
@@ -2345,6 +2348,9 @@ var SIZE_GUIDE = {
     { k: 'B', label: 'Longueur du corps', values: ['68 cm','69 cm','70 cm','71 cm'] },
     { k: 'C', label: 'Largeur épaules',   values: ['49 cm','51 cm','53 cm','55 cm'] },
     { k: 'D', label: 'Longueur manche',   values: ['63 cm','65 cm','66 cm','68 cm'] } ] },
+  'softshell-polaire': { name: 'SOFTSHELL POLAIRE', flat: 'real-softshell-polaire', tol: '<p class="size-tol">Correspondances indiquées par le fabricant, en tailles asiatiques&nbsp;: en cas de doute, prenez la taille au-dessus.</p>', sizes: ['S','M','L','XL','2XL','3XL','4XL','5XL','6XL'], rows: [
+    { k: 'H', label: 'Votre taille', values: ['155 – 165 cm','160 – 165 cm','165 – 170 cm','170 – 175 cm','170 – 175 cm','175 – 185 cm','175 – 190 cm','175 – 195 cm','175 – 195 cm'] },
+    { k: 'P', label: 'Votre poids',  values: ['40 – 47,5 kg','45 – 52,5 kg','52,5 – 60 kg','60 – 67,5 kg','67,5 – 75 kg','75 – 82,5 kg','82,5 – 90 kg','90 – 100 kg','100 – 110 kg'] } ] },
   'veste-polaire': { name: 'PARKA POLAIRE', flat: 'real-veste-polaire', sizes: ['S','M','L','XL','2XL','3XL','4XL','5XL','6XL'], rows: [
     { k: 'A', label: 'Largeur poitrine', values: ['54,5 cm','56,5 cm','58,5 cm','60,5 cm','62,5 cm','64,5 cm','66,5 cm','68,5 cm','70,5 cm'] },
     { k: 'B', label: 'Longueur du corps', values: ['68 cm','70 cm','72 cm','74 cm','76 cm','78 cm','80 cm','82 cm','82 cm'] },
