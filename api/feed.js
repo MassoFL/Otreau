@@ -1,6 +1,6 @@
 // Flux produits Google Merchant Center (une ligne par variante), généré en direct depuis Shopify.
 // Adresse du flux : https://www.otreau.com/merchant-feed.tsv
-// Délais (à garder identiques partout) : traitement 1–2 j, livraison 6–8 j, total 7–10 j (lun–ven), 3,20 € France
+// Délais (à garder identiques partout) : traitement 1–2 j, livraison 6–8 j, total 7–10 j (lun–ven), livraison gratuite en France
 const SHOP = 'https://pcbvi7-ea.myshopify.com/api/2026-10/graphql.json';
 const TOKEN = '454c67e9623c56f1a73831ea0a3e76bf'; // jeton Storefront public (déjà présent dans assets/shopify.js)
 const SITE = 'https://www.otreau.com/';
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
           vid, p.handle, (TITLES[p.handle] || p.title) + (FEATS[p.handle] ? ' ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), newBatt(p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
           v.availableForSale ? 'in_stock' : 'out_of_stock', Number(v.price.amount).toFixed(2) + ' ' + v.price.currencyCode,
-          'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::3.20 EUR', '', '1', '2'
+          'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::0.00 EUR', '', '1', '2'
         ].map(cell).join('\t'));
       }
     }

@@ -691,8 +691,8 @@
     var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
     var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Préparez-vous : votre batterie peut arriver en premier !</b> Elle voyage dans un colis séparé et peut vous parvenir avant votre vêtement (sous 7 à 10 jours).</p></div>' : '';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
-      '<div class="oc-ship"><span>Livraison</span><span>3,20 € ' + TTC + '</span></div>' +
-      '<p class="oc-note">Prix TTC. Les frais de livraison sont ajoutés à l’étape du paiement.</p>' +
+      '<div class="oc-ship"><span>Livraison</span><span>Gratuite</span></div>' +
+      '<p class="oc-note">Prix TTC. Livraison suivie gratuite en France métropolitaine.</p>' +
       battNote +
       '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Passer la commande</span></a>' +
       (cartPage ? '<a class="cp-continue" href="index.html#collection">Continuer mes achats</a>' : '');
@@ -1126,6 +1126,17 @@
     var info = document.querySelector('main.pd .pd-info'), priceEl = document.getElementById('pd-price'), addBtn = document.querySelector('.pd-add');
     var buy = addBtn && addBtn.closest('.pd-buy');
     if (!info || !priceEl || !buy || document.querySelector('.pd-eta')) return;
+    // Code de bienvenue, juste sous le prix
+    if (!document.querySelector('.pd-coupon')) {
+      var cp = document.createElement('p'); cp.className = 'pd-coupon';
+      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span> sur votre première commande avec le code <b>OTREAU5</b>';
+      priceEl.insertAdjacentElement('afterend', cp);
+      var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
+      cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-14px 0 24px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
+        'main.pd .pd-coupon b{font-weight:800;letter-spacing:.06em;padding:2px 8px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE}' +
+        'main.pd .pd-coupon-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:13px}';
+      document.head.appendChild(cs);
+    }
     if (!document.getElementById('pd-extras-css')) {
       var st = document.createElement('style'); st.id = 'pd-extras-css';
       st.textContent = '' +
