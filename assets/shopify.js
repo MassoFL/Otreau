@@ -448,6 +448,8 @@
     '.pd-trust-tab,.pd-trust-tab:hover,.pd-trust-tab[aria-selected="true"]{background:transparent !important;border-color:transparent !important;box-shadow:none !important;transform:none !important}.pd-trust-tab::before,.pd-trust-tab::after{display:none !important}' +
     '.pd-trust-panel{background:transparent !important;border:0 !important;box-shadow:none !important}' +
     'main.pd .pd-story-h{color:#14212B !important}' +
+    /* mobile : titres des points clés (« 3 niveaux de chaleur »…) à la taille du nom du modèle (« EVEREST ») */
+    '@media (max-width:900px){main.pd .pd-gallery .pd-story-h.pd-story-h,main.pd .pd-top:has(> .pd-gallery.has-story) .pd-story-h.pd-story-h{font-size:15px !important;line-height:1.2 !important;letter-spacing:.04em !important;min-height:0 !important}}' +
     '@media (min-width:1360px){main.pd .pd-top:has(> .pd-gallery.has-story) > .pd-left-buy .pd-story-h{font-size:clamp(20px,1.45vw,26px) !important;line-height:1.1 !important;font-weight:500 !important;letter-spacing:.01em !important}main.pd .pd-top > .pd-left-buy > .pd-price{font-size:clamp(28px,2.1vw,36px) !important}}' +
     '@media (min-width:1360px){main.pd .pd-top:has(> .pd-left-buy) > .pd-info:not(.pd-left-buy) > .pd-price{margin:0 !important;text-align:center;line-height:1 !important;font-size:clamp(38px,2.8vw,52px) !important}main.pd .pd-top:has(> .pd-left-buy) > .pd-info:not(.pd-left-buy) > .pd-price small,main.pd .pd-top:has(> .pd-left-buy) > .pd-info:not(.pd-left-buy) > .pd-price span{font-size:.42em !important}}' +
     '@media (min-width:1360px){main.pd .pd-top > .pd-info.is-fit:not(.pd-left-buy):not(:has(> .pd-color-field:not([hidden]))){justify-content:flex-start !important;row-gap:clamp(22px,1.9vw,34px) !important}}' +
