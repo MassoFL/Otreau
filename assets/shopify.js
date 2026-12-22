@@ -1126,15 +1126,23 @@
     var info = document.querySelector('main.pd .pd-info'), priceEl = document.getElementById('pd-price'), addBtn = document.querySelector('.pd-add');
     var buy = addBtn && addBtn.closest('.pd-buy');
     if (!info || !priceEl || !buy || document.querySelector('.pd-eta')) return;
-    // Code de bienvenue, juste sous le prix
+    // Code de bienvenue sous le prix : caché jusqu'au clic sur « Afficher le code »
     if (!document.querySelector('.pd-coupon')) {
       var cp = document.createElement('p'); cp.className = 'pd-coupon';
-      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span> sur votre première commande avec le code <b>OTREAU5</b>';
+      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span> sur votre première commande <button type="button" class="pd-coupon-btn">Afficher le code</button>';
       priceEl.insertAdjacentElement('afterend', cp);
+      cp.querySelector('.pd-coupon-btn').addEventListener('click', function () {
+        var c = document.createElement('b'); c.className = 'pd-coupon-code'; c.textContent = 'OTREAU5'; c.title = 'Code à saisir au paiement';
+        this.replaceWith(c);
+        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); }, function () {}); } catch (e) {}
+      });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-14px 0 24px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
-        'main.pd .pd-coupon b{font-weight:800;letter-spacing:.06em;padding:2px 8px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE}' +
-        'main.pd .pd-coupon-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:13px}';
+        'main.pd .pd-coupon-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:13px}' +
+        'main.pd .pd-coupon-btn{appearance:none;cursor:pointer;padding:4px 10px;border:1.5px dashed #E8641F;border-radius:6px;background:#FFF6EE;color:#C9480F;font:700 13px/1.3 Manrope,sans-serif}' +
+        'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
+        'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
+        'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}';
       document.head.appendChild(cs);
     }
     if (!document.getElementById('pd-extras-css')) {
