@@ -7,7 +7,7 @@ const SITE = 'https://www.otreau.com/';
 const PAGES = {
   'veste-otreau': 'veste-otreau', 'doudoune': 'doudoune-otreau', 'gilet': 'gilet-otreau',
   'gilet-ultra-fin': 'gilet-ultra-fin-otreau', 'gilet-avec-capuche': 'gilet-avec-capuche-otreau',
-  'gilet-camouflage': 'gilet-camouflage-otreau', 'softshell': 'softshell-otreau', 'sweet': 'sweat-otreau',
+  'gilet-camouflage': 'gilet-camouflage-otreau', 'softshell': 'softshell-otreau', 'la-softshell-polaire': 'softshell-polaire-otreau', 'sweet': 'sweat-otreau',
   'sweat-fin': 'sweat-fin-otreau', 'parka': 'parka-homme-otreau', 'parka-femme': 'parka-femme-otreau',
   'veste-polaire': 'parka-polaire-otreau', 'gants-chauffants': 'gants-chauffants-otreau',
   'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau', 'chauffe-mains': 'chauffe-mains-otreau'

@@ -425,6 +425,16 @@
       "permanent": true
     },
     {
+      "source": "/products/la-softshell-polaire",
+      "destination": "/softshell-polaire-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/la-softshell-polaire.html",
+      "destination": "/softshell-polaire-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/softshell",
       "destination": "/softshell-otreau.html",
       "permanent": true

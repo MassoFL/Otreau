@@ -7,7 +7,7 @@ const SITE = 'https://www.otreau.com/';
 const PAGES = {
   'veste-otreau': 'veste-otreau', 'doudoune': 'doudoune-otreau', 'gilet': 'gilet-otreau',
   'gilet-ultra-fin': 'gilet-ultra-fin-otreau', 'gilet-avec-capuche': 'gilet-avec-capuche-otreau',
-  'gilet-camouflage': 'gilet-camouflage-otreau', 'softshell': 'softshell-otreau', 'sweet': 'sweat-otreau',
+  'gilet-camouflage': 'gilet-camouflage-otreau', 'softshell': 'softshell-otreau', 'la-softshell-polaire': 'softshell-polaire-otreau', 'sweet': 'sweat-otreau',
   'sweat-fin': 'sweat-fin-otreau', 'parka': 'parka-homme-otreau', 'parka-femme': 'parka-femme-otreau',
   'veste-polaire': 'parka-polaire-otreau', 'gants-chauffants': 'gants-chauffants-otreau',
   'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau', 'chauffe-mains': 'chauffe-mains-otreau'
@@ -15,7 +15,7 @@ const PAGES = {
 // Couleur principale (utilisée si Shopify n'a pas d'option « Couleur ») — à vérifier
 const COLORS = {
   'veste-otreau': 'Noir', 'doudoune': 'Noir', 'gilet': 'Noir', 'gilet-ultra-fin': 'Noir', 'gilet-avec-capuche': 'Noir',
-  'gilet-camouflage': 'Camouflage gris', 'softshell': 'Noir', 'sweet': 'Noir', 'sweat-fin': 'Gris', 'parka': 'Noir',
+  'gilet-camouflage': 'Camouflage gris', 'softshell': 'Noir', 'la-softshell-polaire': 'Noir', 'sweet': 'Noir', 'sweat-fin': 'Gris', 'parka': 'Noir',
   'parka-femme': 'Rose', 'veste-polaire': 'Kaki/Noir', 'gants-chauffants': 'Noir', 'chaussettes-chauffantes': 'Gris',
   'chauffe-mains': 'Gris'
 };
@@ -23,7 +23,7 @@ const COLORS = {
 const TITLES = {
   'veste-otreau': 'Veste chauffante Otreau', 'doudoune': 'Doudoune chauffante Otreau', 'gilet': 'Gilet doudoune chauffant Otreau',
   'gilet-ultra-fin': 'Gilet chauffant ultra fin Otreau', 'gilet-avec-capuche': 'Gilet chauffant avec capuche Otreau',
-  'gilet-camouflage': 'Gilet chauffant camouflage Otreau', 'softshell': 'Softshell chauffante Otreau', 'sweet': 'Sweat à capuche chauffant Otreau',
+  'gilet-camouflage': 'Gilet chauffant camouflage Otreau', 'softshell': 'Softshell chauffante Otreau', 'la-softshell-polaire': 'Softshell polaire chauffante Otreau', 'sweet': 'Sweat à capuche chauffant Otreau',
   'sweat-fin': 'Sweat fin chauffant Otreau', 'parka': 'Parka chauffante homme Otreau', 'parka-femme': 'Parka chauffante femme Otreau',
   'veste-polaire': 'Parka polaire chauffante Otreau', 'gants-chauffants': 'Gants chauffants Otreau',
   'chaussettes-chauffantes': 'Chaussettes chauffantes Otreau', 'chauffe-mains': 'Chauffe-mains Otreau'
@@ -32,7 +32,7 @@ const TITLES = {
 const FEATS = {
   'veste-otreau': '4 zones, 3 niveaux de chaleur', 'doudoune': '19 zones, 3 niveaux de chaleur', 'gilet': '21 zones, 3 niveaux de chaleur',
   'gilet-ultra-fin': '5 zones, 3 niveaux de chaleur', 'gilet-avec-capuche': '9 zones, 3 niveaux de chaleur', 'gilet-camouflage': '9 zones, 3 niveaux de chaleur',
-  'softshell': '9 zones, 3 niveaux de chaleur', 'sweet': '9 zones, 3 niveaux de chaleur', 'sweat-fin': '5 zones, 3 niveaux de chaleur',
+  'softshell': '9 zones, 3 niveaux de chaleur', 'la-softshell-polaire': '8 zones', 'sweet': '9 zones, 3 niveaux de chaleur', 'sweat-fin': '5 zones, 3 niveaux de chaleur',
   'parka': '3 zones, 3 niveaux de chaleur', 'parka-femme': '3 zones, 3 niveaux de chaleur', 'veste-polaire': '4 zones, 3 niveaux de chaleur',
   'gants-chauffants': '3 niveaux de chaleur', 'chaussettes-chauffantes': '3 niveaux de chaleur', 'chauffe-mains': '3 niveaux de chaleur'
 };
@@ -68,7 +68,7 @@ function newBatt(t) {
   s = s.replace(new RegExp("vous(?:\\s|&nbsp;|\\u00a0|\\u202f)+pouvez(?:\\s|&nbsp;|\\u00a0|\\u202f)+utiliser(?:\\s|&nbsp;|\\u00a0|\\u202f)+la(?:\\s|&nbsp;|\\u00a0|\\u202f)+v\u00f4tre(?:\\s|&nbsp;|\\u00a0|\\u202f)+ou(?:\\s|&nbsp;|\\u00a0|\\u202f)+notre(?:\\s|&nbsp;|\\u00a0|\\u202f)*(?:<a[^>]*>)?batterie(?:\\s|&nbsp;|\\u00a0|\\u202f)+60(?:\\s|&nbsp;|\\u00a0|\\u202f)+000(?:\\s|&nbsp;|\\u00a0|\\u202f)+mAh(?:</a>)?\\.", 'g'), "il fonctionne avec toute batterie externe USB.");
   return s;
 }
-const GENDER = { 'parka': 'male', 'parka-femme': 'female' }; // les autres : unisex
+const GENDER = { 'parka': 'male', 'parka-femme': 'female', 'la-softshell-polaire': 'male' }; // les autres : unisex
 const ONE_SIZE = ['gants-chauffants', 'chaussettes-chauffantes', 'chauffe-mains'];
 
 const Q = `query F @inContext(country: FR, language: FR) { products(first: 100) { nodes {
