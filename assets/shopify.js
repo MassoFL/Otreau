@@ -1156,7 +1156,9 @@
         'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
         'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
         'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}' +
-        'main.pd .pd-coupon-help{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#55616B}';
+        'main.pd .pd-coupon-help{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#55616B}' +
+        /* mobile : la phrase de réduction dans la case du prix, sous le prix */
+        '@media (max-width:900px){main.pd .pd-info > .pd-price.pd-price{border-bottom:0 !important}main.pd .pd-info > .pd-coupon{border:1px solid #FFFFFF;border-top:0;padding:0 12px 14px;margin:0 !important}}';
       document.head.appendChild(cs);
     }
     if (!document.getElementById('pd-extras-css')) {
