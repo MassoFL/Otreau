@@ -1144,7 +1144,10 @@
       cp.querySelector('.pd-coupon-btn').addEventListener('click', function () {
         var c = document.createElement('b'); c.className = 'pd-coupon-code'; c.textContent = 'OTREAU5'; c.title = 'Code à saisir au paiement';
         this.replaceWith(c);
-        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); }, function () {}); } catch (e) {}
+        var help = document.createElement('small'); help.className = 'pd-coupon-help';
+        help.textContent = 'Saisissez-le au paiement, dans le champ « Code de réduction ».';
+        cp.appendChild(help);
+        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Il est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
@@ -1152,7 +1155,8 @@
         'main.pd .pd-coupon-btn{appearance:none;cursor:pointer;padding:4px 10px;border:1.5px dashed #E8641F;border-radius:6px;background:#FFF6EE;color:#C9480F;font:700 13px/1.3 Manrope,sans-serif}' +
         'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
         'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
-        'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}';
+        'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}' +
+        'main.pd .pd-coupon-help{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#55616B}';
       document.head.appendChild(cs);
     }
     if (!document.getElementById('pd-extras-css')) {
