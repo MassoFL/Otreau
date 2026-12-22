@@ -414,11 +414,6 @@ body{background:#F8F6F1}
 .f-bottom .f-copy{text-align:center !important}
 @media (max-width:760px){.f-bottom .f-legal{justify-content:center}}
 /* Vidéo en fond de la page Livraison (même traitement que Contact) */
-.pg-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#0B1218}
-.pg-bg video{width:100%;height:100%;object-fit:cover;display:block}
-.pg-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,20,.68),rgba(8,14,20,.5) 40%,rgba(8,14,20,.68))}
-body{background:transparent !important}
-html{background:#0B1218}
 .lg .pd-crumb,.lg .pd-crumb a{color:rgba(255,255,255,.75) !important}
 .lg-head h1{color:#FFFFFF}
 .lg-toc,.lg-doc{background:rgba(255,255,255,.10) !important;-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);border:1px solid rgba(255,255,255,.18) !important;border-radius:20px;box-shadow:0 20px 50px -25px rgba(0,0,0,.6)}
@@ -804,8 +799,18 @@ footer.site-footer .f-col h3::after{left:50%;transform:translateX(-50%)}
 }
 footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !important;-webkit-mask-position:0 0,0 calc(5vw - 2px) !important;mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !important;mask-position:0 0,0 calc(5vw - 2px) !important}footer.site-footer .f-wave{display:none !important}@media (min-width:901px) and (max-width:1000px){footer.site-footer .f-cols .f-col.f-col a{font-size:13px !important}footer.site-footer .f-cols .f-col.f-col{padding:0 8px !important}}@media (min-width:901px) and (max-width:1300px){footer.site-footer .f-top{grid-template-columns:minmax(0,1fr) !important;row-gap:40px !important}footer.site-footer .f-brand{border-right:0 !important;padding-right:0 !important}footer.site-footer .f-cols .f-col:first-child{padding-left:0 !important}footer.site-footer .f-cols .f-col a{font-size:14px !important}footer.site-footer .f-cols .f-col h3{font-size:14px !important}}@media (min-width:901px){footer.site-footer .f-cols{align-items:flex-start !important}footer.site-footer .f-brand{border-right:0 !important}footer.site-footer .f-cols .f-col{align-self:flex-start !important;border-left:1px solid rgba(255,255,255,.14)}footer.site-footer .f-cols{margin-left:0 !important}}@media (min-width:901px) and (max-width:1300px){footer.site-footer .f-cols .f-col:first-child{border-left:0 !important}}@media (min-width:901px){footer.site-footer{background-attachment:fixed !important;background-position:center var(--fbg-y,0px) !important}}footer.site-footer .f-bottom .f-paym .f-paym-t{font-weight:400 !important}#mobile-menu .mg-tile .mg-ill{position:absolute;inset:6% 6% 18%;width:88%;height:76%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55));transition:transform .5s ease}#mobile-menu .mg-tile:hover .mg-ill{transform:scale(1.04)}footer.site-footer .f-col h3::after{display:none !important}/* Footer : les bois sont noirs et s'éclairent en montant vers les crêtes et le ciel */footer.site-footer{--fo:0px;--fih:calc(max(100vw, 1500px) / 3);background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fo) + var(--fih) * .12),rgba(0,0,0,.55) calc(var(--fo) + var(--fih) * .3),rgba(0,0,0,.9) calc(var(--fo) + var(--fih) * .55),rgba(0,0,0,.97) calc(var(--fo) + var(--fih) * .9)),url(assets/footer-montagnes.webp) center top / max(100%, 1500px) auto no-repeat #001229 !important}@media (min-width:901px){footer.site-footer{--fo:var(--fbg-y,0px);background-attachment:fixed,fixed !important;background-position:0 0,center var(--fbg-y,0px) !important;background-size:100% 100%,max(100%, 1500px) auto !important}}.site-footer .f-paym-note{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.7)}.site-footer .f-pay-icons{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 0;padding:0}.site-footer .f-pay-icons li{padding:0 !important;margin:0;background:none !important;border:0 !important}.site-footer .f-pay-icons img{display:block;width:38px;height:24px;border-radius:4px}</style>
 <style id="f-grid-m">@media (max-width:900px){footer.site-footer .f-cols.f-cols{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:0 !important;align-items:stretch !important;border-top:1px solid #FFFFFF;border-left:1px solid #FFFFFF}footer.site-footer .f-cols > .f-col{padding:18px 12px !important;margin:0 !important;border-right:1px solid #FFFFFF !important;border-bottom:1px solid #FFFFFF !important;border-top:0 !important;border-left:0 !important;top:0 !important}footer.site-footer .f-cols > .f-col:last-child:nth-child(odd){grid-column:1 / -1}footer.site-footer .f-cols > .f-col:nth-child(2){order:3}footer.site-footer .f-cols > .f-col:nth-child(3){order:2}footer.site-footer .f-cols > .f-col:nth-child(4){order:4}footer.site-footer .f-cols > .f-col:nth-child(5){order:5}footer.site-footer .f-brand{align-items:center !important;text-align:center !important}footer.site-footer .f-brand > p{margin-left:auto !important;margin-right:auto !important}footer.site-footer .f-contact{align-items:center !important;text-align:center !important;padding:0 !important}footer.site-footer .f-social{justify-content:center !important}footer.site-footer .f-cols > .f-col h3{font-size:14px !important;margin:0 0 12px !important;padding:0 0 10px !important;line-height:1.3 !important}footer.site-footer .f-cols > .f-col ul{gap:9px !important}footer.site-footer .f-cols > .f-col li,footer.site-footer .f-cols > .f-col a{font-size:14px !important;line-height:1.35 !important;white-space:normal !important}}</style>
+<style id="cp-fond">
+/* Fond du panier, identique à la fiche produit : même ambiance que la section « Sélection » de l'accueil (vidéo floutée + marbre + pluie fine) */
+body{background:#F8F6F1}
+.pg-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pg-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:blur(26px) saturate(1.1) brightness(1.15);transform:scale(1.12)}
+.pg-bg::after{content:"";position:absolute;inset:0;background:#F8F6F1 url(assets/collection-bg.jpg) center / cover no-repeat;opacity:.93}
+.pg-bg + div{background:transparent !important}
+.pg-rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
 </head>
 <body>
+<div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14212B; background: transparent; font-size: 17px; line-height: 1.6">
 <div id="bandeau" style="position: absolute; top: 0; left: 0; right: 0; z-index: 21; background: rgba(0,0,0,0.5); color: #FFFFFF; font-size: 14px; text-align: center; padding: 14px 24px">
 <div class="bandeau-track" aria-live="polite">
@@ -981,5 +986,22 @@ var d=Math.max(0,top-target);br.style.position='relative';br.style.top=(-d)+'px'
 if(cols){var cs=[].slice.call(cols.children),bt=br.getBoundingClientRect().top,ct=cols.getBoundingClientRect().top,diff=Math.max(0,ct-bt),n=cs.length-1;if(n>0&&cs[0].getBoundingClientRect().top!==cs[n].getBoundingClientRect().top)return;cs.forEach(function(c,i){c.style.position='relative';var b0=Math.min(22,diff);c.style.top=(-Math.round(b0+(diff-b0)*i/n))+'px';});}}
 place();addEventListener('resize',place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);})();</script>
 <script>/* footer : la photo reste fixe, le texte défile par-dessus */(function(){var f=document.querySelector('footer.site-footer');if(!f)return;function top(){var m=0;[].forEach.call(document.querySelectorAll('header,.site-header,.bandeau-curtain,[class*=announce]'),function(e){var c=getComputedStyle(e),r=e.getBoundingClientRect();if((c.position==='fixed'||c.position==='sticky')&&r.top<80&&r.bottom<200&&r.bottom>0)m=Math.max(m,r.bottom)});return m}function u(){f.style.setProperty('--fbg-y',Math.max(top(),innerHeight-f.offsetHeight)+'px')}u();var rq=0;addEventListener('scroll',function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;u()})},{passive:true});addEventListener('resize',u);addEventListener('load',u);if(window.ResizeObserver)new ResizeObserver(u).observe(f)})();</script>
+<script>
+/* Fond de la page produit : vidéo ralentie + pluie subtile (comme la sélection de l'accueil) */
+(function(){
+  var v=document.querySelector('.pg-bg video'); if(v){ v.playbackRate=v.defaultPlaybackRate=0.4; v.addEventListener('loadedmetadata',function(){v.playbackRate=0.4}); }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ if(v) v.pause(); return; }
+  var cv=document.createElement('canvas'); cv.className='pg-rain'; cv.setAttribute('aria-hidden','true'); document.body.insertBefore(cv,document.body.firstChild);
+  var cx=cv.getContext('2d'), W=0, H=0, dpr=Math.min(2,window.devicePixelRatio||1), drops=[], last=0;
+  function mk(any){ var z=Math.random(); return { x:Math.random()*(W+200)-100, y:any?Math.random()*H:-30-Math.random()*H*.3, l:8+z*14, v:260+z*420, a:.04+z*.09, w:.5+z*.5 }; }
+  function size(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); var n=Math.round(W*H/11000); drops=[]; for(var i=0;i<n;i++) drops.push(mk(true)); }
+  function frame(t){ var dt=Math.min(.05,(t-(last||t))/1000); last=t; cx.clearRect(0,0,W,H); cx.lineCap='round';
+    for(var i=0;i<drops.length;i++){ var d=drops[i]; d.y+=d.v*dt; d.x+=d.v*dt*.12;
+      if(d.y>H+20||d.x>W+40){ drops[i]=mk(false); continue; }
+      cx.strokeStyle='rgba(70,82,92,'+d.a.toFixed(3)+')'; cx.lineWidth=d.w; cx.beginPath(); cx.moveTo(d.x,d.y); cx.lineTo(d.x-d.l*.12,d.y-d.l); cx.stroke(); }
+    requestAnimationFrame(frame); }
+  addEventListener('resize',size); size(); requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

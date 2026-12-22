@@ -1147,7 +1147,7 @@
         var help = document.createElement('small'); help.className = 'pd-coupon-help';
         help.textContent = 'Saisissez-le au paiement, dans le champ « Code de réduction ».';
         cp.appendChild(help);
-        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Il est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
+        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
