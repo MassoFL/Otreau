@@ -1131,7 +1131,7 @@
     // Code de bienvenue sous le prix : caché jusqu'au clic sur « Afficher le code »
     if (!document.querySelector('.pd-coupon')) {
       var cp = document.createElement('p'); cp.className = 'pd-coupon';
-      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span> sur votre première commande <button type="button" class="pd-coupon-btn">Afficher le code</button>';
+      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span><span class="pd-coupon-txt">Offre de bienvenue sur la première commande</span><button type="button" class="pd-coupon-btn">Afficher le code</button>';
       priceEl.insertAdjacentElement('afterend', cp);
       // toujours juste sous le prix, même quand la mise en page déplace le prix (ordre d'affichage, colonne de gauche)
       var cpSync = function () {
@@ -1152,12 +1152,13 @@
         try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
-      cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
+      cs.textContent = 'main.pd .pd-coupon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
         'main.pd .pd-coupon-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:20px;line-height:1.2}' +
         'main.pd .pd-coupon-btn{appearance:none;cursor:pointer;padding:4px 10px;border:1.5px dashed #E8641F;border-radius:6px;background:#FFF6EE;color:#C9480F;font:700 13px/1.3 Manrope,sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}' +
         'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
         'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
         'main.pd .pd-coupon-ok{font-size:12px;color:#2E7D32}' +
+        'main.pd .pd-coupon-txt{font-size:14px;color:#14212B}main.pd .pd-coupon-help{text-align:center}' +
         'main.pd .pd-coupon-help{flex-basis:100%;font-size:12.5px;line-height:1.4;color:#55616B}' +
         /* mobile : la phrase de réduction dans la case du prix, sous le prix */
         '@media (max-width:900px){main.pd .pd-info > .pd-price.pd-price{border-bottom:0 !important}main.pd .pd-info > .pd-coupon{border:1px solid #FFFFFF;border-top:0;padding:0 12px 14px;margin:0 !important}}';
