@@ -1151,7 +1151,7 @@
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
-        'main.pd .pd-coupon-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:13px}' +
+        'main.pd .pd-coupon-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#E8641F;color:#FFFFFF;font-weight:800;font-size:20px;line-height:1.2}' +
         'main.pd .pd-coupon-btn{appearance:none;cursor:pointer;padding:4px 10px;border:1.5px dashed #E8641F;border-radius:6px;background:#FFF6EE;color:#C9480F;font:700 13px/1.3 Manrope,sans-serif}' +
         'main.pd .pd-coupon-btn:hover{background:#FFE9D6}' +
         'main.pd .pd-coupon-code{font-weight:800;letter-spacing:.08em;padding:3px 10px;border:1.5px dashed #E8641F;border-radius:6px;color:#C9480F;background:#FFF6EE;user-select:all}' +
