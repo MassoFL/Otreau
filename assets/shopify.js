@@ -357,7 +357,7 @@
     '.oc-note{margin:0;font-size:12.5px;color:#8A949B}' +
     '.oc-btn{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:999px;background:#14212B;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;padding:0 28px}' +
     '.oc-btn[disabled]{opacity:.5;cursor:default}' +
-    /* « Passer la commande » : même style que « Ajouter au panier » (lueur qui tourne, chaleur au survol) */
+    /* « Aller au paiement » : même style que « Ajouter au panier » (lueur qui tourne, chaleur au survol) */
     '@property --oc-glow-a{syntax:"<angle>";inherits:false;initial-value:0deg}' +
     '.oc-btn.oc-btn-heat{position:relative;isolation:isolate;overflow:visible;border:2px solid #14212B;transition:border-color .45s ease,box-shadow .45s ease}' +
     '.oc-btn.oc-btn-heat span{position:relative;z-index:2;color:#FFFFFF}' +
@@ -694,7 +694,7 @@
       '<div class="oc-ship"><span>Livraison</span><span>Gratuite</span></div>' +
       '<p class="oc-note">Prix TTC. Livraison suivie gratuite en France métropolitaine.</p>' +
       battNote +
-      '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Passer la commande</span></a>' +
+      '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Aller au paiement</span></a>' +
       (cartPage ? '<a class="cp-continue" href="index.html#collection">Continuer mes achats</a>' : '');
     if (cartPage) foot.insertAdjacentHTML('afterbegin', '<h2 class="cp-sum-t">Récapitulatif</h2>');
     body.querySelectorAll('.oc-line').forEach(function (row) {
