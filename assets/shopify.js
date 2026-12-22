@@ -437,6 +437,7 @@
     '.pd-story-p{margin:10px 0 0;max-width:280px;font-size:14.5px;line-height:1.5;color:#55616B}' +
     '.pd-story-l{list-style:none;margin:clamp(14px,1.6vw,22px) 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1vw,14px)}' +
     '.pd-story-l li{display:flex;align-items:center;gap:13px}' +
+    '.pd-story .pd-story-l li.has-lvl{display:flex !important;align-items:center !important;justify-content:center !important;gap:12px !important;text-align:left !important}.pd-story-lvl{flex:none;width:40px;height:40px;display:block}' +
     '.pd-story-i{flex:none;width:clamp(40px,3.4vw,48px);height:clamp(40px,3.4vw,48px);border-radius:0;background:rgba(255,255,255,.72);box-shadow:0 6px 18px -10px rgba(20,33,43,.35);display:flex;align-items:center;justify-content:center}' +
     '.pd-story-i svg{width:46%;height:46%;fill:none;stroke:#14212B;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
     '.pd-story-l strong{display:block;font:600 14px/1.25 Manrope,Arial,sans-serif;color:#14212B}' +
@@ -971,6 +972,8 @@
       { t: 'Poches zippées', d: 'Vos affaires restent en place' } ] }
   };
   // Températures des niveaux de chaleur (seulement quand elles sont connues pour le produit)
+  // petite photo du bouton allumé, une par niveau (couleur du voyant)
+  var LEVEL_IMGS = { 'veste-otreau': ['assets/niveau-bleu.webp', 'assets/niveau-blanc.webp', 'assets/niveau-rouge.webp'] };
   var LEVEL_TEMPS = { 'veste-otreau': ['voyant bleu · 40 – 45 °C', 'voyant blanc · 45 – 50 °C', 'voyant rouge · 50 – 55 °C'] };
   // Contenu du bloc de gauche selon la photo affichée
   function storyContent(it, handle) {
@@ -999,11 +1002,11 @@
       { ico: 'bolt', t: '4 sorties USB', d: 'Jusqu’à 20 W en charge rapide' },
       { ico: 'phone', t: 'Recharge aussi votre téléphone', d: 'Charge bidirectionnelle' },
       { ico: 'batt', t: 'Écran numérique', d: 'La charge restante, en un coup d’œil' } ] };
-    var t = LEVEL_TEMPS[h] || LEVEL_TEMPS[base] || null;
+    var t = LEVEL_TEMPS[h] || LEVEL_TEMPS[base] || null, li = LEVEL_IMGS[h] || LEVEL_IMGS[base] || [];
     return { h: '3 niveaux de chaleur', p: 'Un appui sur le bouton suffit pour passer d’un niveau à l’autre.', items: [
-      { ico: 'lvl1', t: 'Doux', d: t ? t[0] : 'Pour les journées fraîches' },
-      { ico: 'lvl2', t: 'Moyen', d: t ? t[1] : 'Pour le froid de tous les jours' },
-      { ico: 'lvl3', t: 'Élevé', d: t ? t[2] : 'Pour les grands froids' },
+      { ico: 'lvl1', img: li[0], t: 'Doux', d: t ? t[0] : 'Pour les journées fraîches' },
+      { ico: 'lvl2', img: li[1], t: 'Moyen', d: t ? t[1] : 'Pour le froid de tous les jours' },
+      { ico: 'lvl3', img: li[2], t: 'Élevé', d: t ? t[2] : 'Pour les grands froids' },
       { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: 'Avec la batterie 60 000 mAh' } ] };
   }
   // Version mobile : les points clés réunis en une phrase (« A, B, C et D. »)
@@ -1015,7 +1018,7 @@
   function storyHtml(c) {
     return '<p class="pd-story-m">' + esc(storySentence(c.items)) + '</p>' + '<h2 class="pd-story-h">' + esc(c.h).replace(/mAh/g, '<span style="text-transform:none">mAh</span>') + '</h2>' + '<p class="pd-story-p">' + esc(c.p) + '</p>' +
       (c.items.length ? '<ul class="pd-story-l">' + c.items.map(function (x) {
-        return '<li><span><strong>' + esc(x.t) + '</strong><small>' + esc(x.d) + '</small></span></li>';
+        return '<li' + (x.img ? ' class="has-lvl"' : '') + '>' + (x.img ? '<img class="pd-story-lvl" src="' + esc(x.img) + '" width="120" height="120" alt="" aria-hidden="true">' : '') + '<span><strong>' + esc(x.t) + '</strong><small>' + esc(x.d) + '</small></span></li>';
       }).join('') + '</ul>' : '');
   }
   var storyHandle = '';
