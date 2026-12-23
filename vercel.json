@@ -625,6 +625,26 @@
       "permanent": true
     },
     {
+      "source": "/products/batterie",
+      "destination": "/batterie-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/batterie.html",
+      "destination": "/batterie-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/batterie-otreau",
+      "destination": "/batterie-otreau.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/batterie-otreau.html",
+      "destination": "/batterie-otreau.html",
+      "permanent": true
+    },
+    {
       "source": "/products/chauffe-mains",
       "destination": "/chauffe-mains-otreau.html",
       "permanent": true

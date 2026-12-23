@@ -10,7 +10,7 @@ const PAGES = {
   'gilet-camouflage': 'gilet-camouflage-otreau', 'softshell': 'softshell-otreau', 'la-softshell-polaire': 'softshell-polaire-otreau', 'sweet': 'sweat-otreau',
   'sweat-fin': 'sweat-fin-otreau', 'parka': 'parka-homme-otreau', 'parka-femme': 'parka-femme-otreau',
   'veste-polaire': 'parka-polaire-otreau', 'gants-chauffants': 'gants-chauffants-otreau',
-  'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau', 'chauffe-mains': 'chauffe-mains-otreau'
+  'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau', 'chauffe-mains': 'chauffe-mains-otreau', 'batterie': 'batterie-otreau'
 };
 const FIXED = ['', 'collection.html', 'blog.html',
   'a-propos.html', 'contact.html', 'livraison.html', 'politique-de-retour.html', 'politique-de-paiement.html',

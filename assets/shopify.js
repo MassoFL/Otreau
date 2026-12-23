@@ -597,6 +597,7 @@
     '.pd-arrow{background:transparent !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;width:36px !important}.pd-arrow:hover{background:transparent !important}' +
     '.pd-arrow svg{width:22px !important;height:22px !important;stroke:#000000 !important;stroke-width:2.2 !important;filter:drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(255,255,255,.8))}' +
     '.pd-arrow-prev{left:4px !important}.pd-arrow-next{right:4px !important}' +
+    '@media (hover:none),(max-width:900px){main.pd .pd-main .pd-arrow.pd-arrow,main.pd .pd-gallery > .pd-arrow.pd-arrow,main.pd .pd-gallery.has-story > .pd-arrow.pd-arrow{opacity:.9 !important;visibility:visible !important;pointer-events:auto !important;transition:none !important}}' +
     '.pd-thumbs{display:flex !important;flex-wrap:nowrap;gap:8px;overflow:hidden}' +
     '.pd-thumbs .pd-thumb{position:relative;flex:0 0 auto;width:68px;height:68px;aspect-ratio:auto}' +
     '.pd-thumb-more{font:700 20px/1 Manrope,sans-serif;letter-spacing:.05em;color:#14212B;background:transparent !important;border:1.5px solid #E4DFD5 !important}' +
@@ -1352,9 +1353,9 @@
       var vals = [].slice.call(g.box.querySelectorAll('[data-value]')).map(function (b) { return b.dataset.value; });
       if (!vals.length || vals.some(function (v) { return norm(v).indexOf('sans') === 0; })) return;
       g.field.classList.add('is-included');
-      var q = g.field.querySelector('.pd-batt-q'); if (q) q.innerHTML = 'Batterie 60\u00a0000\u00a0<span style="text-transform:none">mAh</span> incluse';
+      var q = g.field.querySelector('.pd-batt-q'); if (q) q.innerHTML = 'Batterie offerte <a class="pd-batt-val" href="batterie-otreau.html">valeur 49\u00a0€</a>';
       // argument de vente sous la pastille
-      if (!g.field.querySelector('.pd-batt-inc-note')) { var bn = document.createElement('p'); bn.className = 'pd-batt-inc-note'; bn.innerHTML = '<span class="pd-batt-inc-pill">6\u00a0fois une batterie standard</span><span class="pd-batt-inc-txt">Plusieurs jours de chaleur avec une seule charge</span>'; g.field.appendChild(bn); }
+      if (!g.field.querySelector('.pd-batt-inc-note')) { var bn = document.createElement('p'); bn.className = 'pd-batt-inc-note'; bn.innerHTML = '<span class="pd-batt-inc-pill">6\u00a0fois une batterie standard</span>'; g.field.appendChild(bn); }
       // nom du produit sans article (« La veste » → « veste ») pour écrire « votre veste »
       var what = p.title ? 'votre ' + baseTitle(p.title).toLocaleLowerCase('fr-FR').replace(/^(la|le|les)\s+|^l['’]\s*/, '') : 'votre vêtement';
       var fa = document.querySelector('.pd-faq-row .pd-faq-field:not(.pd-wash) .pd-a');
@@ -1943,7 +1944,7 @@
 
   /* ---------- recherche (bouton loupe du menu) ---------- */
   // page dédiée de chaque produit (les autres renvoient vers la sélection de l'accueil)
-  var PRODUCT_PAGES = { 'veste-otreau': 'veste-otreau.html', 'veste': 'veste-otreau.html', 'doudoune-otreau': 'doudoune-otreau.html', 'doudoune': 'doudoune-otreau.html', 'gilet-otreau': 'gilet-otreau.html', 'gilet': 'gilet-otreau.html', 'gilet-ultra-fin': 'gilet-ultra-fin-otreau.html', 'gilet-avec-capuche': 'gilet-avec-capuche-otreau.html', 'gilet-camouflage': 'gilet-camouflage-otreau.html', 'softshell': 'softshell-otreau.html', 'la-softshell-polaire': 'softshell-polaire-otreau.html', 'sweet': 'sweat-otreau.html', 'sweat': 'sweat-otreau.html', 'sweat-fin': 'sweat-fin-otreau.html', 'parka': 'parka-homme-otreau.html', 'parka-femme': 'parka-femme-otreau.html', 'veste-polaire': 'parka-polaire-otreau.html', 'gants-chauffants': 'gants-chauffants-otreau.html', 'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau.html', 'chauffe-mains': 'chauffe-mains-otreau.html' };
+  var PRODUCT_PAGES = { 'veste-otreau': 'veste-otreau.html', 'veste': 'veste-otreau.html', 'doudoune-otreau': 'doudoune-otreau.html', 'doudoune': 'doudoune-otreau.html', 'gilet-otreau': 'gilet-otreau.html', 'gilet': 'gilet-otreau.html', 'gilet-ultra-fin': 'gilet-ultra-fin-otreau.html', 'gilet-avec-capuche': 'gilet-avec-capuche-otreau.html', 'gilet-camouflage': 'gilet-camouflage-otreau.html', 'softshell': 'softshell-otreau.html', 'la-softshell-polaire': 'softshell-polaire-otreau.html', 'sweet': 'sweat-otreau.html', 'sweat': 'sweat-otreau.html', 'sweat-fin': 'sweat-fin-otreau.html', 'parka': 'parka-homme-otreau.html', 'parka-femme': 'parka-femme-otreau.html', 'veste-polaire': 'parka-polaire-otreau.html', 'gants-chauffants': 'gants-chauffants-otreau.html', 'chaussettes-chauffantes': 'chaussettes-chauffantes-otreau.html', 'chauffe-mains': 'chauffe-mains-otreau.html', 'batterie': 'batterie-otreau.html' };
   var SEARCH_Q = 'query S($q: String!) { predictiveSearch(query: $q, limit: 10, types: [PRODUCT], ' +
     'searchableFields: [TITLE, BODY, PRODUCT_TYPE, TAG, VARIANTS_TITLE, VENDOR], unavailableProducts: LAST) { products { ' +
     'handle title availableForSale featuredImage { url altText } priceRange { minVariantPrice { amount currencyCode } } ' +
@@ -2124,13 +2125,14 @@
     var det = document.querySelector('main.pd .pd-details'); if (!det || !mq) return;
     var heat = det.querySelector('.pd-heat'); if (!heat) return;
     var box = det.querySelector(':scope > .pd-mag-heat');
-    if (mq.matches) {
+    if (true) {
+      // ordinateur et mobile : le cadre se place juste sous le titre « L'histoire du produit », avant le texte
       if (!heat._home) heat._home = { parent: heat.parentNode, next: heat.nextSibling };
       if (!box) { box = document.createElement('div'); box.className = 'pd-mag pd-mag-heat'; }
       if (heat.parentNode !== box) box.appendChild(heat);
-      var first = [].filter.call(det.children, function (c) { return c !== box && !c.classList.contains('sr-only'); })[0];
-      if (first && box.nextElementSibling !== first) det.insertBefore(box, first);
-      else if (!box.parentNode) det.appendChild(box);
+      var h2 = det.querySelector(':scope > h2');
+      var after = h2 ? h2.nextElementSibling : det.firstElementChild;
+      if (after !== box) det.insertBefore(box, after);
     } else if (box && heat.parentNode === box && heat._home) {
       heat._home.parent.insertBefore(heat, heat._home.next && heat._home.next.parentNode === heat._home.parent ? heat._home.next : null);
       box.remove();
