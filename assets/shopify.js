@@ -236,7 +236,7 @@
     var sel = {};
     (p.options || []).forEach(function (o) {
       var n = norm(o.name), c = o.optionValues.map(function (v) { return v.name; });
-      if (n === 'taille' && c.length > 1) { var mid = Math.floor(c.length / 2), pos = c.slice(); c.sort(function (a, b) { return Math.abs(pos.indexOf(a) - mid) - Math.abs(pos.indexOf(b) - mid); }); }
+      if (n === 'taille' && c.length > 1) { var pref = ['L', 'XL', 'M', '2XL', 'XXL', 'S', '3XL'], rk = function (x) { var k = pref.indexOf(String(x).trim().toUpperCase()); return k < 0 ? 99 : k; }, pos = c.slice(); c.sort(function (a, b) { return (rk(a) - rk(b)) || (pos.indexOf(a) - pos.indexOf(b)); }); } /* taille par défaut : L (ou la plus proche disponible), plus la taille du milieu */
       if (n === 'couleur') c.sort(function (a, b) { return isBlack(b) - isBlack(a); });
       if (n === 'batterie') c.sort(function (a, b) { return (norm(a).indexOf('sans') === 0) - (norm(b).indexOf('sans') === 0); });
       sel[o.name] = c.filter(function (v) { return valueAvailable(p, o.name, v); })[0] || c[0];
@@ -260,7 +260,7 @@
     if (!li) return;
     if (mode === 'none') { li.remove(); return; }
     var sp = li.querySelector('span') || li;
-    if (mode === 'included') sp.textContent = 'Batterie incluse';
+    if (mode === 'included') sp.textContent = 'Batterie offerte';
     else { var d = battExtra(p); sp.textContent = 'Batterie en option' + (d ? ' (+' + d + '\u00a0€)' : ''); }
     var ul = li.closest('.pc-feats'); if (ul && mode === 'option') ul.setAttribute('aria-label', 'Caractéristiques de l’article');
   }

@@ -1258,6 +1258,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 @media (max-width:640px){:root{--pd-gut:8px}}
 main.pd #guide-tailles > .patron,main.pd #notice > .patron,main.pd #comparatif > .patron{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gut)) !important;max-width:none !important;margin-left:calc(50% - (100vw - var(--sbw,0px)) / 2 + var(--pd-gut)) !important;margin-right:0 !important;box-sizing:border-box}
 main.pd .pd-details .pd-mag,main.pd .pd-details .pd-rv-pre{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gut)) !important;margin-left:calc(50% - (100vw - var(--sbw,0px)) / 2 + var(--pd-gut)) !important;box-sizing:border-box}
+@media (max-width:640px){#guide-tailles .table-scroll table{min-width:0 !important;width:100% !important;table-layout:fixed}#guide-tailles .table-scroll th,#guide-tailles .table-scroll td{font-size:11.5px !important;padding-left:2px !important;padding-right:2px !important;letter-spacing:0 !important;white-space:normal !important}#guide-tailles .table-scroll th:first-child,#guide-tailles .table-scroll td:first-child{width:15%}}
 </style>
 <style id="pd-histoire-css">
 main.pd .pd-details > .pd-mag-heat{display:block !important;margin-top:0 !important;margin-bottom:36px !important}
@@ -1310,6 +1311,7 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 .pd-bt-more:hover{color:#E8641F}
 @media (max-width:900px){main.pd .pd-details > .pd-bt{order:6;grid-template-columns:1fr;margin-top:36px;padding:24px 16px}.pd-bt-ph img{max-width:240px}.pd-bt-t{font-size:24px}.pd-bt-stats > div{padding:0 10px}.pd-bt-stats b{font-size:24px}.pd-bt-stats > div > span{font-size:12.5px}.pd-bt-list{grid-template-columns:1fr;gap:12px}}
 </style>
+<style id="bandeau-fix-css">.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
 </head>
 <body>
 <div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
@@ -1318,7 +1320,7 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 <div class="bandeau-track" aria-live="polite">
 <!-- Messages du bandeau : ajoute ou retire une ligne <span class="bandeau-msg">…</span> -->
 <span class="bandeau-msg is-active">Livraison suivie gratuite en France</span>
-<span class="bandeau-msg">Batterie 60 000 mAh incluse avec nos vêtements chauffants</span>
+<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements chauffants</span>
 <span class="bandeau-msg">Retours sous 30 jours</span>
 </div>
 </div>

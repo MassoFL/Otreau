@@ -1256,6 +1256,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 @media (max-width:640px){:root{--pd-gut:8px}}
 main.pd #guide-tailles > .patron,main.pd #notice > .patron,main.pd #comparatif > .patron{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gut)) !important;max-width:none !important;margin-left:calc(50% - (100vw - var(--sbw,0px)) / 2 + var(--pd-gut)) !important;margin-right:0 !important;box-sizing:border-box}
 main.pd .pd-details .pd-mag,main.pd .pd-details .pd-rv-pre{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gut)) !important;margin-left:calc(50% - (100vw - var(--sbw,0px)) / 2 + var(--pd-gut)) !important;box-sizing:border-box}
+@media (max-width:640px){#guide-tailles .table-scroll table{min-width:0 !important;width:100% !important;table-layout:fixed}#guide-tailles .table-scroll th,#guide-tailles .table-scroll td{font-size:11.5px !important;padding-left:2px !important;padding-right:2px !important;letter-spacing:0 !important;white-space:normal !important}#guide-tailles .table-scroll th:first-child,#guide-tailles .table-scroll td:first-child{width:15%}}
 </style>
 <style id="pd-histoire-css">
 main.pd .pd-details > .pd-mag-heat{display:block !important;margin-top:0 !important;margin-bottom:36px !important}
@@ -1264,6 +1265,8 @@ main.pd .pd-details > .pd-mag-heat > .pd-heat{position:static !important;left:au
 @media (max-width:900px){main.pd .pd-details{display:flex !important;flex-direction:column}main.pd .pd-details > h2{order:0}main.pd .pd-details > .pd-rv-pre,main.pd .pd-details > .pd-rv-pre[hidden]{display:contents !important}main.pd .pd-details > .pd-rv-pre > .pd-rv-txt{order:1;display:block !important;-webkit-line-clamp:unset !important;line-clamp:none !important;-webkit-mask-image:none !important;mask-image:none !important;margin:0 0 28px !important;opacity:1 !important;translate:none !important;text-align:left;font-size:15.5px !important}main.pd .pd-details > .pd-mag-heat{order:2}main.pd .pd-details > .pd-rv-pre > .pd-rv-btn{order:3;align-self:center;opacity:1 !important;translate:none !important;margin-top:0 !important}main.pd .pd-details > .pd-rv-pre > .pd-rv-btn[aria-expanded="true"]{display:none !important}main.pd .pd-details > .pd-rv{order:4}main.pd .pd-details > .pd-rv-less{order:5}main.pd .pd-details .pd-rv .pd-intro > p:first-child{display:none !important}}
 @media (max-width:900px){main.pd .pd-details.pd-details > .pd-mag-heat.pd-mag-heat,main.pd .pd-details > .pd-rv-pre > .pd-rv-txt,main.pd .pd-details > .pd-rv{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gut)) !important;max-width:none !important;margin-left:calc(50% - (100vw - var(--sbw,0px)) / 2 + var(--pd-gut)) !important;margin-right:0 !important;box-sizing:border-box}main.pd .pd-details > .pd-mag-heat{padding-left:0 !important;padding-right:0 !important}main.pd .pd-details > .pd-mag-heat > .pd-heat{width:100% !important;max-width:none !important;box-sizing:border-box;margin-left:0 !important;margin-right:0 !important}main.pd .pd-details > .pd-rv .pd-mag{width:100% !important;margin-left:0 !important}main.pd .pd-details > .pd-rv-pre > .pd-rv-txt,main.pd .pd-details > .pd-rv .pd-flow{padding-left:12px;padding-right:12px}}
 </style>
+<style id="bandeau-fix-css">.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
+<style id="pd-faq-mob-css">@media (max-width:900px){main.pd .pd-faq-row > .pd-faq-field.pd-faq-field{display:block !important}}</style>
 </head>
 <body>
 <div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
@@ -1272,7 +1275,7 @@ main.pd .pd-details > .pd-mag-heat > .pd-heat{position:static !important;left:au
 <div class="bandeau-track" aria-live="polite">
 <!-- Messages du bandeau : ajoute ou retire une ligne <span class="bandeau-msg">…</span> -->
 <span class="bandeau-msg is-active">Livraison suivie gratuite en France</span>
-<span class="bandeau-msg">Batterie 60 000 mAh incluse avec nos vêtements chauffants</span>
+<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements chauffants</span>
 <span class="bandeau-msg">Retours sous 30 jours</span>
 </div>
 </div>
