@@ -1174,6 +1174,7 @@
         '.pd-eta p{margin:0}.pd-eta small{display:block;margin-top:2px;font-size:12px;color:#55616B}' +
         '.pd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
         '.pd-sticky.is-on{transform:none}' +
+        '@media (max-width:900px){body:has(.pd-sticky) main.pd{padding-bottom:84px !important}}' +
         '.pd-sticky-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-family:Manrope,sans-serif;color:#14212B}' +
         '.pd-sticky-n{font-weight:700;font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
         '.pd-sticky-o{font-size:12px;color:#55616B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -1216,13 +1217,15 @@
     document.body.appendChild(bar);
     var barBtn = bar.querySelector('.pd-sticky-b');
     barBtn.addEventListener('click', function () { addBtn.click(); });
-    var pastBuy = false, footVisible = false;
+    var pastBuy = false, buyVisible = true, footVisible = false, mobQ = window.matchMedia ? window.matchMedia('(max-width:900px)') : null;
     function showBar() {
-      var on = pastBuy && !footVisible;
+      // mobile : barre affichée dès l'arrivée, tant que le vrai bouton « Ajouter au panier » n'est pas à l'écran ; ordinateur : après l'avoir dépassé
+      var on = (mobQ && mobQ.matches ? !buyVisible : pastBuy) && !footVisible;
       bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barBtn.tabIndex = on ? 0 : -1;
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { pastBuy = !e.isIntersecting && e.boundingClientRect.bottom < 0; }); showBar(); }).observe(buy);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { buyVisible = e.isIntersecting; pastBuy = !e.isIntersecting && e.boundingClientRect.bottom < 0; }); showBar(); }).observe(buy);
+      if (mobQ) { if (mobQ.addEventListener) mobQ.addEventListener('change', showBar); else if (mobQ.addListener) mobQ.addListener(showBar); }
       var foot = document.querySelector('footer');
       if (foot) new IntersectionObserver(function (es) { es.forEach(function (e) { footVisible = e.isIntersecting; }); showBar(); }).observe(foot);
     }
