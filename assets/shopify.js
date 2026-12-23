@@ -258,7 +258,12 @@
   function battFeat(el, p, mode) {
     var li = [].slice.call(el.querySelectorAll('.pc-feats li')).filter(function (x) { return /batterie/i.test(x.textContent); })[0];
     if (!li) return;
-    if (mode === 'none') { li.remove(); return; }
+    if (mode === 'none') {
+      // gants, chaussettes, chauffe-mains : alimentation indiquée comme sur les fiches
+      var pw = { 'gants-chauffants': 'Piles AAA non incluses', 'chaussettes-chauffantes': 'Piles AA non incluses', 'chauffe-mains': 'USB, batterie non incluse' }[p.handle];
+      if (!pw) { li.remove(); return; }
+      (li.querySelector('span') || li).textContent = pw; return;
+    }
     var sp = li.querySelector('span') || li;
     if (mode === 'included') sp.textContent = 'Batterie offerte';
     else { var d = battExtra(p); sp.textContent = 'Batterie en option' + (d ? ' (+' + d + '\u00a0€)' : ''); }
@@ -579,6 +584,10 @@
     '.pd-info .pd-size-row > *{margin:0 !important;scroll-snap-align:center;scroll-snap-stop:normal;transition:transform .12s ease-out,opacity .12s ease-out,background .1s,color .1s}' +
     '.pd-info .pd-size-row.has-pick > :not([aria-pressed="true"]){transform:scale(.9);opacity:.7}' +
     '.pd-info .pd-size-row > [aria-pressed="true"]{transform:scale(1.22);opacity:1;z-index:1}' +
+    /* mobile : toutes les tailles visibles d'un coup, en grille, sans roue ni agrandissement (plus de grand carré noir) */
+    '@media (max-width:900px){main.pd .pd-info .pd-size-field .pd-size-row.pd-size-row{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:8px !important;padding:8px 0 !important;overflow:visible !important;scroll-snap-type:none !important;-webkit-mask-image:none !important;mask-image:none !important}main.pd .pd-info .pd-size-field .pd-size-row.pd-size-row > *{transform:none !important;opacity:1 !important;min-width:48px !important;min-height:44px !important;flex:0 0 auto !important}main.pd .pd-info .pd-size-field .pd-size-row.pd-size-row::before,main.pd .pd-info .pd-size-field .pd-size-row.pd-size-row::after{content:none !important;display:none !important}}' +
+    /* collection et accueil : cadres gris animés pendant le chargement des cartes, au lieu d'une grille vide */
+    'html.shop-pending .product-grid > a[data-handle]{visibility:visible !important;min-height:360px;background:linear-gradient(90deg,#ECE7DD 25%,#F6F2EA 50%,#ECE7DD 75%) !important;background-size:200% 100% !important;animation:oSk 1.2s linear infinite}html.shop-pending .product-grid > a[data-handle] > *{visibility:hidden}@keyframes oSk{to{background-position:-200% 0}}' +
     '.pd-pack-items div.is-off{opacity:1 !important}' +
     '.pd-pack-items div.is-off > svg,.pd-pack-items div.is-off > span{opacity:.35}' +
     '.pd-pack-add{display:none;margin-top:4px;min-height:34px;padding:0 14px;border:0;border-radius:999px;background:#14212B;color:#fff;font:700 12.5px Manrope,sans-serif;cursor:pointer;white-space:nowrap}' +
@@ -1224,7 +1233,7 @@
       bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); barBtn.tabIndex = on ? 0 : -1;
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { buyVisible = e.isIntersecting; pastBuy = !e.isIntersecting && e.boundingClientRect.bottom < 0; }); showBar(); }).observe(buy);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { buyVisible = e.isIntersecting && e.intersectionRatio > 0.98; pastBuy = !e.isIntersecting && e.boundingClientRect.bottom < 0; }); showBar(); }, { threshold: [0, 0.5, 0.99, 1] }).observe(buy);
       if (mobQ) { if (mobQ.addEventListener) mobQ.addEventListener('change', showBar); else if (mobQ.addListener) mobQ.addListener(showBar); }
       var foot = document.querySelector('footer');
       if (foot) new IntersectionObserver(function (es) { es.forEach(function (e) { footVisible = e.isIntersecting; }); showBar(); }).observe(foot);
@@ -1469,8 +1478,9 @@
       var cands = [].slice.call(g.box.querySelectorAll('[data-value]'));
       // taille : celle du milieu est sélectionnée par défaut (la plus proche disponible)
       if (norm(g.name) === 'taille' && cands.length > 1) {
-        var mid = Math.floor(cands.length / 2), pos = cands.slice();
-        cands.sort(function (a, b) { return Math.abs(pos.indexOf(a) - mid) - Math.abs(pos.indexOf(b) - mid); });
+        // taille par défaut : L, sinon la plus proche disponible (XL, M, 2XL…)
+        var pref = ['L', 'XL', 'M', '2XL', 'XXL', 'S', '3XL'], pos = cands.slice(), rk = function (b) { var k = pref.indexOf(String(b.dataset.value).trim().toUpperCase()); return k < 0 ? 99 : k; };
+        cands.sort(function (a, b) { return (rk(a) - rk(b)) || (pos.indexOf(a) - pos.indexOf(b)); });
       }
       // couleur : le noir est sélectionné par défaut
       if (norm(g.name) === 'couleur') cands.sort(function (a, b) { return isBlack(b.dataset.value) - isBlack(a.dataset.value); });

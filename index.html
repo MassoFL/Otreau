@@ -1678,7 +1678,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 @media (max-width:640px){.nl-card h2{gap:14px}.nl-card h2::before,.nl-card h2::after{flex-basis:26px}.nl-sub{font-size:14.5px;letter-spacing:.04em}}
 @media (max-width:520px){.nl-row{flex-direction:column}.nl-btn{width:100%}}
 </style>
-<style id="bandeau-fix-css">.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
+<style id="bandeau-fix-css">.bandeau-track{overflow:hidden !important}.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:clip}.bandeau-msg:not(.is-active){visibility:hidden}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
 </head>
 <body>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14212B; background: #F8F6F1; font-size: 17px; line-height: 1.6">
@@ -1688,7 +1688,7 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <div class="bandeau-track" aria-live="polite">
 <!-- Messages du bandeau : ajoute ou retire une ligne <span class="bandeau-msg">…</span> -->
 <span class="bandeau-msg is-active">Livraison suivie gratuite en France</span>
-<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements chauffants</span>
+<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements</span>
 <span class="bandeau-msg">Retours sous 30 jours</span>
 </div>
 </div>
@@ -1882,9 +1882,9 @@ footer.site-footer{-webkit-mask-size:100% 5vw,100% calc(100% - 5vw + 2px) !impor
 <div style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 5vw, 72px); align-items: center">
 <div class="spec-card batt-v2">
 <div class="bv-stats">
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="60000" data-dec="0">60 000</span><small>mAh</small></span><span class="bv-lab">Capacité</span></div>
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="222" data-dec="0">222</span><small>Wh</small></span><span class="bv-lab">Énergie</span></div>
-<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="0" data-to="4" data-dec="0">4</span></span><span class="bv-lab">Sorties USB</span></div>
+<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="60000" data-to="60000" data-dec="0">60 000</span><small>mAh</small></span><span class="bv-lab">Capacité</span></div>
+<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="222" data-to="222" data-dec="0">222</span><small>Wh</small></span><span class="bv-lab">Énergie</span></div>
+<div class="bv-stat"><span class="bv-num"><span class="bv-count" data-from="4" data-to="4" data-dec="0">4</span></span><span class="bv-lab">Sorties USB</span></div>
 </div>
 </div>
 <div class="batt-col"><div class="batt-media">

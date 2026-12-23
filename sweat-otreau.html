@@ -1347,7 +1347,7 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 .pd-bt-more:hover{color:#E8641F}
 @media (max-width:900px){main.pd .pd-details > .pd-bt{order:6;grid-template-columns:1fr;margin-top:36px;padding:24px 16px}.pd-bt-ph img{max-width:240px}.pd-bt-t{font-size:24px}.pd-bt-stats > div{padding:0 10px}.pd-bt-stats b{font-size:24px}.pd-bt-stats > div > span{font-size:12.5px}.pd-bt-list{grid-template-columns:1fr;gap:12px}}
 </style>
-<style id="bandeau-fix-css">.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
+<style id="bandeau-fix-css">.bandeau-track{overflow:hidden !important}.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:clip}.bandeau-msg:not(.is-active){visibility:hidden}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
 </head>
 <body>
 <div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
@@ -1356,7 +1356,7 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 <div class="bandeau-track" aria-live="polite">
 <!-- Messages du bandeau : ajoute ou retire une ligne <span class="bandeau-msg">…</span> -->
 <span class="bandeau-msg is-active">Livraison suivie gratuite en France</span>
-<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements chauffants</span>
+<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements</span>
 <span class="bandeau-msg">Retours sous 30 jours</span>
 </div>
 </div>

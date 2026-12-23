@@ -808,7 +808,7 @@ body{background:#F8F6F1}
 .pg-bg + div{background:transparent !important}
 .pg-rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 </style>
-<style id="bandeau-fix-css">.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
+<style id="bandeau-fix-css">.bandeau-track{overflow:hidden !important}.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:clip}.bandeau-msg:not(.is-active){visibility:hidden}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
 </head>
 <body>
 <div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
@@ -817,7 +817,7 @@ body{background:#F8F6F1}
 <div class="bandeau-track" aria-live="polite">
 <!-- Messages du bandeau : ajoute ou retire une ligne <span class="bandeau-msg">…</span> -->
 <span class="bandeau-msg is-active">Livraison suivie gratuite en France</span>
-<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements chauffants</span>
+<span class="bandeau-msg">Batterie 60 000 mAh offerte avec nos vêtements</span>
 <span class="bandeau-msg">Retours sous 30 jours</span>
 </div>
 </div>
