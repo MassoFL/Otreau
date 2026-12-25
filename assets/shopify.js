@@ -2177,8 +2177,8 @@
     var det = document.querySelector('main.pd .pd-details'); if (!det || !mq) return;
     var heat = det.querySelector('.pd-heat'); if (!heat) return;
     var box = det.querySelector(':scope > .pd-mag-heat');
-    if (true) {
-      // ordinateur et mobile : le cadre se place juste sous le titre « L'histoire du produit », avant le texte
+    if (mq.matches) {
+      // mobile : le cadre se place juste sous le titre « L'histoire du produit », avant le texte (ordinateur : texte à gauche et à droite du cadre)
       if (!heat._home) heat._home = { parent: heat.parentNode, next: heat.nextSibling };
       if (!box) { box = document.createElement('div'); box.className = 'pd-mag pd-mag-heat'; }
       if (heat.parentNode !== box) box.appendChild(heat);
