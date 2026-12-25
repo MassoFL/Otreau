@@ -1317,7 +1317,7 @@
     var gItems = mediaList(p).filter(function (x) { return x.type !== 'video'; }), zIdx = -1;
     gItems.some(function (x, k) { if (x.zones) { zIdx = k; return true; } });
     if (zIdx < 0 && battMode(p) === 'included' && gItems.length > 1) zIdx = 1;
-    if (zIdx > 0) gItems.unshift(gItems.splice(zIdx, 1)[0]);
+    if (zIdx > 0) gItems = gItems.slice(zIdx).concat(gItems.slice(0, zIdx)); // ordre 2 → 3 → 4 → 5 → 1, comme sur les cartes
     var gallery = buildGallery(gItems);
     // « L'histoire du produit » : en haut du cadre du milieu, la photo des zones chauffantes et de la batterie
     (function () {
