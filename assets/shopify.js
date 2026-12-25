@@ -1313,12 +1313,18 @@
       });
     }
     // Règle : pas de vidéo sur la page produit (la vidéo est réservée à la page d'accueil)
-    var gallery = buildGallery(mediaList(p).filter(function (x) { return x.type !== 'video'; }));
-    // « L'histoire du produit » : en haut du cadre du milieu, la 2e photo du carrousel (zones chauffantes et batterie)
+    // Photo des zones chauffantes en premier à l'arrivée sur la fiche : celle repérée par son nom, à défaut la 2e photo Shopify des vêtements chauffants
+    var gItems = mediaList(p).filter(function (x) { return x.type !== 'video'; }), zIdx = -1;
+    gItems.some(function (x, k) { if (x.zones) { zIdx = k; return true; } });
+    if (zIdx < 0 && battMode(p) === 'included' && gItems.length > 1) zIdx = 1;
+    if (zIdx > 0) gItems.unshift(gItems.splice(zIdx, 1)[0]);
+    var gallery = buildGallery(gItems);
+    // « L'histoire du produit » : en haut du cadre du milieu, la photo des zones chauffantes et de la batterie
     (function () {
       var th = document.querySelectorAll('.pd-thumbs img'), fig = document.querySelector('.pd-details .pd-heat .pd-batt img');
-      if (!fig || !th[1]) return;
-      var u = th[1].getAttribute('src') || ''; if (!u) return;
+      var zt = th[zIdx >= 0 ? 0 : 1];
+      if (!fig || !zt) return;
+      var u = zt.getAttribute('src') || ''; if (!u) return;
       fig.src = /width=\d+/.test(u) ? u.replace(/width=\d+/, 'width=900') : u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=900';
       fig.alt = (p.title ? baseTitle(p.title).toLocaleLowerCase('fr-FR') + ' : ' : '') + 'zones chauffantes et batterie';
       fig.removeAttribute('width'); fig.removeAttribute('height'); fig.style.height = 'auto';
