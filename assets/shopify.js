@@ -1025,6 +1025,11 @@
       { ico: 'bolt', t: '4 sorties USB', d: 'Jusqu’à 20 W en charge rapide' },
       { ico: 'phone', t: 'Recharge aussi votre téléphone', d: 'Charge bidirectionnelle' },
       { ico: 'batt', t: 'Écran numérique', d: 'La charge restante, en un coup d’œil' } ] };
+    // Photo du guide des tailles (tableau des mesures)
+    if (/guide des tailles|tailles?\b.*(guide|mesure)/i.test(f)) return { h: 'Le guide des tailles', p: 'Nos modèles taillent petit : comparez avant de choisir.', items: [
+      { ico: 'thermo', t: 'Mesures à plat', d: 'Poitrine, longueur, épaules et manche, en cm' },
+      { ico: 'heat', t: 'Taillent petit', d: 'Comparez avec un vêtement qui vous va bien' },
+      { ico: 'clock', t: 'Un doute ?', d: 'Écrivez-nous votre taille et votre poids' } ] };
     // Photo avec pictogrammes (veste : « Chaleur hivernale face aux montagnes ») : mêmes arguments que la fiche technique
     if (/chaleur hivernale/i.test(f)) return { h: 'Fiche technique', p: 'L’essentiel en un coup d’œil.', items: [
       { ico: 'heat', t: (n || 4) + ' zones chauffantes', d: 'Intégrées dans le vêtement' },
