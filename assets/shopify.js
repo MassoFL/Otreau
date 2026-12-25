@@ -845,6 +845,10 @@
             // toutes les photos restent accessibles aux flèches ; seules celles retenues défilent toutes seules
             var all = imgs.map(function (x) { return Object.assign({}, x, { auto: pick.indexOf(x) > -1 || !!x.thermal || !!x.zones || !!x.water }); });
             var first = 0; all.some(function (x, k) { if (x.auto) { first = k; return true; } });
+            // 1re photo des cartes : celle des zones chauffantes (repérée par son nom), à défaut la 2e photo des vêtements chauffants
+            var zi = -1; all.some(function (x, k) { if (x.zones) { zi = k; return true; } });
+            if (zi < 0 && battMode(p) === 'included' && all.length > 1) zi = 1;
+            if (zi >= 0) { first = zi; all[zi].auto = true; }
             if (ph.isConnected) cardCarousel(ph, all, false, first ? { start: first } : undefined);
           });
         })(ph, imgs);
@@ -1270,6 +1274,15 @@
       return;
     }
     pdExtras(); // date de livraison estimée, barre d'achat fixe
+    // données structurées (JSON-LD) : prix aligné sur Shopify, pour que Google voie le même prix que le flux et la page
+    try {
+      var ldv = defaultVariant(p) || p.variants.nodes[0];
+      if (ldv) document.querySelectorAll('script[type="application/ld+json"]').forEach(function (sc) {
+        var j = JSON.parse(sc.textContent), ch = false;
+        (Array.isArray(j) ? j : [j]).forEach(function (o) { if (o && o['@type'] === 'Product' && o.offers) { [].concat(o.offers).forEach(function (of) { of.price = parseFloat(ldv.price.amount).toFixed(2); ch = true; }); } });
+        if (ch) sc.textContent = JSON.stringify(j);
+      });
+    } catch (e) {}
 
     // Titre, description et galerie depuis Shopify
     var h1 = document.querySelector('.pd-title');
