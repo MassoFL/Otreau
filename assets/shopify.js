@@ -90,7 +90,7 @@
   // Repérée par son texte alternatif Shopify (« Zones chauffantes ») ou par son nom de fichier :
   // « zones-chauffantes… », « vue(s) avant (et/-) arrière », « vue double », « recto verso »,
   // ou l'un des fichiers listés dans ZONES_FILES (photos dont le nom ne le dit pas).
-  var ZONES_FILES = ['Hoodie_chauffant_en_polaire_lumineuse', 'Gilet_chauffant_noir_avec_zones_lumineuses', 'Gants_chauffants_noirs_a_lueur_rouge', 'Chaussettes_chauffantes_a_effet_thermique'];
+  var ZONES_FILES = ['Doudounes_chauffantes_et_batterie_60', 'Hoodie_chauffant_en_polaire_lumineuse', 'Gilet_chauffant_noir_avec_zones_lumineuses', 'Gants_chauffants_noirs_a_lueur_rouge', 'Chaussettes_chauffantes_a_effet_thermique'];
   // Nombre de zones chauffantes par produit (affiché sur la photo des zones : « 21 Zones »).
   // Un nombre écrit dans le texte alternatif Shopify (« Zones chauffantes 6 ») est prioritaire.
   var ZONES_COUNT = { 'veste-otreau': 4, 'veste': 4, 'doudoune': 19, 'gilet': 21, 'gilet-femmes': 15, 'gilet-bicolore-hommes': 15, 'softshell': 9, 'la-softshell-polaire': 8, 'sweet': 9, 'parka': 3, 'parka-femme': 3, 'veste-polaire': 4, 'gilet-avec-capuche': 9, 'gilet-ultra-fin': 5, 'gilet-camouflage': 9, 'sweat-fin': 5 };
@@ -105,7 +105,7 @@
     return /zones?[\s_-]*chauffantes?/i.test(String(alt || '')) || ZONES_FILE_RE.test(f) || ZONES_FILES.some(function (n) { return base.indexOf(n) === 0; });
   }
   // Photo du produit avec un effet d'eau (lavable / déperlant) : elle défile aussi avec les autres sur l'accueil.
-  var WATER_RE = /[eé]clabouss|pluie|gouttes?\b|splash/i;
+  var WATER_RE = /[eé]clabouss|pluie|gouttes?\b|splash|lessive|lavage/i;
   function isWaterPhoto(src, alt) {
     var f = ''; try { f = decodeURIComponent(String(src || '').split('?')[0].split('/').pop()); } catch (e) { f = String(src || ''); }
     return WATER_RE.test((alt || '') + ' ' + f.replace(/[_-]+/g, ' '));
@@ -1009,13 +1009,33 @@
       { ico: 'wash', t: 'Programme délicat', d: '30 °C max., dans un filet de lavage, lessive douce' },
       { ico: 'air', t: 'Séchage à l’air libre', d: 'Ni essorage, ni repassage, ni javel' },
       { ico: 'drop', t: 'Tissu déperlant', d: 'La pluie fine et les éclaboussures glissent' } ] };
-    // Photo « finitions » (4 zooms sur les détails) : contenu propre à chaque produit
-    if (/finition|d[eé]tails? (raffin|ingenieu|premium)/i.test(f)) { var fz = FINITIONS[h] || FINITIONS[base]; if (fz) return fz; }
+    // Photo du vêtement ouvert (doublure, poche intérieure)
+    if (/ouvert|int[eé]rieur|doubl[ée]e?\b/i.test(f)) return { h: 'À l’intérieur', p: 'La chaleur se cache dans la doublure.', items: [
+      { ico: 'batt', t: 'Poche intérieure', d: 'Pour ranger la batterie pendant que vous marchez' },
+      { ico: 'heat', t: 'Zones chauffantes intégrées', d: 'Invisibles de l’extérieur' },
+      { ico: 'thermo', t: 'Doublure isolante', d: 'Garde la chaleur près du corps' } ] };
+    // Photo « finitions » (4 zooms sur les détails) : contenu propre à chaque produit, sinon points communs
+    if (/finition|collage|d[eé]tails?/i.test(f)) { var fz = FINITIONS[h] || FINITIONS[base]; if (fz) return fz;
+      return { h: 'Les finitions', p: 'Des détails pensés pour l’hiver.', items: [
+        { t: 'Bouton de chaleur', d: 'Un appui pour changer de niveau' },
+        { t: 'Câble discret', d: 'Relié à la batterie dans la poche intérieure' },
+        { t: 'Matières d’hiver', d: 'Chaudes et agréables à porter' } ] }; }
     if (/batterie|powerbank/i.test(f)) return { h: 'Batterie 60 000 mAh', p: 'Une seule charge pour plusieurs jours dehors.', items: [
       { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: '6 fois une batterie standard' },
       { ico: 'bolt', t: '4 sorties USB', d: 'Jusqu’à 20 W en charge rapide' },
       { ico: 'phone', t: 'Recharge aussi votre téléphone', d: 'Charge bidirectionnelle' },
       { ico: 'batt', t: 'Écran numérique', d: 'La charge restante, en un coup d’œil' } ] };
+    // Photo avec pictogrammes (veste : « Chaleur hivernale face aux montagnes ») : mêmes arguments que la fiche technique
+    if (/chaleur hivernale/i.test(f)) return { h: 'Fiche technique', p: 'L’essentiel en un coup d’œil.', items: [
+      { ico: 'heat', t: (n || 4) + ' zones chauffantes', d: 'Intégrées dans le vêtement' },
+      { ico: 'clock', t: '36 h', d: 'Environ, en doux' },
+      { ico: 'batt', t: '60 000 mAh', d: 'Batterie offerte' },
+      { ico: 'thermo', t: 'Doux, moyen, élevé', d: 'Env. 36 h, 30 h, 24 h d’autonomie' } ] };
+    // Photo portée (mannequin, portrait, scène en extérieur)
+    if (/portrait|homme|femme|senior|duo|souriant|souffle|montagne|hivernale/i.test(f)) return { h: 'Porté au quotidien', p: 'Une coupe sobre, en ville comme dehors.', items: [
+      { ico: 'heat', t: 'Chaleur discrète', d: 'Aucun câble ni zone visible de l’extérieur' },
+      { ico: 'thermo', t: '3 niveaux de chaleur', d: 'Un appui sur le bouton pour changer' },
+      { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: 'Avec la batterie 60 000 mAh' } ] };
     var t = LEVEL_TEMPS[h] || LEVEL_TEMPS[base] || null, li = LEVEL_IMGS[h] || LEVEL_IMGS[base] || [];
     return { h: '3 niveaux de chaleur', p: 'Un appui sur le bouton suffit pour passer d’un niveau à l’autre.', items: [
       { ico: 'lvl1', img: li[0], t: 'Doux', d: t ? t[0] : 'Pour les journées fraîches' },
