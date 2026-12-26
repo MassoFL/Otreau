@@ -1239,7 +1239,7 @@
       var st = document.createElement('style'); st.id = 'pd-extras-css';
       st.textContent = '' +
         'main.pd .pd-eta{display:flex;align-items:flex-start;gap:10px;margin:2px 0 14px;padding:12px 14px;border:1px solid #FFFFFF;background:rgba(255,255,255,.55);text-align:left;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45;color:#14212B}' +
-        'main.pd .pd-eta[hidden]{display:none}' +
+        'main.pd .pd-eta,main.pd .pd-eta[hidden]{display:none !important}' +
         '.pd-eta-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 3px rgba(46,125,50,.15)}' +
         '.pd-eta p{margin:0}.pd-eta small{display:block;margin-top:2px;font-size:12px;color:#55616B}' +
         '.pd-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}' +
@@ -1308,7 +1308,7 @@
       var price = priceEl.textContent.replace(/\s+/g, ' ').trim();
       var key = title + '|' + opts.join() + '|' + price + '|' + addBtn.disabled;
       if (key === last) return; last = key;
-      eta.hidden = addBtn.disabled; if (!eta.hidden) eta.innerHTML = etaHtml();
+      eta.hidden = true; // date de livraison estimée retirée de la fiche (on ne calcule plus de date d'arrivée)
       bar.querySelector('.pd-sticky-n').textContent = title.trim();
       bar.querySelector('.pd-sticky-o').textContent = [price].concat(opts).join(' · ');
       barBtn.disabled = addBtn.disabled; barBtn.textContent = addBtn.disabled ? 'Épuisé' : 'Ajouter au panier';
