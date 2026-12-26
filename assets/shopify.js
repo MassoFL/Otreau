@@ -1201,10 +1201,10 @@
     var info = document.querySelector('main.pd .pd-info'), priceEl = document.getElementById('pd-price'), addBtn = document.querySelector('.pd-add');
     var buy = addBtn && addBtn.closest('.pd-buy');
     if (!info || !priceEl || !buy || document.querySelector('.pd-eta')) return;
-    // Code de bienvenue sous le prix : caché jusqu'au clic sur « Afficher le code »
+    // Code de bienvenue sous le prix : appliqué au panier au clic sur « Appliquer le code »
     if (!document.querySelector('.pd-coupon')) {
       var cp = document.createElement('p'); cp.className = 'pd-coupon';
-      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span><span class="pd-coupon-txt">sur votre 1<sup>re</sup> commande</span><button type="button" class="pd-coupon-btn">Afficher le code</button>';
+      cp.innerHTML = '<span class="pd-coupon-tag">\u22125\u00a0€</span><span class="pd-coupon-txt">sur votre 1<sup>re</sup> commande</span><button type="button" class="pd-coupon-btn">Appliquer le code</button>';
       buy.insertAdjacentElement('beforebegin', cp);
       // toujours juste au-dessus du bouton « Ajouter au panier », même quand la mise en page déplace ce bloc
       var cpSync = function () {
@@ -1215,13 +1215,13 @@
       cpSync(); [100, 400, 1200, 3000].forEach(function (t) { setTimeout(cpSync, t); });
       window.addEventListener('resize', cpSync); document.addEventListener('otreau:product', cpSync);
       cp.querySelector('.pd-coupon-btn').addEventListener('click', function () {
-        var c = document.createElement('b'); c.className = 'pd-coupon-code'; c.textContent = 'OTREAU5'; c.title = 'Code à saisir au paiement';
-        this.replaceWith(c);
+        var c = document.createElement('b'); c.className = 'pd-coupon-code'; c.textContent = 'OTREAU5'; c.title = 'Code appliqué à votre panier';
+        this.replaceWith(c); c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">\u2713 appliqué</small>');
         var help = document.createElement('small'); help.className = 'pd-coupon-help';
-        help.textContent = 'Il sera appliqué automatiquement dans votre panier.';
+        help.textContent = 'Code appliqué : les 5 € seront déduits dans votre panier.';
         store(CODE_KEY, 'OTREAU5'); if (cart && !(cart.discountCodes || []).length) setCodes(['OTREAU5']).then(function (c2) { if (c2) { cart = c2; renderCart(); } }).catch(function () {});
         cp.appendChild(help);
-        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié et sera appliqué automatiquement dans votre panier.'; }, function () {}); } catch (e) {}
+        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { help.textContent = 'Code appliqué : les 5 € seront déduits dans votre panier.'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 9px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
