@@ -288,7 +288,7 @@
   }
 
   /* ---------- panier (Cart API) ---------- */
-  var CART_FIELDS = 'id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } } ' +
+  var CART_FIELDS = 'id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } } discountCodes { code applicable } discountAllocations { discountedAmount { amount currencyCode } } ' +
     'lines(first: 50) { nodes { id quantity cost { totalAmount { amount currencyCode } } ' +
     'merchandise { ... on ProductVariant { id title selectedOptions { name value } image { url altText } price { amount currencyCode } product { title handle featuredImage { url altText } } } } } }';
   var cart = null;
@@ -310,7 +310,7 @@
   function syncTrackAttrs(id) { var a = trackAttrs(); if (!a.length || !id) return; gql('mutation M($id: ID!, $a: [AttributeInput!]!) { cartAttributesUpdate(cartId: $id, attributes: $a) { userErrors { message } } }', { id: id, a: a }).catch(function () {}); }
   function createCart(lines) {
     return gql('mutation M($input: CartInput!) @inContext(country: FR, language: FR) { cartCreate(input: $input) { cart { ' + CART_FIELDS + ' } userErrors { message } } }',
-      { input: { lines: lines, attributes: trackAttrs() } }).then(function (d) { var c = checkErrors(d.cartCreate); store(CART_KEY, c.id); return c; });
+      { input: pendingCode() ? { lines: lines, attributes: trackAttrs(), discountCodes: [pendingCode()] } : { lines: lines, attributes: trackAttrs() } }).then(function (d) { var c = checkErrors(d.cartCreate); store(CART_KEY, c.id); return c; });
   }
   function addLines(lines) {
     var id = load(CART_KEY);
@@ -330,6 +330,17 @@
     return gql('mutation M($id: ID!, $lines: [CartLineUpdateInput!]!) @inContext(country: FR, language: FR) { cartLinesUpdate(cartId: $id, lines: $lines) { cart { ' + CART_FIELDS + ' } userErrors { message } } }',
       { id: id, lines: [{ id: lineId, quantity: qty }] }).then(function (d) { return checkErrors(d.cartLinesUpdate); });
   }
+
+  // Code promo : saisi dans le panier, ou apporté par un lien (?code=OTREAU5), appliqué au panier Shopify (déjà déduit au paiement)
+  var CODE_KEY = 'otreau_code';
+  try { var urlCode = new URLSearchParams(location.search).get('code'); if (urlCode) store(CODE_KEY, urlCode.trim().toUpperCase().slice(0, 40)); } catch (e) {}
+  function pendingCode() { return load(CODE_KEY); }
+  function setCodes(codes) {
+    var id = load(CART_KEY); if (!id) return Promise.resolve(null);
+    return gql('mutation M($id: ID!, $c: [String!]) @inContext(country: FR, language: FR) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $c) { cart { ' + CART_FIELDS + ' } userErrors { message } } }',
+      { id: id, c: codes }).then(function (d) { return checkErrors(d.cartDiscountCodesUpdate); });
+  }
+  function discountOf(c) { return ((c && c.discountAllocations) || []).reduce(function (t, a) { return t + parseFloat(a.discountedAmount.amount || 0); }, 0); }
 
   /* ---------- panier latéral (UI) ---------- */
   var css = '' +
@@ -360,6 +371,9 @@
     '.oc-batt p{margin:0}.oc-batt b{font-weight:700}' +
     '.oc-batt-ic{flex:none;width:18px;height:18px;margin-top:1px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23E8641F%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%271%27 y=%273%27 width=%2715%27 height=%2713%27/%3E%3Cpath d=%27M16 8h4l3 3v5h-7z%27/%3E%3Ccircle cx=%275.5%27 cy=%2718.5%27 r=%272.5%27/%3E%3Ccircle cx=%2718.5%27 cy=%2718.5%27 r=%272.5%27/%3E%3C/svg%3E") center/contain no-repeat}' +
     '.oc-note{margin:0;font-size:12.5px;color:#8A949B}' +
+    '.oc-code{display:flex;gap:8px;margin:2px 0}.oc-code input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #C9CED2;border-radius:10px;background:#fff;font:500 14px \'DM Sans\',sans-serif;text-transform:uppercase;color:#14212B}.oc-code input:focus{outline:2px solid #F5A623;outline-offset:1px;border-color:transparent}.oc-code button{flex:none;height:44px;padding:0 16px;border:1px solid #14212B;border-radius:10px;background:#fff;color:#14212B;font:700 13px Manrope,sans-serif;cursor:pointer}.oc-code button:disabled{opacity:.5;cursor:default}' +
+    '.oc-code-on{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.oc-code-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#FFF3E8;border:1px solid #E8641F;color:#B8400C;font:700 12.5px Manrope,sans-serif}.oc-code-rm{border:0;background:none;color:#55616B;font-size:13px;text-decoration:underline;cursor:pointer}' +
+    '.oc-disc{display:flex;justify-content:space-between;font-size:14px;color:#B8400C;margin-top:-4px}.oc-code-msg{margin:0;font-size:12.5px;color:#B8400C}' +
     '.oc-btn{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:999px;background:#14212B;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;padding:0 28px}' +
     '.oc-btn[disabled]{opacity:.5;cursor:default}' +
     /* « Aller au paiement » : même style que « Ajouter au panier » (lueur qui tourne, chaleur au survol) */
@@ -703,13 +717,30 @@
     // Batterie expédiée séparément : prévenir dès le panier si une ligne contient une batterie
     var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
     var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Préparez-vous : votre batterie peut arriver en premier !</b> Elle voyage dans un colis séparé et peut vous parvenir avant votre vêtement (sous 7 à 10 jours).</p></div>' : '';
+    var codes = cart.discountCodes || [], code = codes[0], disc = discountOf(cart), cur = cart.cost.subtotalAmount.currencyCode;
+    var codeHtml = code
+      ? '<div class="oc-code-on"><span class="oc-code-chip">' + esc(code.code) + '</span><button type="button" class="oc-code-rm">Retirer le code</button></div>' +
+        (code.applicable ? '' : '<p class="oc-code-msg">Ce code n’est pas applicable à ce panier ; il sera vérifié au paiement.</p>')
+      : '<form class="oc-code" novalidate><label class="sr-only" for="oc-code-in">Code promo</label><input id="oc-code-in" name="code" placeholder="Code promo" autocomplete="off" maxlength="40"><button type="submit">Appliquer</button></form>';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
+      (disc > 0 ? '<div class="oc-disc"><span>Réduction' + (code ? ' (' + esc(code.code) + ')' : '') + '</span><span>−' + esc(money({ amount: disc, currencyCode: cur })) + '</span></div>' : '') +
       '<div class="oc-ship"><span>Livraison</span><span>Gratuite</span></div>' +
+      (disc > 0 ? '<div class="oc-sub"><span>Total</span><span>' + ttc(cart.cost.totalAmount) + '</span></div>' : '') +
+      codeHtml +
       '<p class="oc-note">Prix TTC. Livraison suivie gratuite en France métropolitaine.</p>' +
       battNote +
       '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Aller au paiement</span></a>' +
       (cartPage ? '<a class="cp-continue" href="index.html#collection">Continuer mes achats</a>' : '');
     if (cartPage) foot.insertAdjacentHTML('afterbegin', '<h2 class="cp-sum-t">Récapitulatif</h2>');
+    var cf = foot.querySelector('.oc-code');
+    if (cf) cf.addEventListener('submit', function (e) {
+      e.preventDefault(); var v = (cf.code.value || '').trim().toUpperCase(); if (!v) return;
+      var btn = cf.querySelector('button'); btn.disabled = true;
+      setCodes([v]).then(function (c) { if (c) { cart = c; store(CODE_KEY, v); var ok = (c.discountCodes || []).some(function (x) { return x.code.toUpperCase() === v && x.applicable; }); renderCart(ok ? '' : 'Code « ' + v + ' » non reconnu ou non applicable à ce panier.'); } })
+        .catch(function (er) { btn.disabled = false; renderCart('Impossible d’appliquer le code. ' + er.message); });
+    });
+    var crm = foot.querySelector('.oc-code-rm');
+    if (crm) crm.addEventListener('click', function () { store(CODE_KEY, null); setCodes([]).then(function (c) { if (c) { cart = c; renderCart(); } }).catch(function () {}); });
     body.querySelectorAll('.oc-line').forEach(function (row) {
       var id = row.dataset.line, line = cart.lines.nodes.filter(function (l) { return l.id === id; })[0];
       function change(q) {
@@ -722,7 +753,7 @@
     });
   }
 
-  getCart().then(function (c) { cart = c; renderCart(); if (c && cartPage) { syncTrackAttrs(c.id); document.dispatchEvent(new CustomEvent('otreau:cart', { detail: c })); } }).catch(function () { renderCart(); });
+  getCart().then(function (c) { if (c && pendingCode() && !(c.discountCodes || []).some(function (x) { return x.code.toUpperCase() === pendingCode(); })) return setCodes([pendingCode()]).catch(function () { return c; }); return c; }).then(function (c) { cart = c; renderCart(); if (c && cartPage) { syncTrackAttrs(c.id); document.dispatchEvent(new CustomEvent('otreau:cart', { detail: c })); } }).catch(function () { renderCart(); });
 
   /* ---------- cartes produit (accueil) ---------- */
   var cardEls = document.querySelectorAll('[data-handle],[data-shop-handle]');
@@ -1187,9 +1218,10 @@
         var c = document.createElement('b'); c.className = 'pd-coupon-code'; c.textContent = 'OTREAU5'; c.title = 'Code à saisir au paiement';
         this.replaceWith(c);
         var help = document.createElement('small'); help.className = 'pd-coupon-help';
-        help.textContent = 'Saisissez-le au paiement, dans le champ « Code de réduction ».';
+        help.textContent = 'Il sera appliqué automatiquement dans votre panier.';
+        store(CODE_KEY, 'OTREAU5'); if (cart && !(cart.discountCodes || []).length) setCodes(['OTREAU5']).then(function (c2) { if (c2) { cart = c2; renderCart(); } }).catch(function () {});
         cp.appendChild(help);
-        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié : collez-le au paiement, dans le champ « Code de réduction ».'; }, function () {}); } catch (e) {}
+        try { if (navigator.clipboard) navigator.clipboard.writeText('OTREAU5').then(function () { c.insertAdjacentHTML('afterend', '<small class="pd-coupon-ok">copié</small>'); help.textContent = 'Le code est copié et sera appliqué automatiquement dans votre panier.'; }, function () {}); } catch (e) {}
       });
       var cs = document.createElement('style'); cs.id = 'pd-coupon-css';
       cs.textContent = 'main.pd .pd-coupon{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 9px;font:500 14px/1.4 Manrope,sans-serif;color:#14212B}' +
