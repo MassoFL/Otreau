@@ -99,13 +99,13 @@ module.exports = async function handler(req, res) {
         const size = ONE_SIZE.includes(p.handle) ? 'Taille unique' : opt('taille');
         const batt = opt('batterie'), color = opt('couleur') || COLORS[p.handle] || '';
         // Ordre : batterie (info qui compte) puis couleur, taille en dernier (souvent tronquée par Google)
-        // batterie incluse : annoncée comme offerte juste après le nom (argument principal face à la concurrence), plus de « – Avec batterie » en doublon
+        // batterie incluse : citée juste après le nom, en termes factuels (Google refuse le texte promotionnel du type « offerte » dans les titres), plus de « – Avec batterie » en doublon
         const offered = batt && norm(batt).indexOf('sans') !== 0;
         const extra = [offered ? '' : batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
         // Photo principale envoyée à Google : la 2e photo du produit ; si le produit existe en plusieurs couleurs, la photo de la déclinaison
         const img = (nColors > 1 && v.image && v.image.url) || imgs[1] || (v.image && v.image.url) || imgs[0] || '';
         rows.push([
-          vid, p.handle, (TITLES[p.handle] || p.title) + (offered ? ', batterie 60 000 mAh offerte' : '') + (FEATS[p.handle] ? ' – ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), newBatt(p.description || TITLES[p.handle] || p.title).slice(0, 4900),
+          vid, p.handle, (TITLES[p.handle] || p.title) + (offered ? ' avec batterie 60 000 mAh' : '') + (FEATS[p.handle] ? ' – ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), newBatt(p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
           v.availableForSale ? 'in_stock' : 'out_of_stock', Number(v.price.amount).toFixed(2) + ' ' + v.price.currencyCode,
           'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::0.00 EUR', '', '1', '2'
