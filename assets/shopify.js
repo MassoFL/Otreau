@@ -2261,12 +2261,13 @@
   var seen = {};
   function fit(img) {
     if (!img || !img.naturalWidth || !img.closest('.pd-main')) return;
-    img.style.objectFit = '';
+    // on ne touche au cadrage que si c'est nous qui l'avions changé (sinon la photo garde son « contain » d'origine)
+    if (img.dataset.ofit) { img.style.objectFit = 'contain'; delete img.dataset.ofit; }
     var r = img.naturalWidth / img.naturalHeight;
     if (!(r > 0.8 && r < 1.25 && Math.abs(r - 1) > 0.01)) return;
     // seulement les vraies photos (fond plein, ex. selfie) : une photo détourée (zones chauffantes, produit seul) n'est jamais recadrée
     var src = img.currentSrc || img.src, key = src.split('?')[0];
-    var go = function (opaque) { if (opaque && (img.currentSrc || img.src).split('?')[0] === key) img.style.objectFit = 'cover'; };
+    var go = function (opaque) { if (opaque && (img.currentSrc || img.src).split('?')[0] === key) { img.style.objectFit = 'cover'; img.dataset.ofit = '1'; } };
     if (key in seen) return go(seen[key]);
     var t = new Image(); t.crossOrigin = 'anonymous';
     t.onload = function () {
