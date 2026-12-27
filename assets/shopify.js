@@ -1018,8 +1018,8 @@
   };
   // Températures des niveaux de chaleur (seulement quand elles sont connues pour le produit)
   // petite photo du bouton allumé, une par niveau (couleur du voyant)
-  var LEVEL_IMGS = { 'veste-otreau': ['assets/niveau-bleu.webp', 'assets/niveau-blanc.webp', 'assets/niveau-rouge.webp'] };
-  var LEVEL_TEMPS = { 'veste-otreau': ['voyant bleu · 40 – 45 °C', 'voyant blanc · 45 – 50 °C', 'voyant rouge · 50 – 55 °C'] };
+  var LEVEL_IMGS = { 'veste-otreau': ['assets/niveau-bleu.webp', 'assets/niveau-blanc.webp', 'assets/niveau-rouge.webp'], 'doudoune': ['assets/niveau-bleu.webp', 'assets/niveau-blanc.webp', 'assets/niveau-rouge.webp'] };
+  var LEVEL_TEMPS = { 'veste-otreau': ['voyant bleu · 40 – 45 °C', 'voyant blanc · 45 – 50 °C', 'voyant rouge · 50 – 55 °C'], 'doudoune': ['voyant bleu · 30 °C', 'voyant blanc · 40 °C', 'voyant rouge · 50 °C'] };
   // Contenu du bloc de gauche selon la photo affichée
   function storyContent(it, handle) {
     var h = String(handle || ''), base = h.replace(/-otreau$/, '');
