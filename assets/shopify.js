@@ -2258,10 +2258,25 @@
 
 /* Fiche produit : une photo pas tout à fait carrée (ex. selfie 1312 × 1199) remplit le cadre arrondi au lieu d'y flotter avec des coins pointus */
 (function () {
+  var seen = {};
   function fit(img) {
     if (!img || !img.naturalWidth || !img.closest('.pd-main')) return;
+    img.style.objectFit = '';
     var r = img.naturalWidth / img.naturalHeight;
-    img.style.objectFit = (r > 0.8 && r < 1.25 && Math.abs(r - 1) > 0.01) ? 'cover' : '';
+    if (!(r > 0.8 && r < 1.25 && Math.abs(r - 1) > 0.01)) return;
+    // seulement les vraies photos (fond plein, ex. selfie) : une photo détourée (zones chauffantes, produit seul) n'est jamais recadrée
+    var src = img.currentSrc || img.src, key = src.split('?')[0];
+    var go = function (opaque) { if (opaque && (img.currentSrc || img.src).split('?')[0] === key) img.style.objectFit = 'cover'; };
+    if (key in seen) return go(seen[key]);
+    var t = new Image(); t.crossOrigin = 'anonymous';
+    t.onload = function () {
+      var ok = false;
+      try { var N = 32, c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d'); x.drawImage(t, 0, 0, N, N); var d = x.getImageData(0, 0, N, N).data; ok = true;
+        for (var i = 0; i < N; i++) [[i, 0], [i, N - 1], [0, i], [N - 1, i]].forEach(function (q) { if (d[(q[1] * N + q[0]) * 4 + 3] < 250) ok = false; }); } catch (e) { ok = false; }
+      seen[key] = ok; go(ok);
+    };
+    t.onerror = function () { seen[key] = false; };
+    t.src = key + '?width=64';
   }
   document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') fit(e.target); }, true);
   function all() { [].forEach.call(document.querySelectorAll('.pd-main img'), function (i) { if (i.complete) fit(i); }); }
