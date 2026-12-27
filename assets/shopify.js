@@ -1373,7 +1373,7 @@
     // Photo des zones chauffantes en premier à l'arrivée sur la fiche : celle repérée par son nom, à défaut la 2e photo Shopify des vêtements chauffants
     var gItems = mediaList(p).filter(function (x) { return x.type !== 'video'; }), zIdx = -1;
     gItems.some(function (x, k) { if (x.zones) { zIdx = k; return true; } });
-    if (zIdx < 0 && battMode(p) === 'included' && gItems.length > 1) zIdx = 1;
+    if (zIdx < 0 && battMode(p) === 'included' && gItems.length > 1) { zIdx = 1; gItems[1].zones = true; } // photo des zones sans nom parlant (ex. « Sans titre ») : on lui donne quand même le texte des zones
     if (zIdx > 0) gItems = gItems.slice(zIdx).concat(gItems.slice(0, zIdx)); // ordre 2 → 3 → 4 → 5 → 1, comme sur les cartes
     var gallery = buildGallery(gItems);
     // « L'histoire du produit » : en haut du cadre du milieu, la photo des zones chauffantes et de la batterie
@@ -2254,4 +2254,17 @@
     upd();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* Fiche produit : une photo pas tout à fait carrée (ex. selfie 1312 × 1199) remplit le cadre arrondi au lieu d'y flotter avec des coins pointus */
+(function () {
+  function fit(img) {
+    if (!img || !img.naturalWidth || !img.closest('.pd-main')) return;
+    var r = img.naturalWidth / img.naturalHeight;
+    img.style.objectFit = (r > 0.8 && r < 1.25 && Math.abs(r - 1) > 0.01) ? 'cover' : '';
+  }
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') fit(e.target); }, true);
+  function all() { [].forEach.call(document.querySelectorAll('.pd-main img'), function (i) { if (i.complete) fit(i); }); }
+  var q = 0; if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(function () { q = 0; all(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  all();
 })();
