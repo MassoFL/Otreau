@@ -86,7 +86,7 @@ module.exports = async function handler(req, res) {
     const j = await r.json();
     if (!j.data) throw new Error(JSON.stringify(j.errors || j).slice(0, 300));
     const cols = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'additional_image_link', 'availability', 'price',
-      'brand', 'condition', 'identifier_exists', 'gender', 'age_group', 'color', 'size', 'shipping', 'shipping_label', 'min_handling_time', 'max_handling_time'];
+      'brand', 'condition', 'identifier_exists', 'gender', 'age_group', 'color', 'size', 'shipping', 'shipping_label', 'min_handling_time', 'max_handling_time', 'custom_label_0'];
     const rows = [cols.join('\t')];
     for (const p of j.data.products.nodes) {
       const page = PAGES[p.handle]; if (!page) continue;
@@ -108,7 +108,9 @@ module.exports = async function handler(req, res) {
           vid, p.handle, (TITLES[p.handle] || p.title) + (offered ? ' avec batterie 60 000 mAh' : '') + (FEATS[p.handle] ? ' – ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), newBatt(p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
           v.availableForSale ? 'in_stock' : 'out_of_stock', Number(v.price.amount).toFixed(2) + ' ' + v.price.currencyCode,
-          'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::0.00 EUR', '', '1', '2'
+          'Otreau', 'new', 'no', GENDER[p.handle] || 'unisex', 'adult', color, size, 'FR:::0.00 EUR', '', '1', '2',
+          // libellé personnalisé 0 : nom du produit, identique pour toutes les tailles (regroupement des rapports Google Ads par produit)
+          (TITLES[p.handle] || p.title).replace(/\s*Otreau$/, '')
         ].map(cell).join('\t'));
       }
     }
