@@ -1349,6 +1349,118 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 @media (max-width:900px){main.pd .pd-details > .pd-bt{order:6;grid-template-columns:1fr;margin-top:36px;padding:24px 16px}.pd-bt-ph img{max-width:240px}.pd-bt-t{font-size:24px}.pd-bt-stats > div{padding:0 10px}.pd-bt-stats b{font-size:24px}.pd-bt-stats > div > span{font-size:12.5px}.pd-bt-list{grid-template-columns:1fr;gap:12px}}
 </style>
 <style id="bandeau-fix-css">.bandeau-track{overflow:hidden !important}.bandeau-msg{white-space:nowrap !important;overflow:hidden;text-overflow:clip}.bandeau-msg:not(.is-active){visibility:hidden}@media (max-width:420px){.bandeau-msg{font-size:12px !important;letter-spacing:0 !important}}</style>
+<style id="pd-classic-css">
+@media (min-width:901px){
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top{display:grid !important;grid-template-columns:minmax(0,56fr) minmax(0,44fr) !important;grid-template-areas:none !important;gap:0 clamp(28px,4vw,64px) !important;align-items:start !important;max-width:1440px;margin-left:auto !important;margin-right:auto !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-gallery{display:flex !important;flex-direction:column !important;gap:14px;grid-column:1 !important;grid-row:1 !important;grid-template-columns:none !important;position:sticky !important;top:96px !important;margin:0 !important;padding:0 !important;width:auto !important;min-width:0}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-gallery > .pd-main{width:100% !important;max-width:none !important;margin:0 !important;order:1}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-gallery > .pd-thumbs{order:2;display:flex !important;justify-content:center !important;width:auto !important;margin:0 !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-gallery > .pd-cap{display:none !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-gallery > .pd-story,html body main.pd.pd .pd-top .pd-info > .pd-story{order:3;position:relative !important;overflow:hidden;width:100% !important;max-width:none !important;margin:4px 0 18px !important;padding:20px 22px !important;box-sizing:border-box;border:1px solid #FFFFFF;border-radius:14px;background:rgba(255,255,255,.5);text-align:left !important;align-self:stretch !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-left-buy{display:none !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-info:not(.pd-left-buy){grid-column:2 !important;grid-row:1 !important;width:auto !important;max-width:none !important;margin:0 !important;height:auto !important}
+html body main.pd.pd .pd-top .pd-story .pd-story-m{display:none !important}
+html body main.pd.pd .pd-top .pd-story .pd-story-h{font-size:22px !important;line-height:1.2 !important;margin:0 0 6px !important;text-align:left !important;display:block !important}
+html body main.pd.pd .pd-top .pd-story .pd-story-p{text-align:left !important;margin:0 0 14px !important;max-width:none !important}
+html body main.pd.pd .pd-top .pd-story .pd-story-l{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px 24px !important;margin:0 !important;padding:0 !important;text-align:left !important}
+html body main.pd.pd .pd-top .pd-story .pd-story-l li{text-align:left !important;justify-content:flex-start !important;margin:0 !important}
+html body main.pd.pd .pd-top .pd-story > .pd-story-leave{display:none !important}html body main.pd.pd .pd-top .pd-story > .pd-story-enter{position:static !important;transform:none !important}
+html body main.pd.pd .pd-top .pd-info > .pd-story.pd-story{order:0 !important;text-align:left !important}
+html body main.pd.pd .pd-top .pd-story.pd-story .pd-story-h,html body main.pd.pd .pd-top .pd-story.pd-story .pd-story-p{text-align:center !important}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-info:not(.pd-left-buy){zoom:1.08}
+html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-info:not(.pd-left-buy){margin-top:0 !important;padding-top:0 !important}
+html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price{text-align:center !important;font-size:clamp(38px,2.8vw,48px) !important;line-height:1.05 !important}html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price .ttc{display:inline-block !important;width:0 !important;white-space:nowrap !important;overflow:visible !important;text-indent:10px;vertical-align:baseline}
+html body main.pd.pd .pd-top .pd-info > .pd-name.pd-name{margin-top:14px !important}
+html body main.pd.pd .pd-top .pd-info > .pd-title.pd-title{text-align:left !important;justify-content:flex-start !important}html body main.pd.pd .pd-top .pd-info > .pd-name.pd-name{justify-content:center !important;text-align:center !important;max-width:100%;box-sizing:border-box}html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price{text-align:center !important;margin-top:10px !important;box-sizing:border-box}html body main.pd.pd .pd-top .pd-info > .pd-coupon.is-top{justify-content:flex-start !important;margin:0 0 14px !important}html body main.pd.pd .pd-top .pd-info > .pd-checks{list-style:none;margin:14px 0 22px !important;padding:0;display:flex;flex-direction:column;gap:9px;text-align:left}html body main.pd.pd .pd-top .pd-info > .pd-checks li{position:relative;padding-left:30px;font:500 16px/1.4 Manrope,sans-serif;color:#14212B}html body main.pd.pd .pd-top .pd-info > .pd-checks li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#14212B url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/14px no-repeat}
+html body main.pd.pd .pd-top .pd-info > .pd-coupon.is-top .pd-coupon-help{flex:0 0 100% !important;width:100% !important;margin:4px 0 0 !important;text-align:left !important;order:9}
+html body main.pd.pd .pd-top .pd-info > .pd-story.pd-story{display:none !important}html body main.pd.pd .pd-top .pd-info > .pd-checks li b{font-weight:700}html body main.pd.pd .pd-top .pd-info > .pd-checks li span{display:block;font-weight:400;font-size:13.5px;color:#55616B}
+html body main.pd.pd .pd-top .pd-info > .pd-title.pd-title{text-align:center !important;justify-content:center !important}html body main.pd.pd .pd-top .pd-info > .pd-name.pd-name,html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price{margin-left:auto !important;margin-right:auto !important}html body main.pd.pd .pd-top .pd-info > .pd-coupon.is-top{justify-content:center !important}html body main.pd.pd .pd-top .pd-info > .pd-coupon.is-top .pd-coupon-help{text-align:center !important}html body main.pd.pd .pd-top .pd-info > .pd-checks{width:fit-content;max-width:100%;margin-left:auto !important;margin-right:auto !important}
+html body main.pd.pd .pd-top .pd-gallery > .pd-arrow.pd-arrow-prev{left:-46px !important;right:auto !important;margin-left:0 !important}html body main.pd.pd .pd-top .pd-gallery > .pd-arrow.pd-arrow-next{right:-46px !important;left:auto !important;margin-right:0 !important}
+html body main.pd.pd .pd-top .pd-info > .pd-checks.pd-checks{width:auto !important;text-align:center !important;align-items:center}html body main.pd.pd .pd-top .pd-info > .pd-checks.pd-checks li{padding-left:0 !important;text-align:center !important}html body main.pd.pd .pd-top .pd-info > .pd-checks.pd-checks li::before{display:none !important;content:none !important}
+html body main.pd.pd .pd-top .pd-info > .pd-batt-field > .pd-batt-side,html body main.pd.pd .pd-top .pd-info > .pd-batt-field > .pd-batt-stamp,html body main.pd.pd .pd-top .pd-info > .pd-batt-field > .pd-batt-specs{display:none !important}html body main.pd.pd .pd-top .pd-info > .pd-batt-field.is-included{padding-top:12px !important}
+}
+@media (min-width:1280px){html body main.pd.pd .pd-top.pd-top.pd-top.pd-top > .pd-info:not(.pd-left-buy){zoom:1.18}}
+html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price .pd-cur{font-size:.68em !important;font-weight:300 !important;margin-left:.06em}
+html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price .ttc{color:#14212B !important}
+@media (max-width:900px){main.pd .pd-checks{display:none !important}}
+html body main.pd.pd .pd-top .pd-info > .pd-price.pd-price .ttc{position:static !important;margin-left:0 !important;text-indent:5px !important;font-size:.32em !important;font-weight:500 !important;letter-spacing:.04em}
+</style>
+<style id="pg-bg-light">.pg-bg::after{background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)),#F8F6F1 url(assets/collection-bg.jpg) center / cover no-repeat !important;opacity:.96 !important}</style>
+<style id="pd-acc-css">
+html.pd-acc-on main.pd .pd-details,html.pd-acc-on main.pd #fiche-technique{display:none !important}
+main.pd .pd-bt-sec{margin-top:var(--pd-sec,64px)}
+main.pd .pd-bt-sec > .pd-bt{margin-top:0 !important}
+main.pd .pd-acc{margin:22px 0 0;border-top:1px solid rgba(20,33,43,.16);border-bottom:1px solid rgba(20,33,43,.16);text-align:left}
+main.pd .pd-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px;font:800 14px/1.2 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#14212B}
+main.pd .pd-acc > summary::-webkit-details-marker{display:none}
+main.pd .pd-acc > summary i{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+main.pd .pd-acc[open] > summary i{transform:rotate(-135deg) translateY(-2px)}
+main.pd .pd-acc-b{padding:2px 2px 22px;display:flex;flex-direction:column;gap:22px}
+main.pd .pd-acc h3{margin:0 0 10px;font:800 12.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#E8641F}
+main.pd .pd-acc-desc p{margin:0 0 10px;font:400 15px/1.65 'DM Sans',sans-serif;color:#3D4A54}
+main.pd .pd-acc-desc a,main.pd .pd-acc-desc strong{color:#14212B;font-weight:600;text-decoration:none}
+main.pd .pd-acc-rows{margin:0 0 16px;padding:0}
+main.pd .pd-acc-rows > div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(20,33,43,.1)}
+main.pd .pd-acc-rows dt{font:500 12.5px/1.3 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#55616B}
+main.pd .pd-acc-rows dd{margin:0;font:800 13px/1.3 Manrope,sans-serif;text-transform:uppercase;color:#14212B;text-align:right}
+main.pd .pd-acc-ft{max-width:none !important}
+main.pd .pd-acc-ft .ft-stats{padding-bottom:14px}
+main.pd .pd-acc-ft .ft-stat b{font-size:28px !important}
+main.pd .pd-acc-ft .ft-stat > span{font-size:12.5px}
+main.pd .pd-acc-ft .ft-stat svg{width:20px;height:20px}
+main.pd .pd-acc-ft .ft-lv th,main.pd .pd-acc-ft .ft-lv td{padding:10px 0}
+main.pd .pd-acc-ft .ft-lv tbody th,main.pd .pd-acc-ft .ft-h{font-size:14px}
+main.pd .pd-acc-ft .ft-note{text-align:left}
+main.pd .pd-acc > summary.x,main.pd .pd-acc > summary{justify-content:center !important;position:relative;text-align:center}main.pd .pd-acc > summary i{position:absolute;right:6px;top:50%;margin-top:-6px}
+main.pd .pd-acc > summary i.pd-acc-l{right:auto;left:6px}
+html.pd-acc-on main.pd #guide-tailles.is-moved{display:none !important}main.pd .pd-acc + .pd-acc{margin-top:0 !important;border-top:0 !important}main.pd .pd-acc-note{margin:0 0 6px;font:400 13.5px/1.5 "DM Sans",sans-serif;color:#3D4A54;text-align:center}main.pd .pd-acc-note b{color:#E8641F}main.pd .pd-acc-size .table-scroll{flex:none !important;width:100% !important;overflow-x:auto}main.pd .pd-acc-size .size-table{font-size:13px}main.pd .pd-acc-size .size-table th,main.pd .pd-acc-size .size-table td{padding:9px 4px !important;font-size:12.5px !important;letter-spacing:0 !important}main.pd .pd-acc-size .size-tol{text-align:center;font-size:12px;color:#8A949B;margin:8px 0 0}
+</style>
+<style id="pd-reassure-css">
+main.pd .pd-trust.pd-reassure{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0 !important;padding:18px 0 4px !important;border:0 !important;background:transparent !important}
+main.pd .pd-rs{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;color:#14212B;text-decoration:none}
+main.pd .pd-rs svg{width:30px;height:30px;margin-bottom:6px;fill:none;stroke:#14212B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main.pd .pd-rs b{font:800 12.5px/1.2 Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+main.pd .pd-rs span{font:400 12.5px/1.4 'DM Sans',sans-serif;color:#3D4A54}
+main.pd .pd-rs:hover b{color:#E8641F}
+@media (max-width:480px){main.pd .pd-trust.pd-reassure{gap:16px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}main.pd .pd-rs b{font-size:11px}main.pd .pd-rs span{font-size:11px}}
+main.pd .pd-rs svg.fi{width:34px;height:34px;fill:#14212B;stroke:none}
+main.pd button.pd-rs{appearance:none;border:0;background:transparent;padding:6px 2px;cursor:pointer;font:inherit;border-radius:10px;transition:background .2s}main.pd button.pd-rs[aria-expanded="true"]{background:rgba(255,255,255,.7)}main.pd button.pd-rs[aria-expanded="true"] b{color:#E8641F}main.pd .pd-rs-panel{margin:8px 0 0;padding:14px 16px;border:1px solid #FFFFFF;border-radius:12px;background:rgba(255,255,255,.55);text-align:left;font:400 13.5px/1.55 "DM Sans",sans-serif;color:#3D4A54}main.pd .pd-rs-panel[hidden],main.pd .pd-rs-panel [hidden]{display:none !important}main.pd .pd-rs-panel p{margin:0 0 8px}main.pd .pd-rs-panel p:last-child{margin:0}main.pd .pd-rs-panel a{color:#14212B;font-weight:600}
+</style>
+<style id="cp-compact-css">html body main.pd.pd #comparatif > .patron.patron{width:auto !important;max-width:1040px !important;margin:0 auto !important;background:#FFFFFF !important;border:1px solid #E4DFD5 !important;border-radius:16px !important;padding:clamp(18px,3vw,36px) !important;box-shadow:0 14px 34px -22px rgba(20,33,43,.35) !important}main.pd #comparatif table th,main.pd #comparatif table td{padding:16px 14px !important;font-size:16px !important}main.pd #comparatif table tbody th{font-size:15px !important}main.pd #comparatif .cp-us b{display:block;font-size:16px !important;margin:0 !important}main.pd #comparatif .cp-note{font-size:13px !important;margin-top:12px !important}main.pd #comparatif table tbody tr > *{border-bottom:1px solid #E4DFD5 !important}main.pd #comparatif table tbody tr:last-child > *{border-bottom:0 !important}</style>
+<style id="pdf-css">
+.pdf{position:relative;padding:64px 24px calc(110px + 160px);margin-bottom:-160px;background:#FFFFFF;color:#14212B;isolation:isolate}
+.pdf-in{max-width:860px;margin:0 auto}
+.pdf-h{display:flex;align-items:center;justify-content:center;gap:22px;margin:0;font:300 clamp(30px,3.4vw,44px)/1.1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-align:center}
+.pdf-h::before,.pdf-h::after{content:"";flex:0 0 64px;height:1px;background:currentColor;opacity:.35}
+.pdf-sub{margin:14px auto 36px;text-align:center;font:400 17px/1.6 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#55616B}
+.pdf-sub span{color:#14212B;text-decoration:underline;text-decoration-color:rgba(245,166,35,.8);text-decoration-thickness:.5px;text-underline-offset:6px}
+.pdf-list{border-top:1px solid #E4DFD5}
+.pdf-item{border-bottom:1px solid #E4DFD5}
+.pdf-item > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;font:700 16.5px/1.35 Manrope,sans-serif;color:#14212B}
+.pdf-item > summary::-webkit-details-marker{display:none}
+.pdf-item > summary:hover{color:#E8641F}
+.pdf-ico{position:relative;flex:none;width:16px;height:16px}
+.pdf-ico::before,.pdf-ico::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s}
+.pdf-ico::after{transform:rotate(90deg)}
+.pdf-item[open] .pdf-ico::after{transform:rotate(0)}
+.pdf-a{padding:0 4px 20px;font:400 15.5px/1.65 "DM Sans",sans-serif;color:#3D4A54}
+.pdf-a a{color:#14212B;font-weight:600}
+@media (max-width:640px){.pdf-h{gap:14px}.pdf-h::before,.pdf-h::after{flex-basis:26px}.pdf-sub{font-size:14.5px;letter-spacing:.04em}.pdf-item > summary{font-size:15px;padding:16px 2px}}
+</style>
+<style id="rsf-css">
+.rsf{position:relative;z-index:0;background:#FFFFFF;padding:56px 24px calc(56px + 160px);margin-bottom:-160px}
+.rsf-in{max-width:none;margin:0 auto;display:flex;justify-content:space-evenly;align-items:flex-start;gap:clamp(16px,3vw,64px);padding:0 clamp(0px,2vw,48px)}
+.rsf-i{flex:0 1 260px;min-width:0}
+.rsf-in{box-sizing:border-box;width:calc(100% - clamp(0px,4vw,96px));border:1px solid #E4DFD5;border-radius:16px;padding:clamp(26px,3vw,40px) clamp(16px,3vw,48px);background:#FFFFFF;box-shadow:0 14px 34px -22px rgba(20,33,43,.35)}
+@media (max-width:760px){.rsf-in{width:100%;padding:26px 14px}}
+.rsf-i{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#14212B;text-decoration:none}
+.rsf-i svg{width:36px;height:36px;margin-bottom:10px;fill:#14212B}
+.rsf-i b{font:800 14px/1.25 Manrope,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.rsf-i span{font:400 14px/1.45 "DM Sans",sans-serif;color:#3D4A54}
+.rsf-i:hover b{color:#E8641F}
+#newsletter.nl,#pd-faq.pdf{margin-bottom:0 !important;padding-bottom:88px !important}
+@media (max-width:760px){.rsf-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.rsf{padding-top:40px}.rsf-i b{font-size:12.5px}.rsf-i span{font-size:12.5px}}
+</style>
 </head>
 <body>
 <div class="pg-bg" aria-hidden="true"><video src="assets/hero-video-4.mp4" poster="assets/hero-video-4-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
@@ -1423,7 +1535,7 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 <div class="pd-info" data-shopify-handle="parka-femme">
 <h1 class="pd-title"><span style="font-weight: 600">PARKA FEMME</span></h1>
 <p class="pd-name">Annapurna</p>
-<p class="pd-price" id="pd-price">109&nbsp;€</p>
+<p class="pd-price" id="pd-price">109&nbsp;<span class="pd-cur">€</span></p>
 <div class="pd-field pd-batt-field is-included">
 <p class="pd-batt-q">Batterie offerte <a class="pd-batt-val" href="batterie-otreau.html">valeur 49&nbsp;€</a></p>
 <img class="pd-batt-side" src="assets/batterie-duo.webp" alt="" aria-hidden="true" width="900" height="996" decoding="async">
@@ -1459,18 +1571,8 @@ main.pd .pd-details > .pd-bt{width:calc(100vw - var(--sbw,0px) - 2 * var(--pd-gu
 <button type="button" class="pd-add cta-heat cta-glow-green"><span>Ajouter au panier</span></button>
 </div>
 
-<div class="pd-trust">
-<div class="pd-trust-tabs" role="tablist" aria-label="Services">
-<button type="button" class="pd-trust-tab" role="tab" aria-selected="false" aria-controls="pd-trust-panel" data-panel="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg><span>Service client</span></button>
-<button type="button" class="pd-trust-tab" role="tab" aria-selected="true" aria-controls="pd-trust-panel" data-panel="livraison"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v9H3zM15 10h3.5l2.5 3v3h-6"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span>Livraison</span></button>
-<button type="button" class="pd-trust-tab" role="tab" aria-selected="false" aria-controls="pd-trust-panel" data-panel="retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Retour</span></button>
-</div>
-<div class="pd-trust-panel" id="pd-trust-panel" role="tabpanel">
-<div data-content="service" hidden><p><strong>Une question ? Notre service client en français vous répond du lundi au vendredi, de 10h00 à 18h00 (heure de Paris).</strong></p><p>Écrivez-nous depuis la <a href="contact.html">page Contact</a> ou appelez le <a href="https://wa.me/33753689548" target="_blank" rel="noopener" title="Nous écrire sur WhatsApp">+33 7 53 68 95 48</a> : nous nous efforçons de répondre sous 24 heures.</p></div>
-<div data-content="livraison"><p><strong>Livraison suivie gratuite en France métropolitaine.</strong><br>Délai de traitement : 1 à 2 jours (du lundi au vendredi)<br>Délai de livraison : 6 à 8 jours (du lundi au vendredi)<br>Délai total estimé : 7 à 10 jours (du lundi au vendredi)</p><p>Vous recevez un e-mail de suivi dès l’expédition et pouvez <a href="suivi-commande.html">suivre votre commande</a> à tout moment. <a href="livraison.html">Voir la politique d’expédition</a></p></div>
-<div data-content="retour" hidden><p><strong>Vous disposez de 30 jours</strong> après réception pour retourner ou échanger votre article.</p><p>Contactez-nous pour lancer votre retour ; les frais d’expédition du retour sont à la charge du client. <a href="politique-de-retour.html">Voir la politique de retour</a></p></div>
-</div>
-</div>
+<div class="pd-trust pd-reassure"><button type="button" class="pd-rs" data-k="service" aria-expanded="false" aria-controls="pd-rs-panel"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5v6a1.5 1.5 0 0 1-1.5 1.5H8l-3.2 2.6c-.3.3-.8 0-.8-.4V12h.5A1.5 1.5 0 0 1 3 10.5z"/><path d="M18 8h1.5A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H20v2.2c0 .4-.5.7-.8.4L16 17h-5.5A1.5 1.5 0 0 1 9 15.5V14h5.5a3.5 3.5 0 0 0 3.5-3.5z"/><path d="M6 6h7M6 8.5h5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="14.6" r=".9" fill="#fff"/><circle cx="15.3" cy="14.6" r=".9" fill="#fff"/></svg><b>Service client</b><span>En français, du lundi au vendredi, 10h–18h (heure de Paris)</span></button><button type="button" class="pd-rs" data-k="livraison" aria-expanded="false" aria-controls="pd-rs-panel"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h10A1.5 1.5 0 0 1 15 6.5V16H2z"/><path d="M15.8 8.5H19l2.6 3.6c.3.4.4.8.4 1.2V16h-6.2z"/><path d="M17 10h1.6l1.5 2.1H17z" fill="#fff"/><circle cx="6.5" cy="17.3" r="2.4"/><circle cx="17.8" cy="17.3" r="2.4"/><circle cx="6.5" cy="17.3" r="1" fill="#fff"/><circle cx="17.8" cy="17.3" r="1" fill="#fff"/><path d="M5 8.5h5.5M5 11h3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><b>Livraison gratuite</b><span>Suivie en France métropolitaine</span></button><button type="button" class="pd-rs" data-k="retour" aria-expanded="false" aria-controls="pd-rs-panel"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5 6 21l3-1.2L11 22l1.5-5M15.5 14.5 18 21l-3-1.2L13 22l-1.5-5"/><circle cx="12" cy="9.5" r="7"/><path d="M12 12.6c-.4 0-3-1.7-3-3.6 0-1 .8-1.8 1.7-1.8.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.8 1.7 1.8 0 1.9-2.6 3.6-3 3.6z" fill="#fff"/></svg><b>Retours possibles</b><span>Sous 30 jours après réception</span></button><button type="button" class="pd-rs" data-k="paiement" aria-expanded="false" aria-controls="pd-rs-panel"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h13.5A1.5 1.5 0 0 1 21 6v8.5a1.5 1.5 0 0 1-1.5 1.5H19V8.5A2.5 2.5 0 0 0 16.5 6H4.5A1.5 1.5 0 0 1 6 4.5z"/><rect x="3" y="7.5" width="15" height="11" rx="1.8"/><path d="M3 10.5h15" stroke="#fff" stroke-width="1.6"/><path d="M5.5 15h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><b>Paiement sécurisé</b><span>Paiement chiffré (SSL), sécurisé par Shopify</span></button></div>
+<div class="pd-rs-panel" id="pd-rs-panel" hidden><div data-k="service" hidden><p><strong>Une question ? Notre service client en français vous répond du lundi au vendredi, de 10h00 à 18h00 (heure de Paris).</strong></p><p>Écrivez-nous depuis la <a href="contact.html">page Contact</a> ou appelez le <a href="https://wa.me/33753689548" target="_blank" rel="noopener" title="Nous écrire sur WhatsApp">+33 7 53 68 95 48</a> : nous nous efforçons de répondre sous 24 heures.</p></div><div data-k="livraison" hidden><p><strong>Livraison suivie gratuite en France métropolitaine.</strong><br>Délai de traitement : 1 à 2 jours (du lundi au vendredi)<br>Délai de livraison : 6 à 8 jours (du lundi au vendredi)<br>Délai total estimé : 7 à 10 jours (du lundi au vendredi)</p><p>Vous recevez un e-mail de suivi dès l’expédition et pouvez <a href="suivi-commande.html">suivre votre commande</a> à tout moment. <a href="livraison.html">Voir la politique d’expédition</a></p></div><div data-k="retour" hidden><p><strong>Vous disposez de 30 jours</strong> après réception pour retourner ou échanger votre article.</p><p>Contactez-nous pour lancer votre retour ; les frais d’expédition du retour sont à la charge du client. <a href="politique-de-retour.html">Voir la politique de retour</a></p></div><div data-k="paiement" hidden><p><strong>Paiement 100 % sécurisé par Shopify.</strong></p><p>Le paiement se fait sur la page de paiement sécurisée de Shopify, chiffrée en SSL. Otreau n’a jamais accès à vos coordonnées bancaires.</p></div></div>
 
 
 </div>
@@ -1586,12 +1688,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="cp-wrap"><table>
 <thead><tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col" class="cp-us">Otreau</th><th scope="col">Offre courante</th></tr></thead>
 <tbody>
-<tr><th scope="row">Batterie</th><td class="cp-us"><b>Incluse, 60 000 mAh</b>Six fois une batterie standard : plusieurs jours de chaleur avec une seule charge.</td><td>Souvent vendue en option, avec une capacité plus faible.</td></tr>
-<tr><th scope="row">Utile toute l’année</th><td class="cp-us"><b>4 sorties USB et une lampe</b>Elle chauffe votre vêtement l’hiver et recharge votre téléphone, votre tablette ou vos écouteurs le reste de l’année.</td><td>Souvent pensée pour le vêtement seul.</td></tr>
-<tr><th scope="row">Guide des tailles</th><td class="cp-us"><b>Un guide précis pour chaque modèle</b>Mesures prises à plat ou taille et poids conseillés, selon le modèle, pour choisir sans hésiter.</td><td>Souvent un simple tableau S, M, L, XL.</td></tr>
-<tr><th scope="row">Prise en main</th><td class="cp-us"><b>Notice claire en français</b>Un « Comment ça marche ? » en 4 étapes et une notice de deux pages à télécharger.</td><td>Notice parfois succincte ou mal traduite.</td></tr>
-<tr><th scope="row">Service client</th><td class="cp-us"><b>En français, et joignable</b>Du lundi au vendredi, de 10h00 à 18h00 (heure de Paris), par e-mail ou WhatsApp.</td><td>Souvent par e-mail uniquement, avec des délais variables.</td></tr>
-<tr><th scope="row">Livraison et retours</th><td class="cp-us"><b>Livraison gratuite, 30 jours pour changer d’avis</b>Livraison suivie gratuite en France métropolitaine, en 7 à 10 jours.</td><td>Frais de port souvent en plus, retours limités à 14 jours.</td></tr>
+<tr><th scope="row">Batterie</th><td class="cp-us"><b>Offerte, 60 000 mAh</b></td><td>Souvent en option</td></tr>
+<tr><th scope="row">Utile toute l’année</th><td class="cp-us"><b>4 sorties USB et une lampe</b></td><td>Pensée pour le vêtement seul</td></tr>
+<tr><th scope="row">Guide des tailles</th><td class="cp-us"><b>Précis, pour chaque modèle</b></td><td>Simple tableau S, M, L, XL</td></tr>
+<tr><th scope="row">Prise en main</th><td class="cp-us"><b>Notice claire en français</b></td><td>Notice succincte ou mal traduite</td></tr>
+<tr><th scope="row">Service client</th><td class="cp-us"><b>En français et joignable</b></td><td>Souvent par e-mail uniquement</td></tr>
+<tr><th scope="row">Livraison et retours</th><td class="cp-us"><b>Gratuite, 30 jours pour changer d’avis</b></td><td>Port en plus, retours sous 14 jours</td></tr>
 </tbody>
 </table></div>
 <p class="cp-note">« Offre courante » : ce que l’on trouve généralement sur le marché des vêtements chauffants, sans viser une marque en particulier.</p>
@@ -1607,7 +1709,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>Pour fonctionner, elle a besoin d’une batterie externe USB 5&nbsp;V&nbsp;/&nbsp;2&nbsp;A, branchée pendant toute la durée d’utilisation. Elle est livrée avec la <a href="index.html#batterie">batterie Otreau</a>&nbsp;: avec ses 60&nbsp;000&nbsp;mAh, elle offre plusieurs jours de chauffe, plus ou moins selon le niveau.</p>
 <p>Cinq tailles sont au choix, du S au 2XL. Prise à plat, la largeur de poitrine s’étend de 52 à 62&nbsp;cm et la manche de 58 à 64&nbsp;cm. Pour vous orienter, le S correspond environ à 1,53–1,58&nbsp;m pour 38 à 43&nbsp;kg, et le 2XL à 1,65–1,73&nbsp;m pour 66 à 74&nbsp;kg. Nos tailles sont petites&nbsp;: si vous hésitez entre deux, partez sur la plus grande après un coup d’œil à notre <a href="index.html#tailles">guide des tailles</a>. Le modèle homme est disponible sur la page de la <a href="parka-homme-otreau.html">parka homme</a>.</p>
 <p>Son entretien se fait exclusivement à la main. Sortez la batterie, lavez avec une lessive douce sans frotter ni essorer le tissu, puis faites-la sécher à l’air libre.</p></div></div><div class="pd-heat"><figure class="pd-batt"><img src="assets/batterie-duo.webp" width="900" height="996" alt="Batterie externe 60 000 mAh Otreau, vue de face avec écran de charge et vue de dos avec sa lampe allumée" loading="lazy"></figure><div class="pd-heat-sep" aria-hidden="true"></div><h3 class="pd-heat-t">3 niveaux de chaleur</h3><p class="pd-heat-n">Plusieurs jours d’autonomie avec la batterie 60&nbsp;000&nbsp;mAh.</p><div class="lvls"><div class="lvl"><div class="lvl-bar"><span style="width:30%;background-size:333% 100%"></span></div><p><strong>Économie</strong> (voyant bleu) : 25 °C</p></div><div class="lvl"><div class="lvl-bar"><span style="width:60%;background-size:167% 100%"></span></div><p><strong>Confort</strong> (voyant blanc) : 35 °C</p></div><div class="lvl"><div class="lvl-bar"><span style="width:100%;background-size:100% 100%"></span></div><p><strong>Chaud</strong> (voyant rouge) : 45 °C</p></div></div><div class="pd-heat-sep" aria-hidden="true"></div><div class="pd-props"><div class="pd-row"><span>Genre</span><strong>Femme</strong></div><div class="pd-row"><span>Matière</span><strong>Polyester</strong></div><div class="pd-row"><span>Zones</span><strong>3</strong></div><div class="pd-row"><span>Capuche</span><strong>Oui</strong></div></div></div></div>
-<div class="pd-bt" aria-labelledby="pd-bt-t"><div class="pd-bt-ph"><img src="assets/batterie-duo.webp" alt="Batterie 60 000 mAh Otreau, vue avant et arrière" width="900" height="996" loading="lazy" decoding="async"></div><div class="pd-bt-c"><p class="pd-bt-k">Livrée avec votre vêtement</p><h3 class="pd-bt-t" id="pd-bt-t">La batterie offerte <a class="pd-bt-val" href="batterie-otreau.html">valeur 49&nbsp;€</a></h3><div class="pd-bt-stats"><div><b>60&nbsp;000</b><span><span class="pd-bt-l">mAh</span> de capacité</span></div><div><b>×6</b><span>une batterie standard</span></div><div><b>222</b><span>Wh d’énergie</span></div></div><ul class="pd-bt-list"><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h3l2-5 4 10 2-5h3"/></svg></span><span><b>4 sorties</b>3 USB-A et 1 USB-C</span></li><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8z"/></svg></span><span><b>Charge rapide</b>Jusqu’à 20&nbsp;W</span></li><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9h4M10 13h4"/></svg></span><span><b>Écran</b>Charge restante en %</span></li><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><b>Lampe intégrée</b>Pratique dehors, le soir</span></li><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg></span><span><b>3 entrées</b>USB-C, Micro-USB, Lightning</span></li><li><span class="bt-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M12 15l4-5M6 19h12"/></svg></span><span><b>Toute l’année</b>Téléphone, tablette, appareil photo</span></li></ul><p class="pd-bt-n">Plusieurs jours de chaleur avec une seule charge, puis une batterie de secours pour vos appareils le reste de l’année. Interdite en avion, en cabine comme en soute.</p><a class="pd-bt-more" href="batterie-otreau.html">Voir la batterie seule</a></div></div>
 </section>
 
 <section class="pd-cross">
@@ -1750,35 +1851,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </section>
 
 </main>
-<!-- Newsletter : inscriptions enregistrées par /api/newsletter, liste dans le back-office -->
-<section id="newsletter" class="nl" aria-labelledby="nl-titre">
-<div class="nl-card">
-<h2 id="nl-titre">Newsletter</h2>
-<p class="nl-sub">Nouveautés, conseils pour profiter de l’hiver dehors et <b>offres réservées aux abonnés</b>.</p>
-<form id="nl-form" novalidate>
-<div class="nl-row">
-<label for="nl-email" class="sr-only">Votre e-mail</label>
-<input id="nl-email" type="email" name="email" placeholder="Votre e-mail" autocomplete="email" required>
-<button class="nl-btn" type="submit">S’inscrire</button>
-</div>
-<div class="nl-hp" aria-hidden="true"><label for="nl-web">Site web</label><input id="nl-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
-<label class="nl-ok" for="nl-consent"><input id="nl-consent" type="checkbox" required><span>J’accepte de recevoir la newsletter d’Otreau et j’ai lu la <a href="politique-de-confidentialite.html">politique de confidentialité</a>. Désinscription possible à tout moment.</span></label>
-<p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
-</form>
-</div>
-</section>
-<script>
-(function(){var f=document.getElementById('nl-form');if(!f)return;var m=document.getElementById('nl-msg'),e=document.getElementById('nl-email'),c=document.getElementById('nl-consent'),b=f.querySelector('.nl-btn');
-f.addEventListener('submit',function(ev){ev.preventDefault();m.textContent='';
-if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e.value.trim())){m.textContent='Indiquez une adresse e-mail valide.';e.focus();return;}
-if(!c.checked){m.textContent='Merci de cocher la case pour vous inscrire.';c.focus();return;}
-b.disabled=true;
-fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e.value.trim(),consent:true,website:document.getElementById('nl-web').value,p:location.pathname})})
-.then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-.then(function(x){if(x.ok){f.reset();m.textContent='Merci, votre inscription est bien enregistrée.';}else{m.textContent=x.j.error||'Inscription impossible pour le moment.';}})
-.catch(function(){m.textContent='Inscription impossible pour le moment. Réessayez plus tard.';})
-.then(function(){b.disabled=false;});});})();
-</script>
+<section id="pd-faq" class="pdf" aria-labelledby="pdf-titre"><div class="pdf-in"><h2 id="pdf-titre" class="pdf-h">Questions fréquentes</h2><p class="pdf-sub">Tout ce qu’on nous demande <span>avant d’acheter.</span></p><div class="pdf-list"><details class="pdf-item"><summary>La batterie est-elle incluse&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Oui, la batterie 60&nbsp;000&nbsp;mAh est offerte avec votre vêtement. Elle est expédiée dans un colis séparé et peut arriver avant lui (sous 7 à 10 jours).</div></details><details class="pdf-item"><summary>Comment allumer le vêtement&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Branchez le câble USB à la batterie et glissez-la dans la poche intérieure. Maintenez ensuite le bouton appuyé quelques secondes, jusqu’à ce que le voyant s’allume. Des appuis courts permettent ensuite de changer de niveau.</div></details><details class="pdf-item"><summary>Quelle est l’autonomie&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Avec la batterie 60&nbsp;000&nbsp;mAh, 6 fois la capacité d’une batterie standard, comptez plusieurs jours de chaleur en usage normal. L’autonomie dépend du niveau choisi ; l’écran de la batterie affiche la charge restante en pourcentage.</div></details><details class="pdf-item"><summary>Comment choisir ma taille&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Nos modèles taillent petit : comparez les mesures du <a href="#guide-tailles">guide des tailles</a> à un vêtement qui vous va bien, posé à plat. Un doute&nbsp;? <a href="contact.html">Écrivez-nous</a> votre taille et votre poids, nous vous conseillerons.</div></details><details class="pdf-item"><summary>Peut-on le laver&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Oui. Retirez toujours la batterie et refermez la poche. Lavage à la main ou en machine en programme délicat (30&nbsp;°C max.), dans un filet de lavage, avec une lessive douce. Séchage à l’air libre.</div></details><details class="pdf-item"><summary>Peut-on prendre la batterie en avion&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Non. Avec 222&nbsp;Wh, elle dépasse la limite de 160&nbsp;Wh autorisée : elle est interdite en cabine comme en soute.</div></details><details class="pdf-item"><summary>Quels sont les délais de livraison&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">La livraison est suivie et gratuite en France métropolitaine. Comptez 7 à 10 jours (du lundi au vendredi) entre la commande et la réception. Vous recevez un e-mail de suivi dès l’expédition.</div></details><details class="pdf-item"><summary>Puis-je retourner ou échanger mon article&nbsp;?<span class="pdf-ico" aria-hidden="true"></span></summary><div class="pdf-a">Oui, vous disposez de 30 jours après réception pour retourner ou échanger votre article. Contactez-nous pour lancer le retour ; les frais d’expédition du retour sont à la charge du client. <a href="politique-de-retour.html">Voir la politique de retour</a></div></details></div></div></section>
+
+<section class="rsf" aria-label="Nos engagements"><div class="rsf-in"><a class="rsf-i" href="livraison.html"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5h10A1.5 1.5 0 0 1 15 6.5V16H2z"/><path d="M15.8 8.5H19l2.6 3.6c.3.4.4.8.4 1.2V16h-6.2z"/><path d="M17 10h1.6l1.5 2.1H17z" fill="#fff"/><circle cx="6.5" cy="17.3" r="2.4"/><circle cx="17.8" cy="17.3" r="2.4"/><circle cx="6.5" cy="17.3" r="1" fill="#fff"/><circle cx="17.8" cy="17.3" r="1" fill="#fff"/><path d="M5 8.5h5.5M5 11h3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><b>Livraison gratuite</b><span>Suivie en France métropolitaine</span></a><a class="rsf-i" href="politique-de-retour.html"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5 6 21l3-1.2L11 22l1.5-5M15.5 14.5 18 21l-3-1.2L13 22l-1.5-5"/><circle cx="12" cy="9.5" r="7"/><path d="M12 12.6c-.4 0-3-1.7-3-3.6 0-1 .8-1.8 1.7-1.8.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.8 1.7 1.8 0 1.9-2.6 3.6-3 3.6z" fill="#fff"/></svg><b>Retours possibles</b><span>Sous 30 jours</span></a><a class="rsf-i" href="politique-de-paiement.html"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h13.5A1.5 1.5 0 0 1 21 6v8.5a1.5 1.5 0 0 1-1.5 1.5H19V8.5A2.5 2.5 0 0 0 16.5 6H4.5A1.5 1.5 0 0 1 6 4.5z"/><rect x="3" y="7.5" width="15" height="11" rx="1.8"/><path d="M3 10.5h15" stroke="#fff" stroke-width="1.6"/><path d="M5.5 15h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><b>Paiement sécurisé</b><span>Par Shopify, chiffré SSL</span></a><a class="rsf-i" href="contact.html"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5v6a1.5 1.5 0 0 1-1.5 1.5H8l-3.2 2.6c-.3.3-.8 0-.8-.4V12h.5A1.5 1.5 0 0 1 3 10.5z"/><path d="M18 8h1.5A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H20v2.2c0 .4-.5.7-.8.4L16 17h-5.5A1.5 1.5 0 0 1 9 15.5V14h5.5a3.5 3.5 0 0 0 3.5-3.5z"/><path d="M6 6h7M6 8.5h5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><circle cx="13" cy="14.6" r=".9" fill="#fff"/><circle cx="15.3" cy="14.6" r=".9" fill="#fff"/></svg><b>Service client en français</b><span>Du lundi au vendredi, 10h–18h (heure de Paris)</span></a></div></section>
 <footer class="site-footer">
 <div class="wave-sep f-wave" aria-hidden="true"><svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
 <defs>
@@ -2029,5 +2104,17 @@ g.addEventListener('focusin',function(){busy=true});g.addEventListener('focusout
 g.addEventListener('touchstart',function(){busy=true;clearTimeout(T);T=setTimeout(function(){busy=false},5000)},{passive:true});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(step,3500);})();</script>
 <script>/* footer : la photo reste fixe, le texte défile par-dessus */(function(){var f=document.querySelector('footer.site-footer');if(!f)return;function top(){var m=0;[].forEach.call(document.querySelectorAll('header,.site-header,.bandeau-curtain,[class*=announce]'),function(e){var c=getComputedStyle(e),r=e.getBoundingClientRect();if((c.position==='fixed'||c.position==='sticky')&&r.top<80&&r.bottom<200&&r.bottom>0)m=Math.max(m,r.bottom)});return m}function u(){f.style.setProperty('--fbg-y',Math.max(top(),innerHeight-f.offsetHeight)+'px')}u();var rq=0;addEventListener('scroll',function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;u()})},{passive:true});addEventListener('resize',u);addEventListener('load',u);if(window.ResizeObserver)new ResizeObserver(u).observe(f)})();</script>
+<style id="fstick-css">/* Footer : le texte se cale sous la wave puis reste en place, la wave et le décor continuent de monter */
+html.fstick footer.site-footer.site-footer{--fo:0px !important;background-attachment:scroll,scroll !important;background-position:0 0,center top !important;overflow-x:clip}
+html.fstick footer.site-footer .f-wrap{position:sticky;top:var(--fw-top,0px);z-index:5;padding-top:40px;margin-top:30px}
+html.fstick footer.site-footer .f-wrap::before{content:"";position:absolute;z-index:-1;top:0;bottom:-30px;left:-50vw;right:-50vw;background:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 40px);pointer-events:none}
+</style>
+<script id="fstick-js">/* Footer collant : voir fstick-css */(function(){var f=document.querySelector('footer.site-footer'),w=f&&f.querySelector('.f-wrap'),m=f&&f.querySelector('.f-mont');if(!w||!m)return;var busy=0;
+function u(){if(busy)return;busy=1;var hd=0;[].forEach.call(document.querySelectorAll('.site-header'),function(e){hd=Math.max(hd,e.getBoundingClientRect().bottom)});var h=w.offsetHeight,H=Math.round(innerHeight-h-Math.max(hd,62)-120),ok=innerWidth>900&&H>120;
+document.documentElement.classList.toggle('fstick',ok);
+if(ok){if(m.previousElementSibling!==w||m.nextElementSibling)f.appendChild(m);f.style.setProperty('--fw-top',Math.round(innerHeight-h)+'px');m.style.setProperty('margin','0','important');m.style.setProperty('height',H+'px','important');}
+else if(m.nextElementSibling!==w){f.insertBefore(m,w);m.style.removeProperty('margin');m.style.removeProperty('height');}
+busy=0;}
+u();addEventListener('resize',u);addEventListener('load',u);addEventListener('otreau:footerfit',function(){setTimeout(u,0)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(u);})();</script>
 </body>
 </html>

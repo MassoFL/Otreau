@@ -32,7 +32,7 @@
   }
   // prix affichés toutes taxes comprises (les prix Shopify sont saisis TTC)
   var TTC = '<span class="ttc">TTC</span>';
-  function ttc(m) { return esc(money(m)) + ' ' + TTC; }
+  function ttc(m) { return esc(money(m)).replace('€', '<span class="pd-cur">€</span>') + ' ' + TTC; }
   function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(); }
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -93,7 +93,7 @@
   var ZONES_FILES = ['Doudounes_chauffantes_et_batterie_60', 'Hoodie_chauffant_en_polaire_lumineuse', 'Gilet_chauffant_noir_avec_zones_lumineuses', 'Gants_chauffants_noirs_a_lueur_rouge', 'Chaussettes_chauffantes_a_effet_thermique'];
   // Nombre de zones chauffantes par produit (affiché sur la photo des zones : « 21 Zones »).
   // Un nombre écrit dans le texte alternatif Shopify (« Zones chauffantes 6 ») est prioritaire.
-  var ZONES_COUNT = { 'veste-otreau': 4, 'veste': 4, 'doudoune': 19, 'gilet': 21, 'gilet-femmes': 15, 'gilet-bicolore-hommes': 15, 'softshell': 9, 'la-softshell-polaire': 8, 'sweet': 9, 'parka': 3, 'parka-femme': 3, 'veste-polaire': 4, 'gilet-avec-capuche': 9, 'gilet-ultra-fin': 5, 'gilet-camouflage': 9, 'sweat-fin': 5 };
+  var ZONES_COUNT = { 'veste-otreau': 4, 'veste': 4, 'doudoune': 19, 'gilet': 21, 'gilet-femmes': 15, 'gilet-bicolore-hommes': 15, 'softshell': 9, 'la-softshell-polaire': 8, 'sweet': 9, 'parka': 3, 'parka-femme': 3, 'veste-polaire': 4, 'gilet-avec-capuche': 9, 'gilet-ultra-fin': 5, 'gilet-camouflage': 9, 'sweat-fin': 5 }; window.OTREAU_ZONES = ZONES_COUNT;
   function zonesCount(handle, alt) {
     var m = /zones?[\s_-]*chauffantes?\D{0,3}(\d{1,2})/i.exec(String(alt || ''));
     return m ? parseInt(m[1], 10) : (ZONES_COUNT[handle] || ZONES_COUNT[String(handle || '').replace(/-otreau$/, '')] || 0);
@@ -105,7 +105,7 @@
     return /zones?[\s_-]*chauffantes?/i.test(String(alt || '')) || ZONES_FILE_RE.test(f) || ZONES_FILES.some(function (n) { return base.indexOf(n) === 0; });
   }
   // Photo du produit avec un effet d'eau (lavable / déperlant) : elle défile aussi avec les autres sur l'accueil.
-  var WATER_RE = /[eé]clabouss|pluie|gouttes?\b|splash|lessive|lavage/i;
+  var WATER_RE = /[eé]clabouss|pluie|gouttes?\b|splash|lessive|lavage|en machine/i;
   function isWaterPhoto(src, alt) {
     var f = ''; try { f = decodeURIComponent(String(src || '').split('?')[0].split('/').pop()); } catch (e) { f = String(src || ''); }
     return WATER_RE.test((alt || '') + ' ' + f.replace(/[_-]+/g, ' '));
@@ -1068,7 +1068,7 @@
       { ico: 'batt', t: '60 000 mAh', d: 'Batterie offerte' },
       { ico: 'thermo', t: 'Doux, moyen, élevé', d: 'Env. 36 h, 30 h, 24 h d’autonomie' } ] };
     // Photo portée (mannequin, portrait, scène en extérieur)
-    if (/portrait|homme|femme|senior|duo|souriant|souffle|montagne|hivernale/i.test(f)) return { h: 'Porté au quotidien', p: 'Une coupe sobre, en ville comme dehors.', items: [
+    if (/portrait|homme|femme|senior|duo|souriant|souffle|montagne|hivernale|selfie|groupe|rires?\b|chalet|rocher|ennei?g/i.test(f)) return { h: 'Porté au quotidien', p: 'Une coupe sobre, en ville comme dehors.', items: [
       { ico: 'heat', t: 'Chaleur discrète', d: 'Aucun câble ni zone visible de l’extérieur' },
       { ico: 'thermo', t: '3 niveaux de chaleur', d: 'Un appui sur le bouton pour changer' },
       { ico: 'clock', t: 'Plusieurs jours d’autonomie', d: 'Avec la batterie 60 000 mAh' } ] };
@@ -1143,7 +1143,7 @@
     var main = gal.querySelector('.pd-main'); if (!main) return;
     [].slice.call(main.querySelectorAll('.pd-arrow')).forEach(function (a) { gal.appendChild(a); });
     function pos() {
-      var cs = getComputedStyle(gal), t = main.offsetTop + main.offsetHeight / 2, wide = (cs.display === 'contents' && window.innerWidth >= 1360) || cs.gridTemplateAreas.indexOf('story main') > -1;
+      var cs = getComputedStyle(gal), t = main.offsetTop + main.offsetHeight / 2, wide = (cs.display === 'contents' && window.innerWidth >= 1360) || (cs.display === 'grid' && cs.gridTemplateAreas.indexOf('story main') > -1);
       var story = document.querySelector('.pd-story');
       [].slice.call(gal.querySelectorAll(':scope > .pd-arrow')).forEach(function (a) {
         a.style.top = t + 'px';
@@ -1159,7 +1159,7 @@
     // Bloc d'achat (titre → onglets) : réparti pour finir exactement au niveau du bas des miniatures
     var info = document.querySelector('.pd-top > .pd-info'), thumbs = gal.querySelector('.pd-thumbs');
     // grand écran : titre + prix + texte de la photo à gauche ; options d'achat (batterie → guide des tailles) à droite
-    var leftBox = null, swapMq = window.matchMedia('(min-width:1360px)'), swapped = false, storyHome = null, moved = [];
+    var leftBox = null, swapMq = window.matchMedia('(min-width:99999px)') /* mise en page classique : photos à gauche, texte à droite (plus de colonne de gauche titre + texte) */, swapped = false, storyHome = null, moved = [];
     function swapBlocks() {
       if (!info) return;
       if (swapMq.matches && !swapped) {
@@ -1208,6 +1208,10 @@
       buy.insertAdjacentElement('beforebegin', cp);
       // toujours juste au-dessus du bouton « Ajouter au panier », même quand la mise en page déplace ce bloc
       var cpSync = function () {
+        // ordinateur et mobile : juste au-dessus du bouton « Ajouter au panier »
+        var tt = document.querySelector('main.pd .pd-top > .pd-info:not(.pd-left-buy) > .pd-title');
+        if (false && tt) { if (tt.previousElementSibling !== cp) tt.insertAdjacentElement('beforebegin', cp); cp.style.order = ''; cp.classList.add('is-top'); return; }
+        cp.classList.remove('is-top');
         var bb = document.querySelector('.pd-add'); bb = bb && bb.closest('.pd-buy'); if (!bb) return;
         if (bb.previousElementSibling !== cp) bb.insertAdjacentElement('beforebegin', cp);
         cp.style.order = getComputedStyle(bb).order;
@@ -1512,7 +1516,7 @@
       if (gallery && !skipJump) {
         var cst = colorG && colorInfo && colorInfo.starts.filter(function (x) { return x.name === colorG.selected; })[0];
         if (cst) { if (lastColor !== colorG.selected) gallery.show(cst.idx); }
-        else if (v && v.image) gallery.showUrl(v.image.url);
+        else if (v && v.image && pdActed) gallery.showUrl(v.image.url); // seulement après un choix du visiteur : à l'arrivée, la photo des zones reste affichée
       }
       if (colorG) lastColor = colorG.selected;
       if (v) priceEl.innerHTML = ttc(v.price);
@@ -1545,6 +1549,7 @@
     // Couleur ↔ photos : choisir une couleur montre ses photos ; en faisant défiler, on passe à la couleur suivante
     var colorG = groups.filter(function (g) { return norm(g.name) === 'couleur'; })[0];
     var colorInfo = colorG ? colorStarts(p, optionOf(p, colorG.name)) : null, lastColor = null, skipJump = false;
+    var pdActed = false; ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, function () { pdActed = true; }, { once: true, passive: true, capture: true }); });
     if (gallery && colorInfo && colorInfo.starts.length) gallery.onChange = function (i) {
       var c = null; colorInfo.starts.forEach(function (x) { if (x.idx <= i) c = x; });
       if (!c) c = colorInfo.starts[colorInfo.starts.length - 1];
@@ -1573,7 +1578,10 @@
       var vv = p.variants.nodes.filter(function (v) { return v.id.split('/').pop() === wantedV; })[0];
       if (vv) groups.forEach(function (g) { vv.selectedOptions.forEach(function (o) { if (norm(o.name) === norm(g.name)) g.selected = o.value; }); });
     }
+    // à l'arrivée sur la fiche, la galerie reste sur la photo des zones chauffantes (pas de saut vers la photo de la variante choisie par défaut)
+    skipJump = !new URLSearchParams(location.search).get('couleur');
     groups.forEach(function (g) { if (g.selected) pick(g, g.selected); });
+    skipJump = false;
     // Tailles : rangée centrée sur la taille du milieu (ou la taille choisie), les autres dépassent sur les côtés
     groups.forEach(function (g) {
       if (norm(g.name) !== 'taille') return;
@@ -2283,4 +2291,135 @@
   function all() { [].forEach.call(document.querySelectorAll('.pd-main img'), function (i) { if (i.complete) fit(i); }); }
   var q = 0; if (window.MutationObserver) new MutationObserver(function () { if (!q) q = requestAnimationFrame(function () { q = 0; all(); }); }).observe(document.documentElement, { childList: true, subtree: true });
   all();
+})();
+
+/* Ordinateur : le texte descriptif de la photo a sa zone dans la colonne de droite, entre le prix et la batterie ; mobile : il reste sous la photo */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(min-width:901px)') : null; if (!mq) return;
+  var home = null;
+  function place() {
+    var st = document.querySelector('main.pd .pd-story'), info = document.querySelector('main.pd .pd-top > .pd-info:not(.pd-left-buy)');
+    if (!st || !info) return;
+    var price = info.querySelector(':scope > .pd-checks') || info.querySelector(':scope > .pd-price');
+    if (mq.matches) {
+      if (st.parentNode !== info) { home = { parent: st.parentNode, next: st.nextSibling }; }
+      if (price && price.nextElementSibling !== st) price.insertAdjacentElement('afterend', st);
+    } else if (home && st.parentNode === info) {
+      home.parent.insertBefore(st, home.next && home.next.parentNode === home.parent ? home.next : home.parent.firstChild);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  window.addEventListener('load', place); [300, 1000, 2500].forEach(function (t) { setTimeout(place, t); });
+  document.addEventListener('otreau:product', place);
+  if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+})();
+
+/* Fiche produit : 3 points clés cochés sous le prix (vêtements chauffants) */
+(function () {
+  function run() {
+    var info = document.querySelector('main.pd .pd-top > .pd-info:not(.pd-left-buy)'), price = info && info.querySelector(':scope > .pd-price');
+    if (!price || info.querySelector('.pd-checks')) return;
+    var h = (document.querySelector('.pd-info[data-shopify-handle]') || {}).dataset; h = h && h.shopifyHandle; if (!h) return;
+    var Z = window.OTREAU_ZONES || {}, n = Z[h] || Z[h.replace(/-otreau$/, '')]; if (!n || !document.querySelector('.pd-batt-field')) return;
+    var ul = document.createElement('ul'); ul.className = 'pd-checks';
+    ul.innerHTML = ['<b>' + n + '</b> zone' + (n > 1 ? 's' : '') + ' chauffante' + (n > 1 ? 's' : '') + ', 3 niveaux de chaleur', 'Batterie 60\u00a0000\u00a0mAh offerte', 'Lavable en machine'].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    price.insertAdjacentElement('afterend', ul);
+    var st = info.querySelector(':scope > .pd-story'); if (st) ul.insertAdjacentElement('afterend', st);
+    // les points cochés suivent la photo affichée : ils reprennent les points clés du texte de la photo
+    function sync() {
+      var box = document.querySelector('main.pd .pd-story'); if (!box) return;
+      var li = [].slice.call(box.querySelectorAll(':scope > .pd-story-l > li, :scope > .pd-story-enter > .pd-story-l > li'));
+      if (!li.length) return;
+      var html = li.map(function (x) { var t = x.querySelector('strong'), d = x.querySelector('small'); return '<li><b>' + (t ? t.innerHTML : '') + '</b>' + (d && d.textContent.trim() ? '<span>' + d.innerHTML + '</span>' : '') + '</li>'; }).join('');
+      if (ul._h !== html) { ul._h = html; ul.innerHTML = html; }
+    }
+    var qq = 0, topEl = document.querySelector('main.pd .pd-top');
+    sync(); if (topEl && window.MutationObserver) new MutationObserver(function () { if (!qq) qq = requestAnimationFrame(function () { qq = 0; sync(); }); }).observe(topEl, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', run); setTimeout(run, 800);
+})();
+/* Ordinateur : « Everest » centré sous le titre (même largeur que le titre), avec ses petits traits de part et d'autre */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(min-width:901px)') : null;
+  function fit() {
+    var t = document.querySelector('main.pd .pd-top > .pd-info:not(.pd-left-buy) > .pd-title'), n = t && t.nextElementSibling;
+    if (!n || !n.classList.contains('pd-name')) return;
+    if (!mq || !mq.matches) { n.style.width = ''; var p0 = t.parentNode.querySelector(':scope > .pd-price'); if (p0) p0.style.width = ''; return; }
+    var r = document.createRange(); r.selectNodeContents(t); var w = r.getBoundingClientRect().width;
+    var z = parseFloat(getComputedStyle(t.parentNode).zoom) || 1; if (w) n.style.width = Math.ceil(w / z) + 'px';
+    var pr = t.parentNode.querySelector(':scope > .pd-price'); if (pr && w) pr.style.width = Math.ceil(w / z) + 'px'; // prix centré sous le titre, comme « Everest »
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
+  window.addEventListener('load', fit); window.addEventListener('resize', fit); [300, 1000, 2500].forEach(function (x) { setTimeout(fit, x); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+/* Fiche produit : menu déroulant « Description et fiche technique » sous les onglets Service client / Livraison / Retour.
+   Description = synthèse (2 premiers paragraphes de l'article) ; fiche technique = caractéristiques + autonomie.
+   Les sections « L'histoire du produit » et « Fiche technique » de la page sont retirées (leur contenu est repris ici). */
+(function () {
+  function build() {
+    var trust = document.querySelector('main.pd .pd-top .pd-trust'); if (!trust) return;
+    var acc = document.getElementById('pd-acc');
+    if (!acc) {
+      acc = document.createElement('details'); acc.id = 'pd-acc'; acc.className = 'pd-acc';
+      acc.innerHTML = '<summary><i class="pd-acc-l" aria-hidden="true"></i>Fiche technique<i aria-hidden="true"></i></summary><div class="pd-acc-b"><div class="pd-acc-tech"></div></div>';
+      (document.getElementById('pd-rs-panel') || trust).insertAdjacentElement('afterend', acc);
+    }
+    var det = document.querySelector('main.pd .pd-details');
+    // description : les deux premiers paragraphes de l'article
+    var ps = det ? [].slice.call(det.querySelectorAll('.pd-intro > p')).slice(0, 2) : [];
+    var dHtml = ps.map(function (p) { var c = p.cloneNode(true); [].forEach.call(c.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); }); return '<p>' + c.innerHTML + '</p>'; }).join('');
+    // fiche technique : caractéristiques du produit, puis chiffres clés et autonomie
+    var tBox = acc.querySelector('.pd-acc-tech');
+    if (!tBox._done) {
+      var rows = det ? [].slice.call(det.querySelectorAll('.pd-props .pd-row')) : [];
+      var stats = det ? det.querySelector('.pd-heat .pd-batt-stats') : null;
+      var ft = document.querySelector('#fiche-technique .ft');
+      var html = '';
+      if (rows.length) html += '<dl class="pd-acc-rows">' + rows.map(function (r) { var a = r.querySelector('span'), b = r.querySelector('strong'); return '<div><dt>' + (a ? a.textContent : '') + '</dt><dd>' + (b ? b.textContent : '') + '</dd></div>'; }).join('') + '</dl>';
+      if (ft) { var c = ft.cloneNode(true); html += '<div class="ft pd-acc-ft">' + c.innerHTML + '</div>'; }
+      else if (stats) html += '<div class="pd-batt-stats pd-acc-stats">' + stats.innerHTML + '</div>';
+      if (html) { tBox.innerHTML = html; tBox._done = true; }
+    }
+    // guide des tailles : dans un 2e menu déroulant, sous la fiche technique (le tableau est déplacé, pas copié)
+    var gs = document.getElementById('guide-tailles'), ts = gs && gs.querySelector('.table-scroll');
+    if (ts && !document.getElementById('pd-acc-size')) {
+      var sz = document.createElement('details'); sz.id = 'pd-acc-size'; sz.className = 'pd-acc pd-acc-size';
+      sz.innerHTML = '<summary><i class="pd-acc-l" aria-hidden="true"></i>Guide des tailles<i aria-hidden="true"></i></summary><div class="pd-acc-b"><p class="pd-acc-note"><b>Nos tailles taillent petit :</b> suivez bien le tableau pour être sûr de votre taille. Mesures prises à plat, en cm.</p></div>';
+      sz.querySelector('.pd-acc-b').appendChild(ts);
+      acc.insertAdjacentElement('afterend', sz);
+      gs.classList.add('is-moved');
+    }
+    // la batterie offerte reste sur la page : on la sort de « L'histoire du produit » avant de masquer la section
+    var bt = det && det.querySelector(':scope > .pd-bt');
+    if (bt && det.parentNode) { var w = document.createElement('section'); w.className = 'pd-bt-sec'; w.appendChild(bt); det.parentNode.insertBefore(w, det.nextSibling); }
+    document.documentElement.classList.add('pd-acc-on');
+  }
+  function run() { try { build(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', run); [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(run, t); });
+})();
+/* Réassurances sous le bouton d'achat : le texte détaillé s'affiche seulement au clic (un seul à la fois) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.pd-reassure .pd-rs[data-k]'); if (!b) return;
+    var p = document.getElementById('pd-rs-panel'); if (!p) return;
+    var open = b.getAttribute('aria-expanded') === 'true';
+    [].forEach.call(document.querySelectorAll('.pd-reassure .pd-rs[data-k]'), function (x) { x.setAttribute('aria-expanded', 'false'); });
+    [].forEach.call(p.querySelectorAll('[data-k]'), function (x) { x.hidden = true; });
+    if (open) { p.hidden = true; return; }
+    b.setAttribute('aria-expanded', 'true');
+    var c = p.querySelector('[data-k="' + b.dataset.k + '"]'); if (c) c.hidden = false;
+    p.hidden = false;
+  });
+})();
+/* Liens « Voir le guide des tailles » : ouvrent le menu déroulant du guide et y descendent */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#guide-tailles"]'); if (!a) return;
+    var d = document.getElementById('pd-acc-size'); if (!d) return;
+    e.preventDefault(); d.open = true;
+    var y = d.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: y, behavior: 'smooth' });
+  }, true);
 })();
