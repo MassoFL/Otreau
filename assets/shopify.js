@@ -70,9 +70,26 @@
   function baseTitle(t) {
     return String(t || '').replace(/[\s’'-]*otreau\s*$/i, '').trim().toLocaleUpperCase('fr-FR');
   }
-  function plainTitle(t) { return baseTitle(t); }
-  function titleHtml(t) {
-    return '<span style="font-weight: 600">' + esc(baseTitle(t)) + '</span>';
+  // « chauffant(e) » dans le titre des fiches : le visiteur comprend tout de suite ce qu'il regarde
+  var HEAT_TITLE = { 'VESTE': 'VESTE|CHAUFFANTE', 'DOUDOUNE': 'DOUDOUNE|CHAUFFANTE', 'GILET': 'GILET|CHAUFFANT', 'GILET DOUDOUNE': 'GILET DOUDOUNE|CHAUFFANT',
+    'GILET AVEC CAPUCHE': 'GILET|CHAUFFANT AVEC CAPUCHE', 'GILET CAMOUFLAGE': 'GILET|CHAUFFANT CAMOUFLAGE', 'GILET ULTRA FIN': 'GILET|CHAUFFANT ULTRA FIN',
+    'PARKA FEMME': 'PARKA|CHAUFFANTE FEMME', 'PARKA HOMME': 'PARKA|CHAUFFANTE HOMME', 'PARKA POLAIRE': 'PARKA POLAIRE|CHAUFFANTE',
+    'SOFTSHELL': 'SOFTSHELL|CHAUFFANTE', 'SOFTSHELL POLAIRE': 'SOFTSHELL POLAIRE|CHAUFFANTE', 'SWEAT': 'SWEAT|CHAUFFANT', 'SWEAT FIN': 'SWEAT FIN|CHAUFFANT' };
+  function heatParts(t) {
+    var b = baseTitle(t), art = '', m = /^(LA|LE|LES|L')\s*/.exec(b);
+    if (m) { art = m[1] + (m[1] === "L'" ? '' : ' '); b = b.slice(m[0].length); }
+    // si le nom du modèle (ex. « Everest ») ou « chauffant(e) » a été ajouté au titre Shopify, on l'enlève avant de recomposer
+    var nm = document.querySelector('main.pd .pd-name'), model = nm ? nm.textContent.replace(/[—–-]/g, ' ').trim().toLocaleUpperCase('fr-FR') : '';
+    if (model && !/\d/.test(model)) b = b.replace(new RegExp('\\s*' + model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$'), '');
+    var bare = b.replace(/\s+CHAUFFANTE?S?\b/, '').replace(/\s+/g, ' ').trim();
+    var h = HEAT_TITLE[bare];
+    return h ? { art: art, a: h.split('|')[0], b: h.split('|')[1] } : { art: art, a: b, b: '' };
+  }
+  function plainTitle(t) { var q = heatParts(t); return (q.art + q.a + (q.b ? ' ' + q.b : '')).trim(); }
+  function titleHtml(t, heat) {
+    if (!heat) return '<span style="font-weight: 600">' + esc(baseTitle(t)) + '</span>';
+    var q = heatParts(t);
+    return '<span style="font-weight: 600">' + esc(q.art + q.a) + '</span>' + (q.b ? ' <span class="pd-t-heat">' + esc(q.b) + '</span>' : '');
   }
   function sized(url, w) { return url ? url + (url.indexOf('?') > -1 ? '&' : '?') + 'width=' + w : url; }
   // médias Shopify → liste simple {type, src, poster, alt}
@@ -337,7 +354,7 @@
   function pendingCode() { return load(CODE_KEY); }
   function setCodes(codes) {
     var id = load(CART_KEY); if (!id) return Promise.resolve(null);
-    return gql('mutation M($id: ID!, $c: [String!]) @inContext(country: FR, language: FR) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $c) { cart { ' + CART_FIELDS + ' } userErrors { message } } }',
+    return gql('mutation M($id: ID!, $c: [String!]!) @inContext(country: FR, language: FR) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $c) { cart { ' + CART_FIELDS + ' } userErrors { message } } }',
       { id: id, c: codes }).then(function (d) { return checkErrors(d.cartDiscountCodesUpdate); });
   }
   function discountOf(c) { return ((c && c.discountAllocations) || []).reduce(function (t, a) { return t + parseFloat(a.discountedAmount.amount || 0); }, 0); }
@@ -357,7 +374,10 @@
     '.oc-empty{padding:48px 0;text-align:center;color:#55616B;display:flex;flex-direction:column;align-items:center;gap:20px}' +
     '.oc-line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid #E4DFD5}' +
     '.oc-img{width:76px;height:76px;background:transparent;object-fit:cover;display:block}' +
-    '.oc-name{font:600 15px/1.25 Manrope,sans-serif;margin:0 0 4px}' +
+    '.oc-ups{margin:14px 0 4px;padding:14px;border:1px solid #E4DFD5;border-radius:12px;background:#fff}.oc-ups-h{margin:0 0 10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#14212B}' +
+    '.oc-ups-i{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px}.oc-ups-i + .oc-ups-i{margin-top:10px;padding-top:10px;border-top:1px solid #EFEBE3}.oc-ups-i img,.oc-ups-i > span{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#F4F2EE}' +
+    '.oc-ups-t{margin:0;font:600 13px/1.25 Manrope,sans-serif}.oc-ups-p{margin:2px 0 0;font-size:13px;color:#55616B}.oc-ups-add{padding:8px 14px;border:1px solid #14212B;border-radius:999px;background:#fff;color:#14212B;font:700 12px Manrope,sans-serif;cursor:pointer}.oc-ups-add:hover{background:#14212B;color:#fff}.oc-ups-add:disabled{opacity:.6}' +
+    '.oc-name{font:600 15px/1.25 Manrope,sans-serif;margin:0 0 4px}.oc-gift{margin:2px 0 6px;font-size:12.5px;color:#B8400C}.oc-gift b{font-weight:700}' +
     '.oc-var{font-size:13px;color:#8A949B;margin:0 0 10px}' +
     '.oc-qty{display:inline-flex;align-items:center;border:1px solid #C9C2B4;border-radius:999px;background:#fff}' +
     '.oc-qty button{width:32px;height:32px;border:0;background:transparent;font-size:17px;cursor:pointer;color:#14212B}' +
@@ -373,6 +393,9 @@
     '.oc-note{margin:0;font-size:12.5px;color:#8A949B}' +
     '.oc-code{display:flex;gap:8px;margin:2px 0}.oc-code input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #C9CED2;border-radius:10px;background:#fff;font:500 14px \'DM Sans\',sans-serif;text-transform:uppercase;color:#14212B}.oc-code input:focus{outline:2px solid #F5A623;outline-offset:1px;border-color:transparent}.oc-code button{flex:none;height:44px;padding:0 16px;border:1px solid #14212B;border-radius:10px;background:#fff;color:#14212B;font:700 13px Manrope,sans-serif;cursor:pointer}.oc-code button:disabled{opacity:.5;cursor:default}' +
     '.oc-code-on{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.oc-code-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#FFF3E8;border:1px solid #E8641F;color:#B8400C;font:700 12.5px Manrope,sans-serif}.oc-code-rm{border:0;background:none;color:#55616B;font-size:13px;text-decoration:underline;cursor:pointer}' +
+    '.oc-offer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#14212B}.oc-offer-tag{padding:3px 9px;border-radius:999px;background:#E8641F;color:#fff;font-weight:700}.oc-offer-btn{margin-left:auto;padding:6px 12px;border:1px dashed #E8641F;border-radius:8px;background:#FFF3E8;color:#B8400C;font:600 13px Manrope,sans-serif;cursor:pointer}.oc-offer-btn:disabled{opacity:.6}' +
+    '.oc-code-more{font-size:13px;color:#55616B}.oc-code-more summary{cursor:pointer;list-style:none;text-decoration:underline;width:fit-content}.oc-code-more summary::-webkit-details-marker{display:none}.oc-code-more[open] summary{margin-bottom:8px}' +
+    '.oc-welcome .oc-code-chip{font-weight:600}.oc-lockic{width:16px;height:16px;margin-right:8px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '.oc-disc{display:flex;justify-content:space-between;font-size:14px;color:#B8400C;margin-top:-4px}.oc-code-msg{margin:0;font-size:12.5px;color:#B8400C}' +
     '.oc-btn{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:999px;background:#14212B;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;padding:0 28px}' +
     '.oc-btn[disabled]{opacity:.5;cursor:default}' +
@@ -689,8 +712,38 @@
     var b = document.createElement('span'); b.className = 'oc-badge'; b.hidden = true; a.appendChild(b); badges.push(b);
     a.setAttribute('href', CART_URL);
     if (cartPage) a.setAttribute('aria-current', 'page');
+    else a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); renderCart(); openCart(); });
   });
 
+  // « Complétez votre tenue » dans le panier : gants et chaussettes chauffants, ajoutés en un clic (s'ils ne sont pas déjà dans le panier)
+  var UPS_HANDLES = ['gants-chauffants', 'chaussettes-chauffantes'], upsP = null;
+  function fillUpsell(box) {
+    if (!box) return;
+    if (!upsP) upsP = fetchProducts(UPS_HANDLES).catch(function () { return {}; });
+    upsP.then(function (map) {
+      if (!box.isConnected || !cart) return;
+      var inCart = cart.lines.nodes.map(function (l) { return l.merchandise.product.handle; });
+      var items = UPS_HANDLES.map(function (h) { return map[h]; }).filter(function (p) {
+        return p && p.availableForSale && inCart.indexOf(p.handle) < 0 && inCart.indexOf(p.handle.replace(/-otreau$/, '')) < 0 && inCart.indexOf(p.handle + '-otreau') < 0;
+      });
+      if (!items.length) { box.hidden = true; return; }
+      box.innerHTML = '<p class="oc-ups-h">Complétez votre tenue</p>' + items.map(function (p) {
+        var v = p.variants.nodes.filter(function (x) { return x.availableForSale; })[0]; if (!v) return '';
+        var img = (v.image || p.featuredImage || {}).url;
+        return '<div class="oc-ups-i">' + (img ? '<img src="' + esc(sized(img, 160)) + '" alt="">' : '<span></span>') +
+          '<div><p class="oc-ups-t">' + titleHtml(p.title, true) + '</p><p class="oc-ups-p">' + money(v.price) + '</p></div>' +
+          '<button type="button" class="oc-ups-add" data-v="' + esc(v.id) + '">Ajouter</button></div>';
+      }).join('');
+      box.hidden = false;
+      [].forEach.call(box.querySelectorAll('.oc-ups-add'), function (btn) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true; btn.textContent = '…';
+          addLines([{ merchandiseId: btn.dataset.v, quantity: 1 }]).then(function (c) { cart = c; renderCart(); })
+            .catch(function () { btn.disabled = false; btn.textContent = 'Ajouter'; });
+        });
+      });
+    });
+  }
   function cartProductUrl(h) { var pp = (typeof PRODUCT_PAGES === 'object' && PRODUCT_PAGES) || {}; return pp[h] || 'collection.html'; }
   function renderCart(err) {
     if (cartPage) cartPage.classList.toggle('is-empty', !cart || !cart.lines.nodes.length);
@@ -710,18 +763,25 @@
       var variant = m.title && m.title !== 'Default Title' ? m.title : '';
       return '<div class="oc-line" data-line="' + esc(l.id) + '">' +
         (img ? '<img class="oc-img" src="' + esc(img + (img.indexOf('?') > -1 ? '&' : '?') + 'width=200') + '" alt="">' : '<div class="oc-img"></div>') +
-        '<div><p class="oc-name">' + (cartPage ? '<a href="' + esc(cartProductUrl(m.product.handle)) + '">' + titleHtml(m.product.title) + '</a>' : titleHtml(m.product.title)) + '</p>' + (variant ? '<p class="oc-var">' + esc(variant) + '</p>' : '') +
+        '<div><p class="oc-name">' + (cartPage ? '<a href="' + esc(cartProductUrl(m.product.handle)) + '">' + titleHtml(m.product.title, true) + '</a>' : titleHtml(m.product.title, true)) + '</p>' + (variant ? '<p class="oc-var">' + esc(variant) + '</p>' : '') +
+        (((m.selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; })) ? '<p class="oc-gift">🎁 Batterie 60\u00a0000\u00a0mAh · <b>Offerte</b> (valeur 49\u00a0€)</p>' : '') +
         '<div class="oc-qty"><button type="button" data-d="-1" aria-label="Retirer un">−</button><span>' + l.quantity + '</span><button type="button" data-d="1" aria-label="Ajouter un">+</button></div></div>' +
         '<div><div class="oc-price">' + money(l.cost.totalAmount) + '</div><button type="button" class="oc-rm">Retirer</button></div></div>';
-    }).join('') + (err ? '<p class="oc-msg">' + esc(err) + '</p>' : '');
+    }).join('') + (err ? '<p class="oc-msg">' + esc(err) + '</p>' : '') + '<div class="oc-ups" hidden></div>';
+    fillUpsell(body.querySelector('.oc-ups'));
     // Batterie expédiée séparément : prévenir dès le panier si une ligne contient une batterie
     var hasBatt = cart.lines.nodes.some(function (l) { return ((l.merchandise || {}).selectedOptions || []).some(function (o) { return norm(o.name) === 'batterie' && norm(o.value).indexOf('sans') !== 0; }); });
     var battNote = hasBatt ? '<div class="oc-batt"><span class="oc-batt-ic" aria-hidden="true"></span><p><b>Préparez-vous : votre batterie peut arriver en premier !</b> Elle voyage dans un colis séparé et peut vous parvenir avant votre vêtement (sous 7 à 10 jours).</p></div>' : '';
     var codes = cart.discountCodes || [], code = codes[0], disc = discountOf(cart), cur = cart.cost.subtotalAmount.currencyCode;
-    var codeHtml = code
+    // code de bienvenue appliqué : dit clairement ; aucun code : on propose le −5 € plutôt qu'un champ vide (le champ reste accessible, replié)
+    var welcome = code && code.applicable && String(code.code).toUpperCase() === 'OTREAU5';
+    var codeHtml = welcome
+      ? '<div class="oc-code-on oc-welcome"><span class="oc-code-chip">✓ Code de bienvenue appliqué : −5\u00a0€</span><button type="button" class="oc-code-rm">Retirer</button></div>'
+      : code
       ? '<div class="oc-code-on"><span class="oc-code-chip">' + esc(code.code) + '</span><button type="button" class="oc-code-rm">Retirer le code</button></div>' +
         (code.applicable ? '' : '<p class="oc-code-msg">Ce code n’est pas applicable à ce panier ; il sera vérifié au paiement.</p>')
-      : '<form class="oc-code" novalidate><label class="sr-only" for="oc-code-in">Code promo</label><input id="oc-code-in" name="code" placeholder="Code promo" autocomplete="off" maxlength="40"><button type="submit">Appliquer</button></form>';
+      : '<div class="oc-offer"><span class="oc-offer-tag">−5\u00a0€</span><span class="oc-offer-txt">sur votre 1<sup>re</sup> commande</span><button type="button" class="oc-offer-btn">Appliquer</button></div>' +
+        '<details class="oc-code-more"><summary>J’ai un autre code</summary><form class="oc-code" novalidate><label class="sr-only" for="oc-code-in">Code promo</label><input id="oc-code-in" name="code" placeholder="Code promo" autocomplete="off" maxlength="40"><button type="submit">Appliquer</button></form></details>';
     foot.innerHTML = '<div class="oc-sub"><span>Sous-total</span><span>' + ttc(cart.cost.subtotalAmount) + '</span></div>' +
       (disc > 0 ? '<div class="oc-disc"><span>Réduction' + (code ? ' (' + esc(code.code) + ')' : '') + '</span><span>−' + esc(money({ amount: disc, currencyCode: cur })) + '</span></div>' : '') +
       '<div class="oc-ship"><span>Livraison</span><span>Gratuite</span></div>' +
@@ -729,7 +789,7 @@
       codeHtml +
       '<p class="oc-note">Prix TTC. Livraison suivie gratuite en France métropolitaine.</p>' +
       battNote +
-      '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span>Aller au paiement</span></a>' +
+      '<a class="oc-btn oc-btn-heat" href="' + esc(cart.checkoutUrl) + '"><span><svg class="oc-lockic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Paiement sécurisé</span></a>' +
       (cartPage ? '<a class="cp-continue" href="index.html#collection">Continuer mes achats</a>' : '');
     if (cartPage) foot.insertAdjacentHTML('afterbegin', '<h2 class="cp-sum-t">Récapitulatif</h2>');
     var cf = foot.querySelector('.oc-code');
@@ -739,6 +799,8 @@
       setCodes([v]).then(function (c) { if (c) { cart = c; store(CODE_KEY, v); var ok = (c.discountCodes || []).some(function (x) { return x.code.toUpperCase() === v && x.applicable; }); renderCart(ok ? '' : 'Code « ' + v + ' » non reconnu ou non applicable à ce panier.'); } })
         .catch(function (er) { btn.disabled = false; renderCart('Impossible d’appliquer le code. ' + er.message); });
     });
+    var cob = foot.querySelector('.oc-offer-btn');
+    if (cob) cob.addEventListener('click', function () { cob.disabled = true; setCodes(['OTREAU5']).then(function (c) { if (c) { cart = c; store(CODE_KEY, 'OTREAU5'); renderCart(); } }).catch(function () { cob.disabled = false; }); });
     var crm = foot.querySelector('.oc-code-rm');
     if (crm) crm.addEventListener('click', function () { store(CODE_KEY, null); setCodes([]).then(function (c) { if (c) { cart = c; renderCart(); } }).catch(function () {}); });
     body.querySelectorAll('.oc-line').forEach(function (row) {
@@ -823,7 +885,7 @@
           if (v) { var ph = document.createElement('div'); ph.className = 'pc-ph'; ph.setAttribute('style', 'width: 100%; aspect-ratio: 1 / 1; background: transparent'); v.replaceWith(ph); }
           card.querySelectorAll('.pc-car').forEach(function (c) { c.remove(); });
           card.dataset.handle = p.handle;
-          var h3 = card.querySelector('h3'); if (h3) h3.innerHTML = titleHtml(p.title);
+          var h3 = card.querySelector('h3'); if (h3) h3.innerHTML = titleHtml(p.title, true);
           var pr = card.querySelector('.pc-price'); if (pr) pr.textContent = '';
           grid.appendChild(card);
         }
@@ -845,7 +907,7 @@
     document.querySelectorAll('[data-handle]').forEach(function (el) {
       var p = map[el.dataset.handle]; if (!p) return;
       var h3 = el.querySelector('h3');
-      if (h3 && p.title) h3.innerHTML = titleHtml(p.title);
+      if (h3 && p.title) h3.innerHTML = titleHtml(p.title, true);
       // Accueil : la vidéo du site (dossier assets) reste toujours en premier,
       // puis les photos Shopify, accessibles avec les petites flèches.
       // Règle : la vidéo Shopify du produit sert UNIQUEMENT ici (accueil), en premier ;
@@ -1347,7 +1409,7 @@
 
     // Titre, description et galerie depuis Shopify
     var h1 = document.querySelector('.pd-title');
-    if (h1 && p.title) { h1.innerHTML = titleHtml(p.title); document.title = plainTitle(p.title) + ' · Otreau'; }
+    if (h1 && p.title) { h1.innerHTML = titleHtml(p.title, true); document.title = plainTitle(p.title) + ' · Otreau'; }
     var crumb = document.querySelector('.pd-crumb [aria-current="page"]');
     if (crumb && p.title) crumb.textContent = plainTitle(p.title);
     if (p.descriptionHtml) p.descriptionHtml = newBatt(p.descriptionHtml);
@@ -1620,7 +1682,7 @@
       addBtn.classList.add('oc-busy');
       addLines([{ merchandiseId: v.id, quantity: q }]).then(function (c) {
         try { document.dispatchEvent(new CustomEvent('otreau:add_to_cart', { detail: { product: p, variant: v, quantity: q } })); } catch (e) {}
-        cart = c; window.location.href = CART_URL;
+        cart = c; renderCart(); openCart(); // panier latéral : le client reste sur la fiche
       }).catch(function (e) { say('Impossible d’ajouter au panier pour le moment. ' + e.message); })
         .then(function () { addBtn.classList.remove('oc-busy'); });
     });
@@ -2115,8 +2177,8 @@
         var pv = withBattery(p), lo = pv.length ? pv.reduce(function (a, b) { return parseFloat(b.price.amount) < parseFloat(a.price.amount) ? b : a; }).price : p.priceRange.minVariantPrice;
         var img = p.featuredImage && p.featuredImage.url;
         return '<a class="os-item" href="' + esc(PRODUCT_PAGES[p.handle] || 'collection.html') + '">' +
-          '<div class="os-img">' + (img ? '<img src="' + esc(sized(img, 500)) + '" alt="' + esc((p.featuredImage.altText) || plainTitle(p.title)) + '" loading="lazy">' : '') + '</div>' +
-          '<div class="os-t">' + titleHtml(p.title) + '</div><div class="os-p">' + ttc(lo) + (p.availableForSale ? '' : ' · Épuisé') + '</div></a>';
+          '<div class="os-img">' + (img ? '<img src="' + esc(sized(img, 500)) + '" alt="' + esc((p.featuredImage.altText) || baseTitle(p.title)) + '" loading="lazy">' : '') + '</div>' +
+          '<div class="os-t">' + titleHtml(p.title, true) + '</div><div class="os-p">' + ttc(lo) + (p.availableForSale ? '' : ' · Épuisé') + '</div></a>';
       }).join('') + '</div>';
       sOut.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeSearch); });
     }).catch(function () { if (my === sSeq) sOut.innerHTML = '<p class="os-empty">La recherche est momentanément indisponible.</p>'; });
@@ -2124,7 +2186,7 @@
   sInput.addEventListener('input', function () { clearTimeout(sTimer); sTimer = setTimeout(function () { runSearch(sInput.value); }, 250); });
   sPanel.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(sTimer); runSearch(sInput.value); });
 
-  window.OtreauCart = { open: function () { if (cartPage) return; window.location.href = CART_URL; }, close: closeCart };
+  window.OtreauCart = { open: function () { if (cartPage) return; renderCart(); openCart(); }, close: closeCart };
 })();
 
 /* Pages produit : le bloc Service client / Livraison / Retour / Paiement garde toujours la même hauteur,
@@ -2422,4 +2484,23 @@
     e.preventDefault(); d.open = true;
     var y = d.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: y, behavior: 'smooth' });
   }, true);
+})();
+
+/* Fiche produit : logos des moyens de paiement juste sous « Ajouter au panier » (mêmes logos que le pied de page) */
+(function () {
+  function run() {
+    var buy = document.querySelector('main.pd .pd-top > .pd-info:not(.pd-left-buy) > .pd-buy'), src = document.querySelector('.site-footer .f-pay-icons');
+    if (!buy || !src || document.querySelector('.pd-paylogos')) return;
+    if (!document.getElementById('pd-paylogos-css')) {
+      var st = document.createElement('style'); st.id = 'pd-paylogos-css';
+      st.textContent = 'main.pd .pd-paylogos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;margin:12px 0 4px;padding:0;list-style:none}' +
+        'main.pd .pd-paylogos li{display:flex;margin:0;padding:0;border:0;background:none}main.pd .pd-paylogos img{display:block;width:38px;height:24px}';
+      document.head.appendChild(st);
+    }
+    var ul = src.cloneNode(true); ul.className = 'pd-paylogos'; ul.setAttribute('aria-label', 'Moyens de paiement acceptés');
+    [].forEach.call(ul.querySelectorAll('img'), function (i) { i.removeAttribute('loading'); });
+    buy.insertAdjacentElement('afterend', ul);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', run);
 })();
