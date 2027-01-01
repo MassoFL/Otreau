@@ -107,7 +107,7 @@
   // Repérée par son texte alternatif Shopify (« Zones chauffantes ») ou par son nom de fichier :
   // « zones-chauffantes… », « vue(s) avant (et/-) arrière », « vue double », « recto verso »,
   // ou l'un des fichiers listés dans ZONES_FILES (photos dont le nom ne le dit pas).
-  var ZONES_FILES = ['Doudounes_chauffantes_et_batterie_60', 'Hoodie_chauffant_en_polaire_lumineuse', 'Gilet_chauffant_noir_avec_zones_lumineuses', 'Gants_chauffants_noirs_a_lueur_rouge', 'Chaussettes_chauffantes_a_effet_thermique'];
+  var ZONES_FILES = ['doudoune-otreau-zones', 'Doudounes_chauffantes_et_batterie_60', 'Hoodie_chauffant_en_polaire_lumineuse', 'Gilet_chauffant_noir_avec_zones_lumineuses', 'Gants_chauffants_noirs_a_lueur_rouge', 'Chaussettes_chauffantes_a_effet_thermique'];
   // Nombre de zones chauffantes par produit (affiché sur la photo des zones : « 21 Zones »).
   // Un nombre écrit dans le texte alternatif Shopify (« Zones chauffantes 6 ») est prioritaire.
   var ZONES_COUNT = { 'veste-otreau': 4, 'veste': 4, 'doudoune': 19, 'gilet': 21, 'gilet-femmes': 15, 'gilet-bicolore-hommes': 15, 'softshell': 9, 'la-softshell-polaire': 8, 'sweet': 9, 'parka': 3, 'parka-femme': 3, 'veste-polaire': 4, 'gilet-avec-capuche': 9, 'gilet-ultra-fin': 5, 'gilet-camouflage': 9, 'sweat-fin': 5 }; window.OTREAU_ZONES = ZONES_COUNT;
@@ -1443,6 +1443,10 @@
     gItems.some(function (x, k) { if (x.zones) { zIdx = k; return true; } });
     if (zIdx < 0 && battMode(p) === 'included' && gItems.length > 1) { zIdx = 1; gItems[1].zones = true; } // photo des zones sans nom parlant (ex. « Sans titre ») : on lui donne quand même le texte des zones
     if (zIdx > 0) gItems = gItems.slice(zIdx).concat(gItems.slice(0, zIdx)); // ordre 2 → 3 → 4 → 5 → 1, comme sur les cartes
+    // Vidéo du produit porté (fichier du site, avec le logo Otreau) en 2e position de la galerie
+    var PD_VIDEOS = { 'doudoune': { src: 'assets/doudoune-otreau-carre.mp4', poster: 'assets/doudoune-otreau-carre-poster.jpg', alt: 'La doudoune chauffante portée : batterie, bouton et capuche' } };
+    var pv = PD_VIDEOS[p.handle] || PD_VIDEOS[String(p.handle || '').replace(/-otreau$/, '')];
+    if (pv) gItems.splice(Math.min(1, gItems.length), 0, { type: 'video', src: pv.src, poster: pv.poster, alt: pv.alt });
     var gallery = buildGallery(gItems);
     // « L'histoire du produit » : en haut du cadre du milieu, la photo des zones chauffantes et de la batterie
     (function () {
@@ -1968,6 +1972,7 @@
         node.src = it.src; node.muted = true; node.loop = true; node.autoplay = true; node.playsInline = true;
         if (it.poster) node.poster = sized(it.poster, 1200);
         node.setAttribute('aria-label', it.alt);
+        node.setAttribute('style', 'width:100%;height:100%;object-fit:cover;object-position:center;display:block');
       } else {
         node = document.createElement('img'); node.src = sized(it.src, 1400); node.alt = it.alt;
         node.setAttribute('style', 'width:100%;height:100%;object-fit:contain;object-position:center;display:block');

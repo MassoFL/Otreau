@@ -102,8 +102,9 @@ module.exports = async function handler(req, res) {
         // batterie incluse : citée juste après le nom, en termes factuels (Google refuse le texte promotionnel du type « offerte » dans les titres), plus de « – Avec batterie » en doublon
         const offered = batt && norm(batt).indexOf('sans') !== 0;
         const extra = [offered ? '' : batt, color, size && size !== 'Taille unique' ? 'Taille ' + size : ''].filter(Boolean).join(' – ');
-        // Photo principale envoyée à Google : la 2e photo du produit ; si le produit existe en plusieurs couleurs, la photo de la déclinaison
-        const img = (nColors > 1 && v.image && v.image.url) || imgs[1] || (v.image && v.image.url) || imgs[0] || '';
+        // Photo principale envoyée à Google : la photo des zones (nom contenant « zones »), sinon la 2e photo du produit ; si le produit existe en plusieurs couleurs, la photo de la déclinaison
+        const zonesImg = imgs.find((u) => /zones/i.test(decodeURIComponent(u.split('?')[0].split('/').pop())));
+        const img = (nColors > 1 && v.image && v.image.url) || zonesImg || imgs[1] || (v.image && v.image.url) || imgs[0] || '';
         rows.push([
           vid, p.handle, (TITLES[p.handle] || p.title) + (offered ? ' avec batterie 60 000 mAh' : '') + (FEATS[p.handle] ? ' – ' + FEATS[p.handle] : '') + (extra ? ' – ' + extra : ''), newBatt(p.description || TITLES[p.handle] || p.title).slice(0, 4900),
           SITE + page + '.html?variant=' + vid, img, imgs.filter((u) => u !== img).slice(0, 5).join(','),
