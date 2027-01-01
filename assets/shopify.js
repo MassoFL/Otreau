@@ -761,6 +761,8 @@
     body.innerHTML = cart.lines.nodes.map(function (l) {
       var m = l.merchandise, img = (m.image || m.product.featuredImage || {}).url;
       var variant = m.title && m.title !== 'Default Title' ? m.title : '';
+      // la batterie offerte a sa propre ligne sous l'article : on ne la répète pas dans « L / … / Noir »
+      if (variant && (m.selectedOptions || []).length) variant = m.selectedOptions.filter(function (o) { return norm(o.name) !== 'batterie'; }).map(function (o) { return o.value; }).join(' / ');
       return '<div class="oc-line" data-line="' + esc(l.id) + '">' +
         (img ? '<img class="oc-img" src="' + esc(img + (img.indexOf('?') > -1 ? '&' : '?') + 'width=200') + '" alt="">' : '<div class="oc-img"></div>') +
         '<div><p class="oc-name">' + (cartPage ? '<a href="' + esc(cartProductUrl(m.product.handle)) + '">' + titleHtml(m.product.title, true) + '</a>' : titleHtml(m.product.title, true)) + '</p>' + (variant ? '<p class="oc-var">' + esc(variant) + '</p>' : '') +
