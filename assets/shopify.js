@@ -2511,3 +2511,18 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run);
 })();
+
+/* Bannière « Batterie offerte · valeur 49 € » entièrement cliquable → page de la batterie */
+(function () {
+  if (!document.getElementById('pd-batt-link-css')) {
+    var s = document.createElement('style'); s.id = 'pd-batt-link-css';
+    s.textContent = '.pd-batt-q:has(a.pd-batt-val){cursor:pointer;transition:filter .2s ease,transform .2s ease}.pd-batt-q:has(a.pd-batt-val):hover{filter:brightness(1.06);transform:translateY(-1px)}';
+    document.head.appendChild(s);
+  }
+  document.addEventListener('click', function (e) {
+    var q = e.target.closest && e.target.closest('.pd-batt-q');
+    if (!q || e.target.closest('a')) return;
+    var a = q.querySelector('a.pd-batt-val');
+    if (a) window.location.href = a.href;
+  });
+})();
